@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>弹层与反馈 · Layui 2.13.9 组件文档与中台模板</title>
+  <link rel="stylesheet" href="assets/vendor/layui/css/layui.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <link rel="stylesheet" href="assets/css/docs.css">
+</head>
+<body class="ad-app" data-page="layer">
+  <div class="layui-layout layui-layout-admin">
+    <div class="layui-body">
+      <main class="ad-main">
+        <div class="ad-container">
+          <div class="ad-docs-layout">
+            <div class="ad-docs-main">
+          <header class="ad-page-head">
+            <div>
+              <h1>弹层与反馈</h1>
+              <p class="ad-page-desc">对照 Layui 2.13.9 官方 Layer 示例集合：信息框、页面层、Iframe、加载/Tips、Prompt/Photos/Tab、位置抽屉、内置皮肤，以及中台白底弹层、异步防连点与日志时间线。</p>
+            </div>
+            <div class="ad-page-actions">
+              <a class="layui-btn layui-btn-primary" href="navigation.html">上一节：导航与 Tabs</a>
+              <a class="layui-btn" href="transfer.html">下一节：穿梭框组件</a>
+            </div>
+          </header>
+
+          <section class="ad-doc-section" id="layer-official-sec">
+            <div class="ad-doc-section-head">
+              <h2>Layui 官方 Layer 示例合集（#examples）</h2>
+              <p class="ad-doc-section-desc">点击下方任意按钮即可直接预览对应弹层效果；支持在线代码试运行、位置/边缘抽屉与多风格皮肤切换。</p>
+            </div>
+
+            <div class="ad-demo" data-demo="layer-playground" data-title="在线试运行与弹层类型速览（Alert / Confirm / Msg / Page / Iframe / Load / Tips / Prompt / Photos）" data-tags="layer.open,在线测试">
+              <div class="ad-demo-stage">
+                <div class="ad-field">
+                  <label class="ad-label" for="docLayerCode">在线试运行脚本（调用 layer.* 后点击运行）</label>
+                  <textarea id="docLayerCode" class="layui-textarea" rows="6">layer.open({
+  type: 1,
+  area: ['480px', '260px'],
+  title: 'Hello layer',
+  shade: 0.4,
+  shadeClose: true,
+  maxmin: true,
+  content: '&lt;div class="ad-card"&gt;一个普通的页面层，传入了自定义 HTML。&lt;/div&gt;'
+});</textarea>
+                </div>
+                <div class="ad-doc-row ad-mt-sm">
+                  <button type="button" class="layui-btn layui-btn-sm" id="docLayerRun">运行代码</button>
+                  <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="type-alert">Alert</button>
+                  <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="type-confirm">Confirm</button>
+                  <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="type-msg">Msg</button>
+                  <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="type-page">Page</button>
+                  <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="type-iframe">Iframe</button>
+                  <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="type-load">Load</button>
+                  <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="type-tips">Tips</button>
+                  <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="type-prompt">Prompt</button>
+                  <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="type-photos">Photos</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="ad-demo" data-demo="layer-official-all" data-title="信息框 / 页面层 / Iframe / 加载 / Tips / 其他层 / 位置抽屉 / 主题风格" data-tags="Layui 2.13.9,官方示例">
+              <div class="ad-demo-stage-muted">
+                <div class="ad-doc-grid-2">
+                  <article class="ad-card">
+                    <div class="ad-card-head">
+                      <div><h3 class="ad-card-title">信息框（type: 0）</h3><p class="ad-card-desc">同时只存在一个的 dialog 对话框</p></div>
+                    </div>
+                    <div class="ad-doc-row">
+                      <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="dlg-icon">带图标提示</button>
+                      <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="dlg-confirm">询问框</button>
+                      <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="dlg-dark">深色提示框</button>
+                      <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="dlg-light">浅色提示框</button>
+                      <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="dlg-btns">多按钮回调</button>
+                      <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="dlg-async">异步按钮 btnAsync</button>
+                      <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="dlg-countdown">关闭倒计时</button>
+                    </div>
+                  </article>
+
+                  <article class="ad-card">
+                    <div class="ad-card-head">
+                      <div><h3 class="ad-card-title">页面层与 Iframe（type: 1 / 2）</h3><p class="ad-card-desc">自定义内容、捕获节点、无标题与本地页内嵌</p></div>
+                    </div>
+                    <div class="ad-doc-row">
+                      <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="page-basic">普通页面层</button>
+                      <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="page-capture">捕获层</button>
+                      <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="page-notitle">无标题栏</button>
+                      <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="page-drag">自定义拖拽</button>
+                      <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="iframe-basic">Iframe 本地页</button>
+                      <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="iframe-noscroll">禁滚动条 Iframe</button>
+                    </div>
+                  </article>
+
+                  <article class="ad-card">
+                    <div class="ad-card-head">
+                      <div><h3 class="ad-card-title">加载层与 Tips 贴士层（type: 3 / 4）</h3><p class="ad-card-desc">Load 3 秒自动关闭；Tips 支持四向与多开</p></div>
+                    </div>
+                    <div class="ad-doc-row">
+                      <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="load-0">Load 默认</button>
+                      <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="load-1">Load 风格1</button>
+                      <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="load-2">Load 风格2</button>
+                      <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="tips-top">Tips 上</button>
+                      <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="tips-right">Tips 右</button>
+                      <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="tips-bottom">Tips 下</button>
+                      <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="tips-left">Tips 左</button>
+                      <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="tips-color">自定义背景</button>
+                      <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="tips-more">允许多个</button>
+                    </div>
+                  </article>
+
+                  <article class="ad-card">
+                    <div class="ad-card-head">
+                      <div><h3 class="ad-card-title">Tab / Prompt / Photos 与主题风格</h3><p class="ad-card-desc">输入弹层、相册预览与官方内置主题皮肤</p></div>
+                    </div>
+                    <div class="ad-doc-row">
+                      <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="other-tab">Tab 层</button>
+                      <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="other-prompt-text">Prompt 单行</button>
+                      <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="other-prompt-pwd">Prompt 密令</button>
+                      <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="other-prompt-area">Prompt 多行</button>
+                      <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="other-photos">Photos 相册</button>
+                      <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="skin-molv">墨绿主题</button>
+                      <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="skin-lan">深蓝主题</button>
+                      <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="skin-win10">Win10 风格</button>
+                    </div>
+                  </article>
+                </div>
+
+                <article class="ad-card ad-mt-md">
+                  <div class="ad-card-head">
+                    <div><h3 class="ad-card-title">位置、边缘抽屉与多窗口叠层</h3><p class="ad-card-desc">offset 九宫格定位、slide 边缘抽屉、锁屏遮罩与置顶多窗口</p></div>
+                  </div>
+                  <div class="ad-doc-row">
+                    <button type="button" class="layui-btn layui-btn-primary layui-btn-xs" data-layer-act="pos-t">上 t</button>
+                    <button type="button" class="layui-btn layui-btn-primary layui-btn-xs" data-layer-act="pos-r">右 r</button>
+                    <button type="button" class="layui-btn layui-btn-primary layui-btn-xs" data-layer-act="pos-b">下 b</button>
+                    <button type="button" class="layui-btn layui-btn-primary layui-btn-xs" data-layer-act="pos-l">左 l</button>
+                    <button type="button" class="layui-btn layui-btn-primary layui-btn-xs" data-layer-act="pos-rt">右上 rt</button>
+                    <button type="button" class="layui-btn layui-btn-primary layui-btn-xs" data-layer-act="pos-rb">右下 rb</button>
+                    <button type="button" class="layui-btn layui-btn-primary layui-btn-xs" data-layer-act="pos-lt">左上 lt</button>
+                    <button type="button" class="layui-btn layui-btn-primary layui-btn-xs" data-layer-act="pos-lb">左下 lb</button>
+                    <button type="button" class="layui-btn layui-btn-primary layui-btn-xs" data-layer-act="pos-auto">正中 auto</button>
+                  </div>
+                  <div class="ad-doc-row ad-mt-sm">
+                    <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="drawer-t">从上往下抽屉</button>
+                    <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="drawer-r">从右往左抽屉</button>
+                    <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="drawer-b">从下往上抽屉</button>
+                    <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="drawer-l">从左往右抽屉</button>
+                    <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="more-full">最大化弹出</button>
+                    <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="more-shade">自定义遮罩色</button>
+                    <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="more-top">多窗口置顶</button>
+                    <button type="button" class="ad-link" data-layer-act="close-all">关闭全部弹层</button>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section class="ad-doc-section" id="layer-dialogs-sec">
+            <div class="ad-doc-section-head">
+              <h2>中台规范弹层与异步按钮（M-06）</h2>
+              <p class="ad-doc-section-desc">普通反馈用 layer.msg；危险/不可逆操作用 layer.confirm；信息确认弹窗采用白底 skin，禁用深色弹层头部。</p>
+            </div>
+
+            <div class="ad-demo" data-demo="layer-dialogs" data-title="msg / confirm / 白底 layer.open / 异步禁用态" data-tags="M-06 弹层,layer">
+              <div class="ad-demo-stage">
+                <div class="ad-doc-row">
+                  <button type="button" class="layui-btn layui-btn-primary" id="docBtnMsg">轻提示（layer.msg）</button>
+                  <button type="button" class="layui-btn layui-btn-primary" id="docBtnConfirm">二次确认（layer.confirm）</button>
+                  <button type="button" class="layui-btn" id="docBtnOpen">白底信息弹层（layer.open）</button>
+                  <button type="button" class="layui-btn layui-btn-primary" id="docBtnAsync">异步质检（900ms 防连点）</button>
+                  <button type="button" class="ad-link" id="docBtnAsyncReset">重置异步按钮</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="ad-doc-section" id="layer-tabs-sec">
+            <div class="ad-doc-section-head">
+              <h2>Dropdown 下拉菜单与补充 Tab 层（M-07）</h2>
+              <p class="ad-doc-section-desc">使用 dropdown.render 替代自造菜单；Tabs 皮肤切换请见左侧导航的「Tabs 与 Dropdown」页面。</p>
+            </div>
+
+            <div class="ad-demo" data-demo="layer-tabs-dropdown" data-title="Dropdown 下拉菜单" data-tags="dropdown,layer">
+              <div class="ad-demo-stage-muted">
+                <div class="ad-doc-grid-2">
+                  <article class="ad-card">
+                    <div class="ad-card-head">
+                      <div><h3 class="ad-card-title">Dropdown 下拉菜单</h3></div>
+                      <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" id="docDropdownBtn">
+                        更多操作 <i class="layui-icon layui-icon-down" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                    <p class="ad-card-desc">点击右上角「更多操作」展开下拉菜单，支持分隔线与禁用项；对应代码可切换至 JS 页签复制。</p>
+                  </article>
+
+                  <article class="ad-card">
+                    <div class="ad-card-head">
+                      <div><h3 class="ad-card-title">Tab 层与文档跳转</h3></div>
+                    </div>
+                    <p class="ad-card-desc">layer.tab 在弹层内嵌入标签页，上方「Tab 层」按钮可直接体验。</p>
+                    <a class="layui-btn layui-btn-primary layui-btn-sm" href="navigation.html">前往 Tabs 皮肤文档 →</a>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="ad-doc-section" id="layer-timeline-sec">
+            <div class="ad-doc-section-head">
+              <h2>详情日志时间线与筛选（M-07）</h2>
+              <p class="ad-doc-section-desc">使用分段页签在「全部记录」与「仅异常」间切换，节点圆点颜色自动映射 info / warn / error。</p>
+            </div>
+
+            <div class="ad-demo" data-demo="layer-timeline" data-title="运行日志时间线 + 级别筛选" data-tags="M-07 详情,tabs">
+              <div class="ad-demo-stage-muted">
+                <article class="ad-card">
+                  <div class="ad-card-head">
+                    <div><h3 class="ad-card-title">生成日志</h3><p class="ad-card-desc">切换右侧页签过滤异常记录</p></div>
+                    <div id="docLogFilterTabs"></div>
+                  </div>
+                  <ul class="layui-timeline ad-timeline" id="docTimelineList"></ul>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section class="ad-doc-section" id="layer-msg-sec">
+            <div class="ad-doc-section-head">
+              <h2>消息类型提示（layer.msg）</h2>
+              <p class="ad-doc-section-desc">全部使用 Layui 官方 <code>layer.msg(content, options)</code> 与内置 <code>icon</code>（0–6、16），不新增自定义消息组件。</p>
+            </div>
+
+            <div class="ad-demo" data-demo="layer-msg-types" data-title="layer.msg 官方消息类型：默认提示与 icon 0–6、16" data-tags="layer.msg,消息类型">
+              <div class="ad-demo-stage">
+                <article class="ad-card">
+                  <div class="ad-card-head">
+                    <div><h3 class="ad-card-title">消息类型</h3><p class="ad-card-desc">点击按钮触发对应消息；默认消息不传 icon，加载消息使用 icon: 16 并带轻微遮罩。</p></div>
+                  </div>
+                  <div class="ad-doc-row">
+                    <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="msg-normal">普通消息</button>
+                    <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="msg-0">提示消息</button>
+                    <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="msg-1">成功消息</button>
+                    <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="msg-2">失败消息</button>
+                    <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="msg-3">询问消息</button>
+                    <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="msg-4">锁定消息</button>
+                    <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="msg-5">哭脸消息</button>
+                    <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="msg-6">笑脸消息</button>
+                    <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-layer-act="msg-16">加载消息</button>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <footer class="ad-footer" id="pageFooter"></footer>
+            </div>
+
+            <aside class="ad-docs-toc" aria-label="本页目录">
+              <div class="ad-docs-toc-card">
+                <div class="ad-docs-toc-title">本页目录</div>
+                <a href="#layer-official-sec">官方弹层示例合集</a>
+                <a href="#layer-dialogs-sec">中台弹层与异步防连点</a>
+                <a href="#layer-tabs-sec">Dropdown 下拉菜单</a>
+                <a href="#layer-timeline-sec">时间线级别筛选</a>
+                <a href="#layer-msg-sec">消息类型提示</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/layui/layui.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/docs-kit.js"></script>
+  <script src="assets/js/pages/layer.js"></script>
+</body>
+</html>

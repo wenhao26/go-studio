@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>数据中心与图表 · Layui 2.13.9 组件文档与中台模板</title>
+  <link rel="stylesheet" href="assets/vendor/layui/css/layui.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <link rel="stylesheet" href="assets/css/docs.css">
+</head>
+<body class="ad-app" data-page="datacenter">
+  <div class="layui-layout layui-layout-admin">
+    <div class="layui-body">
+      <main class="ad-main">
+        <div class="ad-container">
+          <div class="ad-docs-layout">
+            <div class="ad-docs-main">
+          <header class="ad-page-head">
+            <div>
+              <h1>数据中心与图表</h1>
+              <p class="ad-page-desc">概览横幅、周期切换分段页签、ECharts 5.5.1 柱线图与环形图、堆叠耗时分布与加权汇总表。</p>
+            </div>
+            <div class="ad-page-actions">
+              <a class="layui-btn layui-btn-primary" href="table-practice.html">上一节：表格数据综合实战业务</a>
+              <a class="layui-btn" href="data-report.html">下一节：数据报表</a>
+            </div>
+          </header>
+
+          <section class="ad-doc-section" id="dc-banner-sec">
+            <div class="ad-doc-section-head">
+              <h2>浅色概览横幅与迷你趋势柱（.ad-banner）</h2>
+              <p class="ad-doc-section-desc">用于工作台或数据中心首屏，突出当日核心产值、短句告警与 7 日趋势节律。</p>
+            </div>
+
+            <div class="ad-demo" data-demo="dc-banner" data-title="浅色横幅 + 迷你柱图（.ad-banner + .ad-output）" data-tags="M-02 横幅,CSS Grid">
+              <div class="ad-demo-stage-muted">
+                <section class="ad-banner" aria-label="数据中心概览横幅">
+                  <div class="ad-banner-main">
+                    <p class="ad-banner-date"><i class="ad-dot ad-dot-success" aria-hidden="true"></i><span>2026 年 10 月 29 日 · 周四</span></p>
+                    <h2>今日产出稳步提升</h2>
+                    <p class="ad-banner-desc">3 本作品正在自动生成，4 份大纲等待人工确认；近 7 日日均交付保持在 85% 以上。</p>
+                    <div class="ad-banner-actions">
+                      <a class="layui-btn" href="table.html">打开数据查询</a>
+                      <a class="layui-btn layui-btn-primary" href="table.html">查看任务明细</a>
+                    </div>
+                  </div>
+                  <div class="ad-output">
+                    <p class="ad-output-label">今日产出</p>
+                    <p class="ad-output-value"><strong class="ad-num">18.6</strong><span>万字</span></p>
+                    <p class="ad-output-trend">较昨日 +12.4%</p>
+                    <div class="ad-bars" id="dcMiniBars" aria-hidden="true"></div>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </section>
+
+          <section class="ad-doc-section" id="dc-charts-sec">
+            <div class="ad-doc-section-head">
+              <h2>周期切换 + ECharts 双图联动（M-08）</h2>
+              <p class="ad-doc-section-desc">仅本地引用 echarts.min.js；同一实例全量 setOption(opt, true) 避免切换周期残留旧系列；库缺失时 KPI 与表格照常显示。</p>
+            </div>
+
+            <div class="ad-demo" data-demo="dc-charts" data-title="分段 Tabs 切换（7/30/90 天）+ 柱线图 + 环形图" data-tags="M-08 图表,tabs,ECharts 5.5.1">
+              <div class="ad-demo-stage-muted">
+                <div class="ad-doc-row-between">
+                  <span class="ad-tag ad-tag-primary" id="dcRangeLabel">当前统计：近 30 天</span>
+                  <div id="dcRangeTabs"></div>
+                </div>
+
+                <section class="ad-kpi-grid ad-mt-md" aria-label="周期核心指标">
+                  <article class="ad-kpi">
+                    <div class="ad-kpi-top"><span class="ad-kpi-label">生成任务数</span></div>
+                    <div class="ad-kpi-value"><span id="dcTasks" class="ad-num">186</span><span class="ad-kpi-unit">本</span></div>
+                    <p class="ad-kpi-note ad-tone-success" id="dcTrend">较上期 +8.2%</p>
+                  </article>
+                  <article class="ad-kpi">
+                    <div class="ad-kpi-top"><span class="ad-kpi-label">整本完成率</span></div>
+                    <div class="ad-kpi-value"><span id="dcRate" class="ad-num">86.6</span><span class="ad-kpi-unit">%</span></div>
+                    <p class="ad-kpi-note ad-tone-success" id="dcRateTag">达标 +1.6%</p>
+                  </article>
+                  <article class="ad-kpi">
+                    <div class="ad-kpi-top"><span class="ad-kpi-label">产出总字数</span></div>
+                    <div class="ad-kpi-value"><span id="dcWords" class="ad-num">284.6</span><span class="ad-kpi-unit">万字</span></div>
+                    <p class="ad-kpi-note">平均单本 <span id="dcAvgWords" class="ad-num">1.53</span> 万字</p>
+                  </article>
+                  <article class="ad-kpi">
+                    <div class="ad-kpi-top"><span class="ad-kpi-label">累计成本</span></div>
+                    <div class="ad-kpi-value"><span id="dcCostTotal" class="ad-num">¥2.74万</span></div>
+                    <p class="ad-kpi-note">模型调用占 <span id="dcModelShare" class="ad-num">68%</span></p>
+                  </article>
+                </section>
+
+                <div class="ad-report-grid ad-mt-md">
+                  <article class="ad-card ad-report-card">
+                    <header class="ad-card-head">
+                      <div><h3 class="ad-card-title">产量与完成率趋势</h3><p class="ad-card-desc">柱形表示产出字数，折线表示整本完成率</p></div>
+                      <div class="ad-chart-legend" aria-hidden="true">
+                        <span><i class="ad-legend-dot ad-legend-primary"></i>产出字数</span>
+                        <span><i class="ad-legend-line ad-legend-warning"></i>完成率</span>
+                      </div>
+                    </header>
+                    <div class="ad-chart ad-chart-trend" id="dcProductionChart" role="img" aria-label="产量与完成率趋势图"></div>
+                  </article>
+
+                  <article class="ad-card ad-report-card">
+                    <header class="ad-card-head">
+                      <div><h3 class="ad-card-title">成本构成分布</h3><p class="ad-card-desc">含模型调用、审校、重试与存储</p></div>
+                      <span class="ad-tag ad-tag-neutral">元</span>
+                    </header>
+                    <div class="ad-donut-wrap">
+                      <div class="ad-chart ad-chart-donut" id="dcCostChart" role="img" aria-label="成本构成环形图"></div>
+                      <div class="ad-donut-center">
+                        <span>总成本</span>
+                        <strong class="ad-num" id="dcDonutTotal">¥2.74万</strong>
+                      </div>
+                    </div>
+                    <div class="ad-cost-legend" id="dcCostLegend"></div>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="ad-doc-section" id="dc-breakdown-sec">
+            <div class="ad-doc-section-head">
+              <h2>堆叠占比条与加权汇总表</h2>
+              <p class="ad-doc-section-desc">不依赖第三方图表库，用纯 CSS 堆叠条（.ad-meter-stack）与带 tfoot 汇总行的表格展示多维明细。</p>
+            </div>
+
+            <div class="ad-demo" data-demo="dc-breakdown" data-title="阶段耗时堆叠条（.ad-meter-stack）+ 加权汇总表" data-tags="Layui table,.ad-meter-stack">
+              <div class="ad-demo-stage">
+                <div class="ad-meter-stack" id="dcStackBar" aria-hidden="true"></div>
+                <div class="ad-table-scroll ad-mt-md">
+                  <table class="layui-table ad-table-wide" id="dcGenreTable">
+                    <thead>
+                      <tr>
+                        <th>题材分类</th>
+                        <th>任务数</th>
+                        <th>产出字数</th>
+                        <th>完成率</th>
+                        <th>千字成本</th>
+                        <th>趋势</th>
+                      </tr>
+                    </thead>
+                    <tbody id="dcGenreBody"></tbody>
+                    <tfoot id="dcGenreFoot"></tfoot>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="ad-demo" data-demo="dc-table-api" data-title="按接口返回字段拼装表格（常见数据中心明细表写法）" data-tags="table,API">
+              <div class="ad-demo-stage">
+                <div class="ad-table-scroll">
+                  <table class="layui-table">
+                    <thead>
+                      <tr><th>题材</th><th>任务数</th><th>产出字数</th><th>完成率</th><th>平均单章耗时</th><th>千字成本</th></tr>
+                    </thead>
+                    <tbody id="dcNativeBody"></tbody>
+                    <tfoot id="dcNativeFoot"></tfoot>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <footer class="ad-footer" id="pageFooter"></footer>
+            </div>
+
+            <aside class="ad-docs-toc" aria-label="本页目录">
+              <div class="ad-docs-toc-card">
+                <div class="ad-docs-toc-title">本页目录</div>
+                <a href="#dc-banner-sec">数据概览横幅</a>
+                <a href="#dc-charts-sec">周期联动与 ECharts</a>
+                <a href="#dc-breakdown-sec">分布条与加权汇总表</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/layui/layui.js"></script>
+  <script src="assets/vendor/echarts/echarts.min.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/docs-kit.js"></script>
+  <script src="assets/js/pages/datacenter.js"></script>
+</body>
+</html>

@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>数据报表 · Layui 2.13.9 组件文档与中台模板</title>
+  <link rel="stylesheet" href="assets/vendor/layui/css/layui.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <link rel="stylesheet" href="assets/css/docs.css">
+  <style>
+    /* 本页专属样式：随页面内联，复用 admin.css 的 --ad-* token 与 .ad-kpi / .ad-panel 视觉语言。 */
+    .dr-toolbar{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+    .dr-toolbar-main{min-width:0}
+    .dr-toolbar-title{margin:0;color:var(--ad-text);font-size:17px;font-weight:600;line-height:1.4}
+    .dr-toolbar-desc{margin:4px 0 0;color:var(--ad-text-3);font-size:12px;line-height:1.55}
+    .dr-toolbar-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:100%}
+    .dr-toolbar-actions .layui-btn-sm{height:32px;line-height:30px}
+    .dr-toolbar-actions .ad-tabs-segmented{max-width:100%}
+    .dr-toolbar-actions .ad-tabs-body{display:none}
+
+    .dr-kpi-grid{margin-bottom:16px}
+    .dr-kpi-card{position:relative;min-height:112px;padding:14px 16px}
+    .dr-kpi-card .ad-kpi-value{font-size:24px}
+    .dr-kpi-card.is-loading .dr-kpi-real{visibility:hidden}
+    .dr-kpi-skel{position:absolute;top:14px;right:16px;bottom:14px;left:16px;display:none;flex-direction:column;justify-content:center;gap:10px}
+    .dr-kpi-card.is-loading .dr-kpi-skel{display:flex}
+    .dr-kpi-skel span{display:block;height:10px;border-radius:var(--ad-radius-sm);background:linear-gradient(90deg,var(--ad-surface-muted) 25%,#fff 37%,var(--ad-surface-muted) 63%);background-size:400% 100%;animation:dr-shimmer 1.4s ease infinite}
+    .dr-kpi-skel span:first-child{width:38%}
+    .dr-kpi-skel span:nth-child(2){width:58%;height:22px}
+    .dr-kpi-skel span:last-child{width:76%}
+    @keyframes dr-shimmer{0%{background-position:100% 0}100%{background-position:0 0}}
+
+    .dr-panel{min-width:0;border:1px solid var(--ad-border);border-radius:var(--ad-radius-lg);background:var(--ad-surface)}
+    .dr-panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid var(--ad-divider)}
+    .dr-panel-title{margin:0;color:var(--ad-text);font-size:15px;font-weight:600;line-height:1.4}
+    .dr-panel-sub{margin:4px 0 0;color:var(--ad-text-3);font-size:12px;line-height:1.55}
+
+    .dr-chart-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;margin-bottom:12px}
+    .dr-chart-grid-even{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .dr-chart-grid-even .dr-panel-head{flex-wrap:nowrap}
+    .dr-chart-grid-even .dr-panel-head > div{min-width:0}
+    .dr-chart-grid-even .dr-panel-head .ad-tag{flex-shrink:0}
+    .dr-chart-panel{padding-bottom:8px}
+    .dr-chart-box{position:relative;min-height:300px;margin:0 8px}
+    .dr-chart-trend{height:300px}
+    .dr-chart-skel{position:absolute;inset:0;z-index:2;border-radius:var(--ad-radius-md);background:linear-gradient(90deg,var(--ad-surface-muted) 25%,#fff 37%,var(--ad-surface-muted) 63%);background-size:400% 100%;animation:dr-shimmer 1.4s ease infinite}
+    .dr-chart-box:not(.is-loading) .dr-chart-skel{display:none}
+    .dr-chart-fallback{position:absolute;inset:0;z-index:3;display:grid;place-items:center;height:300px;padding:0 20px;border-radius:var(--ad-radius-md);background:var(--ad-surface);color:var(--ad-text-3);font-size:12px;line-height:1.6;text-align:center}
+    .dr-chart-fallback[hidden]{display:none}
+    .dr-tip{min-width:160px;color:#344054;font-size:12px;line-height:1.5}
+    .dr-tip-date{margin-bottom:4px;color:#667085;font-size:12px}
+    .dr-tip-row{display:flex;align-items:center;justify-content:space-between;gap:18px;line-height:1.9}
+    .dr-tip-name{display:inline-flex;align-items:center;gap:6px;color:#475467;white-space:nowrap}
+    .dr-tip-val{color:#101828;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+    .dr-perf-strip{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:10px 12px;margin-bottom:16px;border:1px solid var(--ad-border);border-radius:var(--ad-radius-md);background:var(--ad-surface);color:var(--ad-text-3);font-size:12px;line-height:1.5}
+    .dr-perf-strip span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+    .dr-perf-strip strong{color:var(--ad-text-2);font-weight:600;font-variant-numeric:tabular-nums}
+    .dr-perf-strip strong.is-loading{color:var(--ad-primary)}
+
+    .dr-detail-panel{margin-bottom:16px}
+    .dr-detail-head .ad-tag{flex-shrink:0}
+    .dr-detail-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--ad-divider);background:var(--ad-surface-muted)}
+    .dr-detail-search{flex:1 1 220px;min-width:150px;max-width:320px}
+    .dr-detail-search .layui-input{height:32px;font-size:12px}
+    .dr-detail-select{width:132px}
+    .dr-detail-select .layui-form-select .layui-input{height:32px;font-size:12px}
+    .dr-detail-controls .layui-btn-sm{height:32px;line-height:30px}
+    .dr-detail-count{margin-left:auto;color:var(--ad-text-3);font-size:12px;white-space:nowrap}
+
+    .dr-vtable{min-width:0}
+    .dr-vscroll{position:relative;height:352px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--ad-border-strong) transparent;background:var(--ad-surface)}
+    .dr-vscroll::-webkit-scrollbar{width:6px;height:6px}
+    .dr-vscroll::-webkit-scrollbar-thumb{border-radius:var(--ad-radius-pill);background:var(--ad-border-strong)}
+    .dr-vspacer{position:relative;min-height:100%}
+    .dr-vbody{position:absolute;top:0;right:0;left:0;will-change:transform}
+    .dr-vrow{display:grid;align-items:center;height:44px;column-gap:8px;padding:0 12px;box-sizing:border-box;font-size:12px;line-height:1.4}
+    .dr-vgrid{grid-template-columns:minmax(92px,1.1fr) 72px minmax(78px,1fr) 54px minmax(84px,1fr) 48px 92px 84px 62px}
+    .dr-vhead{margin-right:6px;border-bottom:1px solid var(--ad-divider);background:var(--ad-surface-muted);color:var(--ad-text-3);font-weight:500}
+    .dr-vbody .dr-vrow{border-bottom:1px solid var(--ad-divider);color:var(--ad-text-2)}
+    .dr-vbody .dr-vrow:hover{background:var(--ad-surface-hover)}
+    .dr-vcell{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .dr-num{text-align:right;font-variant-numeric:tabular-nums}
+    .dr-vid{color:var(--ad-text-3);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px}
+    .dr-vbody .ad-tag{padding:0 6px;font-size:11px;line-height:18px}
+    .dr-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:180px;color:var(--ad-text-3);font-size:12px;text-align:center}
+    .dr-empty strong{color:var(--ad-text-2);font-size:13px}
+    .dr-detail-foot{margin:0;padding:10px 16px;border-top:1px solid var(--ad-divider);color:var(--ad-text-3);font-size:12px;line-height:1.5}
+
+    .dr-pivot-body{padding:14px 16px 16px}
+    .dr-pivot-meta{margin:0 0 10px;color:var(--ad-text-3);font-size:12px;line-height:1.5}
+    .dr-share-bar{display:flex;height:12px;margin-bottom:14px;overflow:hidden;border-radius:var(--ad-radius-pill);background:var(--ad-chart-track)}
+    .dr-share-seg{height:100%;min-width:2px;transition:width .25s ease}
+    .dr-c0{background:#2563eb}
+    .dr-c1{background:#0ea5e9}
+    .dr-c2{background:#f59e0b}
+    .dr-c3{background:#7c3aed}
+    .dr-c4{background:#94a3b8}
+    .dr-rank-grid{display:grid;grid-template-columns:32px minmax(84px,1fr) 110px 58px minmax(118px,1.2fr) 64px;align-items:center;column-gap:10px}
+    .dr-rank-head{padding:8px 0;color:var(--ad-text-3);font-size:12px;font-weight:500}
+    .dr-rank-row{padding:10px 0;border-top:1px solid var(--ad-divider);color:var(--ad-text-2);font-size:12px;line-height:1.4}
+    .dr-rank-no{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:var(--ad-radius-sm);background:var(--ad-surface-muted);color:var(--ad-text-3);font-size:11px;font-weight:600}
+    .dr-rank-no.is-top{background:var(--ad-primary-soft);color:var(--ad-primary-soft-text)}
+    .dr-rank-name{display:flex;align-items:center;gap:7px;min-width:0;overflow:hidden;color:var(--ad-text);font-size:12px;font-weight:600;text-overflow:ellipsis;white-space:nowrap}
+    .dr-swatch{display:inline-block;flex:0 0 8px;width:8px;height:8px;border-radius:var(--ad-radius-pill)}
+    .dr-rank-num,.dr-rank-share{text-align:right;font-variant-numeric:tabular-nums}
+    .dr-rank-profit{display:flex;align-items:center;gap:8px;min-width:0}
+    .dr-rank-profit .dr-meter{flex:1 1 auto;height:6px;overflow:hidden;border-radius:var(--ad-radius-pill);background:var(--ad-chart-track)}
+    .dr-meter-fill{display:block;width:0;height:100%;border-radius:inherit;background:var(--ad-primary);transition:width .25s ease}
+    .dr-rank-pct{flex:0 0 42px;color:var(--ad-text-2);font-size:11px;text-align:right;font-variant-numeric:tabular-nums}
+    .dr-pivot-skel{display:flex;flex-direction:column;gap:10px;padding:8px 0}
+    .dr-pivot-skel span{display:block;height:28px;border-radius:var(--ad-radius-md);background:linear-gradient(90deg,var(--ad-surface-muted) 25%,#fff 37%,var(--ad-surface-muted) 63%);background-size:400% 100%;animation:dr-shimmer 1.4s ease infinite}
+
+    @media (max-width:991px){
+      .dr-chart-grid{grid-template-columns:minmax(0,1fr)}
+    }
+    @media (max-width:1379px){
+      .dr-vgrid{grid-template-columns:minmax(92px,1.2fr) 72px minmax(80px,1fr) 48px 92px 62px}
+      .dr-vcol-region,.dr-vcol-category,.dr-vcol-profit{display:none}
+    }
+    @media (max-width:1120px){
+      .dr-vgrid{grid-template-columns:minmax(92px,1.2fr) minmax(80px,1fr) 48px 92px 62px}
+      .dr-vcol-date{display:none}
+    }
+    @media (max-width:767px){
+      .dr-kpi-grid{gap:10px;margin-bottom:12px}
+      .dr-kpi-card{min-height:104px;padding:12px}
+      .dr-kpi-card .ad-kpi-value{font-size:21px}
+      .dr-panel-head{padding:12px 14px}
+      .dr-detail-controls,.dr-pivot-body{padding-right:14px;padding-left:14px}
+      .dr-detail-foot{padding-right:14px;padding-left:14px}
+    }
+    @media (max-width:680px){
+      .dr-vgrid{grid-template-columns:minmax(86px,1fr) minmax(76px,.9fr) 88px 58px}
+      .dr-vcol-orders{display:none}
+      .dr-detail-search{flex-basis:100%;max-width:none}
+      .dr-detail-count{flex-basis:100%;margin-left:0}
+      .dr-rank-grid{grid-template-columns:26px minmax(70px,1fr) 94px minmax(100px,1fr)}
+      .dr-rcol-orders,.dr-rcol-share{display:none}
+    }
+    @media (max-width:480px){
+      .dr-vgrid{grid-template-columns:minmax(0,1fr) 80px 50px;column-gap:6px;padding:0 10px}
+      .dr-vcol-channel{display:none}
+      .dr-rank-grid{grid-template-columns:30px minmax(0,1fr) 84px;column-gap:8px}
+      .dr-rcol-profit{display:none}
+      .dr-toolbar-actions{width:100%}
+    }
+  </style>
+</head>
+<body class="ad-app" data-page="data-report">
+  <div class="layui-layout layui-layout-admin">
+    <div class="layui-body">
+      <main class="ad-main">
+        <div class="ad-container">
+          <div class="ad-docs-layout">
+            <div class="ad-docs-main">
+              <header class="ad-page-head">
+                <div>
+                  <h1>数据报表</h1>
+                  <p class="ad-page-desc">多形态数据展示与报表性能实践：异步加载 KPI、按需初始化 ECharts 趋势/构成/多序列平滑折线图、2,400 条明细虚拟滚动、多维汇总排行与周期/维度缓存，覆盖骨架屏、请求令牌、rAF 节流与响应式降级。</p>
+                </div>
+                <div class="ad-page-actions">
+                  <a class="layui-btn layui-btn-primary" href="datacenter.html">上一节：数据中心与图表</a>
+                  <a class="layui-btn" href="navigation.html">下一节：导航与 Tabs</a>
+                </div>
+              </header>
+
+              <section class="ad-doc-section" id="dr-practice-sec">
+                <div class="ad-doc-section-head">
+                  <h2>数据报表完整范式</h2>
+                  <p class="ad-doc-section-desc">演示数据由固定种子生成并保存在浏览器内存：试试切换周期查看骨架屏与缓存命中、快速连续切换验证过期请求被丢弃；滚动明细表观察 DOM 行数保持不变；切换渠道 / 地区 / 品类维度体验首次异步加载与二次缓存命中。</p>
+                </div>
+
+                <div class="ad-demo" data-demo="data-report" data-title="数据报表：异步加载 + 缓存 + 懒渲染 ECharts + 多序列平滑折线 + 虚拟滚动明细 + 多维汇总" data-tags="ECharts,多序列折线,虚拟滚动,异步加载,缓存,性能">
+                  <div class="ad-demo-stage-muted">
+                    <div class="dr-toolbar">
+                      <div class="dr-toolbar-main">
+                        <h3 class="dr-toolbar-title">经营数据报表</h3>
+                        <p class="dr-toolbar-desc">固定数据种子生成 2,400 条 / 近 90 天明细；聚合结果按周期缓存，图表进入视口后才初始化实例。</p>
+                      </div>
+                      <div class="dr-toolbar-actions">
+                        <div id="drPeriodTabs"></div>
+                        <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" id="drReloadBtn"><i class="layui-icon layui-icon-refresh" aria-hidden="true"></i> 刷新</button>
+                        <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" id="drClearCacheBtn">清空缓存</button>
+                      </div>
+                    </div>
+
+                    <div class="ad-kpi-grid dr-kpi-grid" id="drKpiGrid" aria-label="核心经营指标">
+                      <article class="ad-kpi dr-kpi-card is-loading" data-kpi="revenue">
+                        <div class="dr-kpi-real">
+                          <div class="ad-kpi-top">
+                            <span class="ad-kpi-label">营业收入</span>
+                            <span class="ad-kpi-icon"><i class="layui-icon layui-icon-chart" aria-hidden="true"></i></span>
+                          </div>
+                          <div class="ad-kpi-value"><span id="drKpiRevenue">—</span><span class="ad-kpi-unit">万元</span></div>
+                          <p class="ad-kpi-foot" id="drKpiRevenueFoot">等待加载</p>
+                        </div>
+                        <div class="dr-kpi-skel" aria-hidden="true"><span></span><span></span><span></span></div>
+                      </article>
+                      <article class="ad-kpi dr-kpi-card is-loading" data-kpi="profit">
+                        <div class="dr-kpi-real">
+                          <div class="ad-kpi-top">
+                            <span class="ad-kpi-label">毛利额</span>
+                            <span class="ad-kpi-icon"><i class="layui-icon layui-icon-chart-screen" aria-hidden="true"></i></span>
+                          </div>
+                          <div class="ad-kpi-value"><span id="drKpiProfit">—</span><span class="ad-kpi-unit">万元</span></div>
+                          <p class="ad-kpi-foot" id="drKpiProfitFoot">等待加载</p>
+                        </div>
+                        <div class="dr-kpi-skel" aria-hidden="true"><span></span><span></span><span></span></div>
+                      </article>
+                      <article class="ad-kpi dr-kpi-card is-loading" data-kpi="orders">
+                        <div class="dr-kpi-real">
+                          <div class="ad-kpi-top">
+                            <span class="ad-kpi-label">订单量</span>
+                            <span class="ad-kpi-icon"><i class="layui-icon layui-icon-form" aria-hidden="true"></i></span>
+                          </div>
+                          <div class="ad-kpi-value"><span id="drKpiOrders">—</span><span class="ad-kpi-unit">笔</span></div>
+                          <p class="ad-kpi-foot" id="drKpiOrdersFoot">等待加载</p>
+                        </div>
+                        <div class="dr-kpi-skel" aria-hidden="true"><span></span><span></span><span></span></div>
+                      </article>
+                      <article class="ad-kpi dr-kpi-card is-loading" data-kpi="refund">
+                        <div class="dr-kpi-real">
+                          <div class="ad-kpi-top">
+                            <span class="ad-kpi-label">退款记录</span>
+                            <span class="ad-kpi-icon"><i class="layui-icon layui-icon-refresh" aria-hidden="true"></i></span>
+                          </div>
+                          <div class="ad-kpi-value"><span id="drKpiRefund">—</span><span class="ad-kpi-unit">笔</span></div>
+                          <p class="ad-kpi-foot" id="drKpiRefundFoot">等待加载</p>
+                        </div>
+                        <div class="dr-kpi-skel" aria-hidden="true"><span></span><span></span><span></span></div>
+                      </article>
+                    </div>
+
+                    <div class="dr-chart-grid">
+                      <section class="dr-panel dr-chart-panel" aria-label="营收与毛利率趋势">
+                        <div class="dr-panel-head">
+                          <div>
+                            <h3 class="dr-panel-title">营收与毛利率趋势</h3>
+                            <p class="dr-panel-sub">按周期分段聚合 · 柱状为营收（万元）· 折线为毛利率（%）</p>
+                          </div>
+                          <span class="ad-tag ad-tag-primary" id="drTrendTag">近 30 天</span>
+                        </div>
+                        <div class="dr-chart-box is-loading" data-chart="trend">
+                          <div id="drTrendChart" class="ad-chart dr-chart-trend" role="img" aria-label="营收与毛利率趋势图"></div>
+                          <div class="dr-chart-skel" aria-hidden="true"></div>
+                          <div class="dr-chart-fallback" id="drTrendFallback" hidden>图表库未加载，核心指标与下方明细报表仍可正常使用。</div>
+                        </div>
+                      </section>
+                      <section class="dr-panel dr-chart-panel" aria-label="渠道营收构成">
+                        <div class="dr-panel-head">
+                          <div>
+                            <h3 class="dr-panel-title">渠道营收构成</h3>
+                            <p class="dr-panel-sub">按渠道汇总营收与占比 · 横向条形图</p>
+                          </div>
+                          <span class="ad-tag ad-tag-neutral">ECharts 5.5.1</span>
+                        </div>
+                        <div class="dr-chart-box is-loading" data-chart="channel">
+                          <div id="drChannelChart" class="ad-chart dr-chart-trend" role="img" aria-label="渠道营收构成图"></div>
+                          <div class="dr-chart-skel" aria-hidden="true"></div>
+                          <div class="dr-chart-fallback" id="drChannelFallback" hidden>图表库未加载，可查看下方多维排行中的渠道汇总。</div>
+                        </div>
+                      </section>
+                    </div>
+
+                    <div class="dr-chart-grid dr-chart-grid-even">
+                      <section class="dr-panel dr-chart-panel" aria-label="渠道营收走势对比">
+                        <div class="dr-panel-head">
+                          <div>
+                            <h3 class="dr-panel-title">渠道营收走势对比</h3>
+                            <p class="dr-panel-sub">官网直销 vs 应用商店 · 平滑双线对比 · 悬停查看同日期两序列数值（元）</p>
+                          </div>
+                          <span class="ad-tag ad-tag-neutral">双序列折线</span>
+                        </div>
+                        <div class="dr-chart-box is-loading" data-chart="channelLine">
+                          <div id="drChannelLineChart" class="ad-chart dr-chart-trend" role="img" aria-label="官网直销与应用商店营收走势对比图"></div>
+                          <div class="dr-chart-skel" aria-hidden="true"></div>
+                          <div class="dr-chart-fallback" id="drChannelLineFallback" hidden>图表库未加载，可查看下方多维排行中的渠道汇总。</div>
+                        </div>
+                      </section>
+                      <section class="dr-panel dr-chart-panel" aria-label="品类营收走势">
+                        <div class="dr-panel-head">
+                          <div>
+                            <h3 class="dr-panel-title">品类营收走势</h3>
+                            <p class="dr-panel-sub">会员订阅 / 企业服务 / 增值服务 / 培训课程 · 四序列平滑折线对比（元）</p>
+                          </div>
+                          <span class="ad-tag ad-tag-neutral">4 序列折线</span>
+                        </div>
+                        <div class="dr-chart-box is-loading" data-chart="categoryLine">
+                          <div id="drCategoryLineChart" class="ad-chart dr-chart-trend" role="img" aria-label="各品类营收走势图"></div>
+                          <div class="dr-chart-skel" aria-hidden="true"></div>
+                          <div class="dr-chart-fallback" id="drCategoryLineFallback" hidden>图表库未加载，可查看下方多维排行中的品类汇总。</div>
+                        </div>
+                      </section>
+                    </div>
+
+                    <div class="dr-perf-strip" role="status" aria-live="polite">
+                      <span>数据源 <strong>2,400 行内存明细</strong></span>
+                      <span>加载状态 <strong id="drPerfState">初始化</strong></span>
+                      <span>缓存 <strong id="drPerfCache">命中 0 · 未命中 0</strong></span>
+                      <span>渲染耗时 <strong id="drPerfRender">—</strong></span>
+                      <span>图表实例 <strong id="drPerfCharts">0 / 4</strong></span>
+                    </div>
+
+                    <section class="dr-panel dr-detail-panel" aria-label="虚拟滚动明细报表">
+                      <div class="dr-panel-head dr-detail-head">
+                        <div>
+                          <h3 class="dr-panel-title">虚拟滚动明细报表</h3>
+                          <p class="dr-panel-sub">2,400 条明细按固定行高虚拟化，仅渲染可视窗口行；滚动用 requestAnimationFrame 节流</p>
+                        </div>
+                        <span class="ad-tag ad-tag-success" id="drDetailBadge">DOM 渲染 0 行</span>
+                      </div>
+                      <form class="layui-form dr-detail-controls" id="drDetailForm" lay-filter="drDetailForm" autocomplete="off" aria-label="明细筛选">
+                        <div class="dr-detail-search">
+                          <input type="text" id="drDetailKeyword" class="layui-input" maxlength="30" placeholder="搜索报表编号 / 渠道 / 地区 / 品类" aria-label="搜索明细">
+                        </div>
+                        <div class="dr-detail-select">
+                          <select id="drDetailStatus" lay-filter="drDetailStatus" aria-label="结算状态">
+                            <option value="">全部状态</option>
+                            <option value="done">已完成</option>
+                            <option value="pending">待结算</option>
+                            <option value="refunded">已退款</option>
+                          </select>
+                        </div>
+                        <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" id="drDetailReset">重置</button>
+                        <span class="dr-detail-count" id="drDetailCount">共 2,400 条</span>
+                      </form>
+                      <div class="dr-vtable" aria-label="明细数据虚拟表格">
+                        <div class="dr-vrow dr-vgrid dr-vhead" aria-hidden="true">
+                          <span class="dr-vcell dr-vcol-id">报表编号</span>
+                          <span class="dr-vcell dr-vcol-date">日期</span>
+                          <span class="dr-vcell dr-vcol-channel">渠道</span>
+                          <span class="dr-vcell dr-vcol-region">地区</span>
+                          <span class="dr-vcell dr-vcol-category">品类</span>
+                          <span class="dr-vcell dr-vcol-orders dr-num">订单</span>
+                          <span class="dr-vcell dr-vcol-revenue dr-num">营收(元)</span>
+                          <span class="dr-vcell dr-vcol-profit dr-num">毛利(元)</span>
+                          <span class="dr-vcell dr-vcol-status">状态</span>
+                        </div>
+                        <div class="dr-vscroll" id="drVScroll" role="rowgroup" tabindex="0" aria-label="明细数据滚动区">
+                          <div class="dr-vspacer" id="drVSpacer">
+                            <div class="dr-vbody" id="drVBody"></div>
+                          </div>
+                        </div>
+                      </div>
+                      <p class="dr-detail-foot" id="drDetailFoot">正在准备明细数据…</p>
+                    </section>
+
+                    <section class="dr-panel dr-pivot-panel" aria-label="多维汇总与排行">
+                      <div class="dr-panel-head dr-pivot-head">
+                        <div>
+                          <h3 class="dr-panel-title">多维汇总与排行</h3>
+                          <p class="dr-panel-sub">按渠道 / 地区 / 品类切换分组维度；首次异步加载后写入维度缓存，再次切换直接命中</p>
+                        </div>
+                        <div id="drDimensionTabs"></div>
+                      </div>
+                      <div class="dr-pivot-body">
+                        <p class="dr-pivot-meta" id="drPivotMeta">渠道维度 · 正在加载…</p>
+                        <div class="dr-share-bar" id="drShareBar" aria-hidden="true"></div>
+                        <div class="dr-rank-head dr-rank-grid" aria-hidden="true">
+                          <span>排名</span>
+                          <span>分组名称</span>
+                          <span class="dr-rank-num dr-rcol-revenue">营收(元)</span>
+                          <span class="dr-rank-num dr-rcol-orders">订单</span>
+                          <span class="dr-rcol-profit">毛利率</span>
+                          <span class="dr-rank-share dr-rcol-share">占比</span>
+                        </div>
+                        <div id="drRankBody"></div>
+                      </div>
+                    </section>
+                  </div>
+                </div>
+              </section>
+
+              <section class="ad-doc-section" id="dr-api-sec">
+                <div class="ad-doc-section-head">
+                  <h2>性能要点与 API 速查</h2>
+                  <p class="ad-doc-section-desc">页面专属 CSS / JS 均写在本 HTML 内；数据由固定种子在本地生成，接入真实项目时将聚合函数、明细分页或虚拟列表数据源替换为接口返回即可。</p>
+                </div>
+                <div class="ad-api-wrap">
+                  <table class="ad-api-table">
+                    <thead>
+                      <tr><th>能力</th><th>关键做法</th><th>说明</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>异步加载与请求令牌</td>
+                        <td><code>overviewSeq++</code> + 过期响应丢弃 + 骨架屏</td>
+                        <td>每个周期首次加载模拟异步延迟并展示 KPI / 图表骨架；快速连续切换周期时，只有最后一次请求的结果会写回页面，避免旧响应覆盖新状态。</td>
+                      </tr>
+                      <tr>
+                        <td>周期与维度缓存</td>
+                        <td><code>overviewCache[period]</code> / <code>pivotCache[dim]</code></td>
+                        <td>已访问周期与维度直接命中内存缓存，跳过模拟网络等待并更新命中/未命中计数；「清空缓存」可重新观察首次加载流程。</td>
+                      </tr>
+                      <tr>
+                        <td>图表按需初始化</td>
+                        <td><code>IntersectionObserver</code> + <code>echarts.init</code></td>
+                        <td>4 个图表容器（趋势、渠道构成、渠道双线走势、品类四线走势）进入视口附近才创建 ECharts 实例；周期切换使用 <code>setOption(option, true)</code> 全量替换，避免旧系列残留；缺失图表库时展示降级说明。</td>
+                      </tr>
+                      <tr>
+                        <td>多序列平滑折线</td>
+                        <td><code>type: 'line'</code> + <code>smooth</code> + 自定义 axis tooltip</td>
+                        <td>渠道「官网直销 vs 应用商店」双序列带圆点标记，品类四序列同坐标对比；tooltip 使用白色卡片并统一千分位两位小数，周期切换后随聚合结果同步刷新。</td>
+                      </tr>
+                      <tr>
+                        <td>响应式图表重绘</td>
+                        <td><code>ResizeObserver</code> + <code>requestAnimationFrame</code> 节流 + <code>inst.resize()</code></td>
+                        <td>窗口缩放或侧栏宽度过渡导致容器尺寸变化时，合并到同一帧内统一重绘，避免连续 resize 触发多次同步布局计算。</td>
+                      </tr>
+                      <tr>
+                        <td>虚拟滚动明细</td>
+                        <td>固定行高 + 占位高度 + <code>translateY</code> + 可视窗口渲染</td>
+                        <td>2,400 条明细始终只渲染约十余行 DOM；滚动监听通过 rAF 节流，并仅在起止行号变化时更新节点，降低重排与节点创建开销。</td>
+                      </tr>
+                      <tr>
+                        <td>筛选防抖</td>
+                        <td>关键词输入 160ms 防抖 + 状态下拉即时筛选</td>
+                        <td>输入关键词时合并高频输入事件，筛选完成后重置滚动位置与可视窗口；筛选/重置后状态徽标与底部统计同步刷新。</td>
+                      </tr>
+                      <tr>
+                        <td>多维汇总</td>
+                        <td>一次遍历分组 + 排序 + 占比/毛利率计算</td>
+                        <td>渠道、地区、品类三个维度按需计算并缓存；首次切换展示骨架行并异步生成，已加载维度再次切换直接同步渲染。</td>
+                      </tr>
+                      <tr>
+                        <td>响应式与可访问性</td>
+                        <td>CSS Grid 断点隐藏列 + <code>role</code> / <code>aria-live</code></td>
+                        <td>窄屏依次隐藏非关键列，保留编号、营收与状态等核心信息；状态栏使用 <code>aria-live="polite"</code> 播报加载与缓存状态，空态文案清晰可见。</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="ad-callout">
+                  <i class="layui-icon layui-icon-tips" aria-hidden="true"></i>
+                  <div>真实报表接入时建议由服务端完成分页/聚合，大数据量场景优先使用游标分页、聚合接口或 Web Worker 计算；本页用固定种子内存数据演示前端加载状态、缓存、按需渲染与虚拟滚动的交互闭环，刷新页面即可恢复初始状态。</div>
+                </div>
+              </section>
+
+              <footer class="ad-footer" id="pageFooter"></footer>
+            </div>
+
+            <aside class="ad-docs-toc" aria-label="本页目录">
+              <div class="ad-docs-toc-card">
+                <div class="ad-docs-toc-title">本页目录</div>
+                <a href="#dr-practice-sec">数据报表完整范式</a>
+                <a href="#dr-api-sec">性能要点与 API 速查</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/layui/layui.js"></script>
+  <script src="assets/vendor/echarts/echarts.min.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/docs-kit.js"></script>
+  <script>
+(function () {
+  'use strict';
+
+  if (window.DocsKit) {
+    var reportJs = [
+      "layui.use(['form', 'layer', 'tabs'], function () {",
+      "  var $ = layui.$, form = layui.form, tabs = layui.tabs;",
+      "  var cache = {}, requestSeq = 0, current = '30';",
+      "",
+      "  // 1. 异步加载 + 请求令牌：只应用最后一次请求的结果",
+      "  function loadOverview(period, force) {",
+      "    var token = ++requestSeq;",
+      "    if (cache[period] && !force) return applyOverview(cache[period], 'cache');",
+      "    showKpiSkeleton(true);",
+      "    setTimeout(function () {",
+      "      if (token !== requestSeq) return; // 已切换周期，丢弃过期响应",
+      "      var data = aggregate(DETAIL_ROWS, period);",
+      "      cache[period] = data; applyOverview(data, 'async');",
+      "    }, 320);",
+      "  }",
+      "",
+      "  // 2. 虚拟滚动：固定行高，只渲染可视窗口 + overscan 行",
+      "  var ROW_H = 44, OVERSCAN = 3, lastRange = { s: -1, e: -1 };",
+      "  function renderWindow(force) {",
+      "    var scrollTop = scrollEl.scrollTop;",
+      "    var start = Math.max(0, Math.floor(scrollTop / ROW_H) - OVERSCAN);",
+      "    var end = Math.min(rows.length, start + Math.ceil(scrollEl.clientHeight / ROW_H) + OVERSCAN * 2);",
+      "    if (!force && start === lastRange.s && end === lastRange.e) return;",
+      "    lastRange = { s: start, e: end };",
+      "    body.style.transform = 'translateY(' + start * ROW_H + 'px)';",
+      "    body.innerHTML = rows.slice(start, end).map(rowHtml).join('');",
+      "  }",
+      "  scrollEl.addEventListener('scroll', function () {",
+      "    requestAnimationFrame(function () { renderWindow(false); });",
+      "  }, { passive: true });",
+      "",
+      "  // 3. 图表按需初始化：进入视口后才 echarts.init，避免首屏浪费",
+      "  var observer = new IntersectionObserver(function (list) {",
+      "    list.forEach(function (entry) {",
+      "      if (entry.isIntersecting) mountChart(entry.target.getAttribute('data-chart'));",
+      "    });",
+      "  }, { rootMargin: '60px' });",
+      "  document.querySelectorAll('.dr-chart-box').forEach(function (box) { observer.observe(box); });",
+      "});"
+    ].join('\n');
+    window.DocsKit.registerJs({ 'data-report': reportJs });
+  }
+
+  layui.use(['form', 'layer', 'tabs'], function () {
+    var $ = layui.$, form = layui.form, layer = layui.layer, tabs = layui.tabs;
+
+    function esc(value) {
+      return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+    function pad2(n) { return n < 10 ? '0' + n : String(n); }
+    function pad4(n) { return String(10000 + n).slice(1); }
+    function addDays(date, delta) {
+      var d = new Date(date.getTime());
+      d.setDate(d.getDate() + delta);
+      return d;
+    }
+    function formatDate(d) { return pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+    function formatInt(n) {
+      return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    }
+    function formatWan(n) { return (Number(n) / 10000).toFixed(1); }
+    function formatMoney(n) {
+      var parts = (Number(n) || 0).toFixed(2).split('.');
+      return parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '.' + parts[1];
+    }
+    function mulberry32(seed) {
+      return function () {
+        seed |= 0;
+        seed = seed + 0x6D2B79F5 | 0;
+        var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+      };
+    }
+    function pickWeighted(list, weights, value) {
+      var acc = 0;
+      for (var i = 0; i < list.length; i++) {
+        acc += weights[i];
+        if (value <= acc) return list[i];
+      }
+      return list[list.length - 1];
+    }
+
+    var BASE_DATE = new Date(2026, 9, 29);
+    var PERIODS = ['7', '30', '90'];
+    var CHANNELS = ['官网直销', '应用商店', '渠道代理', '内容电商', '线下门店'];
+    var CHANNEL_WEIGHTS = [0.27, 0.23, 0.2, 0.18, 0.12];
+    var REGIONS = ['华东', '华南', '华北', '西南', '华中'];
+    var REGION_WEIGHTS = [0.32, 0.24, 0.2, 0.13, 0.11];
+    var CATEGORIES = ['会员订阅', '企业服务', '增值服务', '培训课程'];
+    var CATEGORY_WEIGHTS = [0.36, 0.28, 0.22, 0.14];
+    var STATUS_META = {
+      done: { label: '已完成', tone: 'success' },
+      pending: { label: '待结算', tone: 'warning' },
+      refunded: { label: '已退款', tone: 'danger' }
+    };
+    var DIMENSIONS = ['channel', 'region', 'category'];
+    var DIM_LABEL = { channel: '渠道维度', region: '地区维度', category: '品类维度' };
+
+    function buildDetailRows() {
+      var rand = mulberry32(20261029);
+      var rows = [];
+      for (var i = 0; i < 2400; i++) {
+        var dayOffset = Math.floor(rand() * 90);
+        var channel = pickWeighted(CHANNELS, CHANNEL_WEIGHTS, rand());
+        var region = pickWeighted(REGIONS, REGION_WEIGHTS, rand());
+        var category = pickWeighted(CATEGORIES, CATEGORY_WEIGHTS, rand());
+        var orders = 1 + Math.floor(rand() * 9);
+        var price = 120 + rand() * 1600;
+        var multiplier = category === '企业服务' ? 2.4 : (category === '培训课程' ? 0.75 : 1);
+        var revenue = Math.round(orders * price * multiplier);
+        var costRate = 0.52 + rand() * 0.2;
+        var cost = Math.round(revenue * costRate);
+        var profit = revenue - cost;
+        var statusRoll = rand();
+        var status = statusRoll < 0.78 ? 'done' : (statusRoll < 0.94 ? 'pending' : 'refunded');
+        rows.push({
+          dayOffset: dayOffset,
+          date: formatDate(addDays(BASE_DATE, -dayOffset)),
+          channel: channel,
+          region: region,
+          category: category,
+          orders: orders,
+          revenue: revenue,
+          cost: cost,
+          profit: profit,
+          status: status
+        });
+      }
+      rows.sort(function (a, b) {
+        return a.dayOffset - b.dayOffset || b.revenue - a.revenue;
+      });
+      rows.forEach(function (row, index) { row.id = 'RPT-2026-' + pad4(index + 1); });
+      return rows;
+    }
+    var DETAIL_ROWS = buildDetailRows();
+
+    // ---------- 总览：异步加载、骨架屏、缓存与按需图表 ----------
+    var overviewCache = {};
+    var pivotCache = {};
+    var overviewSeq = 0;
+    var overviewLoading = false;
+    var currentPeriod = '30';
+    var CHART_IDS = {
+      trend: 'drTrendChart',
+      channel: 'drChannelChart',
+      channelLine: 'drChannelLineChart',
+      categoryLine: 'drCategoryLineChart'
+    };
+    var latestOverview = null;
+    var chartInstances = { trend: null, channel: null, channelLine: null, categoryLine: null };
+    var chartsMounted = 0;
+    var perf = { hits: 0, misses: 0, lastRenderMs: 0, loadState: '初始化' };
+
+    function computeOverview(period) {
+      var days = parseInt(period, 10) || 30;
+      var rows = DETAIL_ROWS.filter(function (row) { return row.dayOffset < days; });
+      var revenue = 0, profit = 0, orders = 0, refundCount = 0;
+      rows.forEach(function (row) {
+        revenue += row.revenue;
+        profit += row.profit;
+        orders += row.orders;
+        if (row.status === 'refunded') refundCount++;
+      });
+      var bucketSize = days === 7 ? 1 : (days === 30 ? 2 : 3);
+      var bucketCount = Math.ceil(days / bucketSize);
+      var buckets = [];
+      for (var k = bucketCount - 1; k >= 0; k--) {
+        var channelBucket = {};
+        CHANNELS.forEach(function (name) { channelBucket[name] = 0; });
+        var categoryBucket = {};
+        CATEGORIES.forEach(function (name) { categoryBucket[name] = 0; });
+        buckets.push({
+          label: formatDate(addDays(BASE_DATE, -(k * bucketSize))),
+          revenue: 0,
+          profit: 0,
+          channel: channelBucket,
+          category: categoryBucket
+        });
+      }
+      rows.forEach(function (row) {
+        var idx = Math.min(bucketCount - 1, Math.floor(row.dayOffset / bucketSize));
+        var bucket = buckets[bucketCount - 1 - idx];
+        if (bucket) {
+          bucket.revenue += row.revenue;
+          bucket.profit += row.profit;
+          bucket.channel[row.channel] += row.revenue;
+          bucket.category[row.category] += row.revenue;
+        }
+      });
+      var trend = buckets.map(function (bucket) {
+        return {
+          label: bucket.label,
+          revenue: Number(formatWan(bucket.revenue)),
+          profitRate: bucket.revenue ? Number((bucket.profit / bucket.revenue * 100).toFixed(1)) : 0
+        };
+      });
+      var bucketLabels = buckets.map(function (bucket) { return bucket.label; });
+      var channelLine = {
+        labels: bucketLabels,
+        series: [
+          { name: '官网直销', values: buckets.map(function (b) { return b.channel['官网直销'] || 0; }) },
+          { name: '应用商店', values: buckets.map(function (b) { return b.channel['应用商店'] || 0; }) }
+        ]
+      };
+      var categoryLine = {
+        labels: bucketLabels,
+        series: CATEGORIES.map(function (name) {
+          return { name: name, values: buckets.map(function (b) { return b.category[name] || 0; }) };
+        })
+      };
+      var channelMap = {};
+      CHANNELS.forEach(function (name) { channelMap[name] = 0; });
+      rows.forEach(function (row) { channelMap[row.channel] = (channelMap[row.channel] || 0) + row.revenue; });
+      var totalChannel = 0;
+      var channels = CHANNELS.map(function (name) {
+        totalChannel += channelMap[name];
+        return { name: name, revenue: channelMap[name] };
+      });
+      channels.sort(function (a, b) { return b.revenue - a.revenue; });
+      channels.forEach(function (item) {
+        item.share = totalChannel ? item.revenue / totalChannel * 100 : 0;
+      });
+      return {
+        period: String(days),
+        rowCount: rows.length,
+        revenue: revenue,
+        profit: profit,
+        orders: orders,
+        refundCount: refundCount,
+        profitRate: revenue ? profit / revenue * 100 : 0,
+        avgOrder: orders ? revenue / orders : 0,
+        refundRate: rows.length ? refundCount / rows.length * 100 : 0,
+        trend: trend,
+        channels: channels,
+        channelLine: channelLine,
+        categoryLine: categoryLine
+      };
+    }
+
+    function buildTrendOption(data) {
+      return {
+        grid: { left: 8, right: 10, top: 38, bottom: 6, containLabel: true },
+        tooltip: {
+          trigger: 'axis',
+          backgroundColor: '#101828',
+          borderWidth: 0,
+          textStyle: { color: '#f8fafc' }
+        },
+        legend: {
+          top: 0,
+          right: 0,
+          itemWidth: 10,
+          itemHeight: 6,
+          textStyle: { color: '#667085', fontSize: 11 },
+          data: ['营收(万元)', '毛利率(%)']
+        },
+        xAxis: {
+          type: 'category',
+          data: data.trend.map(function (item) { return item.label; }),
+          axisLine: { lineStyle: { color: '#eaecf0' } },
+          axisTick: { show: false },
+          axisLabel: { color: '#667085', fontSize: 11 }
+        },
+        yAxis: [
+          {
+            type: 'value',
+            name: '万元',
+            nameTextStyle: { color: '#667085', fontSize: 11 },
+            splitLine: { lineStyle: { color: '#f2f4f7' } },
+            axisLabel: { color: '#667085', fontSize: 11 }
+          },
+          {
+            type: 'value',
+            min: 0,
+            max: 60,
+            splitLine: { show: false },
+            axisLabel: { color: '#667085', fontSize: 11, formatter: '{value}%' }
+          }
+        ],
+        series: [
+          {
+            name: '营收(万元)',
+            type: 'bar',
+            data: data.trend.map(function (item) { return item.revenue; }),
+            barMaxWidth: 16,
+            itemStyle: { color: '#2563eb', borderRadius: [4, 4, 0, 0] }
+          },
+          {
+            name: '毛利率(%)',
+            type: 'line',
+            yAxisIndex: 1,
+            smooth: true,
+            symbolSize: 5,
+            data: data.trend.map(function (item) { return item.profitRate; }),
+            lineStyle: { color: '#f59e0b', width: 2 },
+            itemStyle: { color: '#f59e0b' }
+          }
+        ]
+      };
+    }
+
+    function buildChannelOption(data) {
+      var colors = ['#2563eb', '#0ea5e9', '#f59e0b', '#7c3aed', '#94a3b8'];
+      return {
+        grid: { left: 8, right: 52, top: 10, bottom: 6, containLabel: true },
+        tooltip: {
+          trigger: 'axis',
+          axisPointer: { type: 'shadow' },
+          backgroundColor: '#101828',
+          borderWidth: 0,
+          textStyle: { color: '#f8fafc' }
+        },
+        xAxis: {
+          type: 'value',
+          axisLabel: { color: '#667085', fontSize: 11 },
+          splitLine: { lineStyle: { color: '#f2f4f7' } }
+        },
+        yAxis: {
+          type: 'category',
+          inverse: true,
+          data: data.channels.map(function (item) { return item.name; }),
+          axisLine: { show: false },
+          axisTick: { show: false },
+          axisLabel: { color: '#344054', fontSize: 11 }
+        },
+        series: [{
+          name: '营收(万元)',
+          type: 'bar',
+          barMaxWidth: 18,
+          data: data.channels.map(function (item, idx) {
+            return {
+              value: Number(formatWan(item.revenue)),
+              share: item.share.toFixed(1) + '%',
+              itemStyle: { color: colors[idx % colors.length], borderRadius: [0, 4, 4, 0] }
+            };
+          }),
+          label: {
+            show: true,
+            position: 'right',
+            color: '#667085',
+            fontSize: 11,
+            formatter: function (params) { return params.data.share; }
+          }
+        }]
+      };
+    }
+
+    function lineTooltipFormatter(params) {
+      if (!params || !params.length) return '';
+      var html = '<div class="dr-tip"><div class="dr-tip-date">' + esc(params[0].axisValue) + '</div>';
+      params.forEach(function (item) {
+        html += '<div class="dr-tip-row"><span class="dr-tip-name">' + item.marker + '<span>' + esc(item.seriesName) + '</span></span><span class="dr-tip-val">' + formatMoney(item.value) + '</span></div>';
+      });
+      return html + '</div>';
+    }
+    function buildSmoothLineOption(labels, series, colors, showSymbol) {
+      var withSymbol = !!showSymbol && labels.length <= 15;
+      return {
+        grid: { left: 8, right: 16, top: 18, bottom: 6, containLabel: true },
+        tooltip: {
+          trigger: 'axis',
+          backgroundColor: '#ffffff',
+          borderColor: '#eaecf0',
+          borderWidth: 1,
+          padding: [10, 12],
+          textStyle: { color: '#344054', fontSize: 12 },
+          extraCssText: 'border-radius:8px;box-shadow:0 8px 24px rgba(16,24,40,.12);',
+          axisPointer: { type: 'line', lineStyle: { color: '#d0d5dd', width: 1, type: 'dashed' } },
+          formatter: lineTooltipFormatter
+        },
+        xAxis: {
+          type: 'category',
+          boundaryGap: false,
+          data: labels,
+          axisLine: { lineStyle: { color: '#e4e7ec' } },
+          axisTick: { show: false },
+          axisLabel: { color: '#667085', fontSize: 11, margin: 10 }
+        },
+        yAxis: {
+          type: 'value',
+          splitNumber: 4,
+          axisLine: { show: false },
+          axisTick: { show: false },
+          splitLine: { lineStyle: { color: '#eef1f5' } },
+          axisLabel: { color: '#667085', fontSize: 11, formatter: function (value) { return formatInt(value); } }
+        },
+        series: series.map(function (item, index) {
+          var color = colors[index % colors.length];
+          return {
+            name: item.name,
+            type: 'line',
+            smooth: 0.4,
+            symbol: 'circle',
+            symbolSize: withSymbol ? 7 : 5,
+            showSymbol: withSymbol,
+            data: item.values,
+            lineStyle: { color: color, width: 2 },
+            itemStyle: withSymbol ? { color: '#ffffff', borderColor: color, borderWidth: 2 } : { color: color },
+            emphasis: { focus: 'series' }
+          };
+        })
+      };
+    }
+    function buildChannelLineOption(data) {
+      return buildSmoothLineOption(data.channelLine.labels, data.channelLine.series, ['#2563eb', '#52c41a'], true);
+    }
+    function buildCategoryLineOption(data) {
+      return buildSmoothLineOption(data.categoryLine.labels, data.categoryLine.series, ['#2563eb', '#f5c84c', '#f0645a', '#52c41a'], false);
+    }
+    var CHART_BUILDERS = {
+      trend: buildTrendOption,
+      channel: buildChannelOption,
+      channelLine: buildChannelLineOption,
+      categoryLine: buildCategoryLineOption
+    };
+
+    function setKpiLoading(loading) {
+      $('#drKpiGrid .dr-kpi-card').each(function () {
+        $(this).toggleClass('is-loading', !!loading);
+      });
+    }
+    function updateChartBoxes() {
+      Object.keys(CHART_IDS).forEach(function (key) {
+        var box = document.querySelector('.dr-chart-box[data-chart="' + key + '"]');
+        if (!box) return;
+        var noLib = !window.echarts;
+        var fallback = box.querySelector('.dr-chart-fallback');
+        if (noLib && fallback) fallback.hidden = false;
+        var ready = noLib || (!overviewLoading && !!latestOverview && !!chartInstances[key]);
+        box.classList.toggle('is-loading', !ready);
+      });
+    }
+    function updatePerfUI() {
+      $('#drPerfState').text(perf.loadState).toggleClass('is-loading', perf.loadState === '加载中…');
+      $('#drPerfCache').text('命中 ' + perf.hits + ' · 未命中 ' + perf.misses);
+      $('#drPerfRender').text(perf.lastRenderMs ? perf.lastRenderMs.toFixed(1) + ' ms' : '—');
+      $('#drPerfCharts').text(chartsMounted + ' / ' + Object.keys(CHART_IDS).length);
+    }
+    function renderOverview(data) {
+      latestOverview = data;
+      $('#drKpiRevenue').text(formatWan(data.revenue));
+      $('#drKpiRevenueFoot').text('订单 ' + formatInt(data.orders) + ' 笔 · 客单价 ¥' + formatInt(data.avgOrder));
+      $('#drKpiProfit').text(formatWan(data.profit));
+      $('#drKpiProfitFoot').text('毛利率 ' + data.profitRate.toFixed(1) + '% · 成本率 ' + (100 - data.profitRate).toFixed(1) + '%');
+      $('#drKpiOrders').text(formatInt(data.orders));
+      $('#drKpiOrdersFoot').text('共 ' + formatInt(data.rowCount) + ' 条明细 · 日均 ' + formatInt(data.orders / parseInt(data.period, 10)) + ' 笔');
+      $('#drKpiRefund').text(formatInt(data.refundCount));
+      $('#drKpiRefundFoot').text('退款率 ' + data.refundRate.toFixed(1) + '% · 按明细记录统计');
+      $('#drTrendTag').text('近 ' + data.period + ' 天 · ' + formatInt(data.rowCount) + ' 条');
+      Object.keys(CHART_BUILDERS).forEach(function (key) {
+        if (chartInstances[key]) chartInstances[key].setOption(CHART_BUILDERS[key](data), true);
+      });
+    }
+    function applyOverview(data, source, startedAt) {
+      overviewLoading = false;
+      renderOverview(data);
+      setKpiLoading(false);
+      perf.loadState = source;
+      perf.lastRenderMs = Math.max(0, performance.now() - startedAt);
+      updatePerfUI();
+      updateChartBoxes();
+    }
+    function loadOverview(period, force) {
+      currentPeriod = String(period);
+      var token = ++overviewSeq;
+      var startedAt = performance.now();
+      var cached = overviewCache[period];
+      if (cached && !force) {
+        perf.hits++;
+        applyOverview(cached, '就绪（缓存命中）', startedAt);
+        return;
+      }
+      perf.misses++;
+      overviewLoading = true;
+      setKpiLoading(true);
+      perf.loadState = '加载中…';
+      perf.lastRenderMs = 0;
+      updatePerfUI();
+      updateChartBoxes();
+      var delay = period === '7' ? 240 : (period === '30' ? 320 : 420);
+      setTimeout(function () {
+        if (token !== overviewSeq) return; // 已切换周期或刷新，丢弃过期响应
+        var data = computeOverview(period);
+        overviewCache[period] = data;
+        applyOverview(data, '就绪（异步加载）', startedAt);
+      }, delay);
+    }
+
+    function mountChart(key) {
+      if (chartInstances[key]) return true;
+      var el = document.getElementById(CHART_IDS[key]);
+      if (!window.echarts) {
+        updateChartBoxes();
+        return false;
+      }
+      if (!el || !el.clientWidth) return false;
+      var inst = window.echarts.init(el);
+      chartInstances[key] = inst;
+      chartsMounted++;
+      if (latestOverview) {
+        inst.setOption(CHART_BUILDERS[key](latestOverview), true);
+      }
+      updateChartBoxes();
+      updatePerfUI();
+      return true;
+    }
+    (function observeCharts() {
+      var boxes = [].slice.call(document.querySelectorAll('.dr-chart-box'));
+      if (!boxes.length) return;
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var key = entry.target.getAttribute('data-chart');
+            if (mountChart(key)) io.unobserve(entry.target);
+            else if (!window.echarts) io.unobserve(entry.target);
+          });
+        }, { rootMargin: '60px' });
+        boxes.forEach(function (box) { io.observe(box); });
+      } else {
+        boxes.forEach(function (box) { mountChart(box.getAttribute('data-chart')); });
+      }
+    })();
+
+    var resizeRaf = 0;
+    function scheduleChartResize() {
+      if (resizeRaf) return;
+      resizeRaf = requestAnimationFrame(function () {
+        resizeRaf = 0;
+        Object.keys(chartInstances).forEach(function (key) {
+          if (chartInstances[key]) chartInstances[key].resize();
+        });
+      });
+    }
+    window.addEventListener('resize', scheduleChartResize);
+    if ('ResizeObserver' in window) {
+      // 侧栏与内容区宽度带 0.2s 过渡，观察容器尺寸变化以在过渡后补齐重绘。
+      var chartResizeObserver = new ResizeObserver(scheduleChartResize);
+      Object.keys(CHART_IDS).forEach(function (key) {
+        var el = document.getElementById(CHART_IDS[key]);
+        if (el) chartResizeObserver.observe(el);
+      });
+    }
+
+    // ---------- 虚拟滚动明细 ----------
+    var DETAIL_ROW_HEIGHT = 44;
+    var DETAIL_OVERSCAN = 3;
+    var detailFilter = { keyword: '', status: '' };
+    var detailFiltered = DETAIL_ROWS.slice();
+    var detailRange = { start: -1, end: -1, total: -1 };
+    var detailScroll = document.getElementById('drVScroll');
+    var detailSpacer = document.getElementById('drVSpacer');
+    var detailBody = document.getElementById('drVBody');
+
+    function detailRowHtml(row) {
+      var meta = STATUS_META[row.status] || STATUS_META.done;
+      return '<div class="dr-vrow dr-vgrid" role="row">' +
+        '<span class="dr-vcell dr-vcol-id dr-vid" role="gridcell">' + esc(row.id) + '</span>' +
+        '<span class="dr-vcell dr-vcol-date" role="gridcell">' + esc(row.date) + '</span>' +
+        '<span class="dr-vcell dr-vcol-channel" role="gridcell">' + esc(row.channel) + '</span>' +
+        '<span class="dr-vcell dr-vcol-region" role="gridcell">' + esc(row.region) + '</span>' +
+        '<span class="dr-vcell dr-vcol-category" role="gridcell">' + esc(row.category) + '</span>' +
+        '<span class="dr-vcell dr-vcol-orders dr-num" role="gridcell">' + formatInt(row.orders) + '</span>' +
+        '<span class="dr-vcell dr-vcol-revenue dr-num" role="gridcell">' + formatInt(Math.round(row.revenue)) + '</span>' +
+        '<span class="dr-vcell dr-vcol-profit dr-num" role="gridcell">' + formatInt(Math.round(row.profit)) + '</span>' +
+        '<span class="dr-vcell dr-vcol-status" role="gridcell"><span class="ad-tag ad-tag-' + meta.tone + '">' + meta.label + '</span></span>' +
+      '</div>';
+    }
+    function updateDetailPerfUI() {
+      var totalAll = DETAIL_ROWS.length;
+      var matched = detailFiltered.length;
+      var rendered = Math.max(0, detailRange.end - detailRange.start);
+      var active = !!(detailFilter.keyword || detailFilter.status);
+      $('#drDetailCount').text(active ? '筛选结果 ' + formatInt(matched) + ' 条' : '共 ' + formatInt(totalAll) + ' 条');
+      $('#drDetailBadge').text('DOM 渲染 ' + rendered + ' 行');
+      var pct = matched ? (rendered / matched * 100).toFixed(1) + '%' : '0%';
+      $('#drDetailFoot').text('总数据 ' + formatInt(totalAll) + ' 条 · 当前筛选 ' + formatInt(matched) + ' 条 · DOM 仅渲染 ' + rendered + ' 行（占 ' + pct + '），滚动按可视窗口增量更新');
+    }
+    function renderDetailWindow(force) {
+      var total = detailFiltered.length;
+      var viewport = detailScroll.clientHeight || 352;
+      var scrollTop = detailScroll.scrollTop || 0;
+      var firstVisible = Math.floor(scrollTop / DETAIL_ROW_HEIGHT);
+      var start = total ? Math.max(0, firstVisible - DETAIL_OVERSCAN) : 0;
+      var count = Math.ceil(viewport / DETAIL_ROW_HEIGHT) + DETAIL_OVERSCAN * 2;
+      var end = total ? Math.min(total, start + count) : 0;
+      if (!force && detailRange.start === start && detailRange.end === end && detailRange.total === total) return;
+      detailRange = { start: start, end: end, total: total };
+      detailSpacer.style.height = (total * DETAIL_ROW_HEIGHT) + 'px';
+      if (!total) {
+        detailBody.style.transform = 'translateY(0)';
+        detailBody.innerHTML = '<div class="dr-empty"><strong>未找到匹配的明细数据</strong><span>试试更换关键词，或重置状态筛选条件</span></div>';
+      } else {
+        detailBody.style.transform = 'translateY(' + (start * DETAIL_ROW_HEIGHT) + 'px)';
+        detailBody.innerHTML = detailFiltered.slice(start, end).map(detailRowHtml).join('');
+      }
+      updateDetailPerfUI();
+    }
+    function applyDetailFilters() {
+      detailFilter.keyword = $.trim($('#drDetailKeyword').val() || '').toLowerCase();
+      detailFilter.status = $('#drDetailStatus').val() || '';
+      detailFiltered = DETAIL_ROWS.filter(function (row) {
+        if (detailFilter.status && row.status !== detailFilter.status) return false;
+        if (detailFilter.keyword) {
+          var hay = (row.id + ' ' + row.channel + ' ' + row.region + ' ' + row.category).toLowerCase();
+          if (hay.indexOf(detailFilter.keyword) < 0) return false;
+        }
+        return true;
+      });
+      detailScroll.scrollTop = 0;
+      renderDetailWindow(true);
+    }
+    var detailTicking = false;
+    detailScroll.addEventListener('scroll', function () {
+      if (detailTicking) return;
+      detailTicking = true;
+      requestAnimationFrame(function () {
+        detailTicking = false;
+        renderDetailWindow(false);
+      });
+    }, { passive: true });
+    var detailSearchTimer = 0;
+    $('#drDetailKeyword').on('input', function () {
+      clearTimeout(detailSearchTimer);
+      detailSearchTimer = setTimeout(applyDetailFilters, 160);
+    });
+    $('#drDetailForm').on('submit', function (e) {
+      e.preventDefault();
+      clearTimeout(detailSearchTimer);
+      applyDetailFilters();
+      return false;
+    });
+    $('#drDetailReset').on('click', function () {
+      $('#drDetailKeyword').val('');
+      $('#drDetailStatus').val('');
+      form.render('select', 'drDetailForm');
+      applyDetailFilters();
+    });
+
+    // ---------- 多维汇总与排行（按维度缓存） ----------
+    var pivotSeq = 0;
+    var currentDim = '';
+    function computePivot(dim) {
+      var map = {};
+      DETAIL_ROWS.forEach(function (row) {
+        var key = row[dim];
+        if (!map[key]) map[key] = { name: key, orders: 0, revenue: 0, profit: 0 };
+        var group = map[key];
+        group.orders += row.orders;
+        group.revenue += row.revenue;
+        group.profit += row.profit;
+      });
+      var groups = Object.keys(map).map(function (key) { return map[key]; });
+      var total = groups.reduce(function (sum, group) { return sum + group.revenue; }, 0);
+      groups.sort(function (a, b) { return b.revenue - a.revenue; });
+      groups.forEach(function (group, index) {
+        group.rank = index + 1;
+        group.share = total ? group.revenue / total * 100 : 0;
+        group.profitRate = group.revenue ? group.profit / group.revenue * 100 : 0;
+        group.tone = 'dr-c' + (index % 5);
+      });
+      return groups;
+    }
+    function renderPivotSkeleton(dim) {
+      $('#drPivotMeta').text((DIM_LABEL[dim] || '分组') + ' · 正在加载分组数据…');
+      $('#drShareBar').empty();
+      $('#drRankBody').html('<div class="dr-pivot-skel" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>');
+    }
+    function renderPivot(dim, groups, fromCache, elapsed) {
+      var meta = (DIM_LABEL[dim] || '分组') + ' · ' + groups.length + ' 个分组 · ' + (fromCache ? '缓存命中' : '异步加载完成') + ' · 渲染 ' + elapsed.toFixed(1) + ' ms';
+      $('#drPivotMeta').text(meta);
+      $('#drShareBar').html(groups.map(function (group) {
+        return '<span class="dr-share-seg ' + group.tone + '" title="' + esc(group.name + ' ' + group.share.toFixed(1) + '%') + '"></span>';
+      }).join(''));
+      $('#drShareBar .dr-share-seg').each(function (index) {
+        this.style.width = groups[index].share.toFixed(2) + '%';
+      });
+      var html = '';
+      groups.forEach(function (group) {
+        html += '<div class="dr-rank-row dr-rank-grid">' +
+          '<span class="dr-rank-no' + (group.rank <= 3 ? ' is-top' : '') + '">' + group.rank + '</span>' +
+          '<span class="dr-rank-name"><i class="dr-swatch ' + group.tone + '" aria-hidden="true"></i>' + esc(group.name) + '</span>' +
+          '<span class="dr-rank-num dr-rcol-revenue">' + formatInt(Math.round(group.revenue)) + '</span>' +
+          '<span class="dr-rank-num dr-rcol-orders">' + formatInt(group.orders) + '</span>' +
+          '<span class="dr-rank-profit dr-rcol-profit"><span class="dr-meter" aria-hidden="true"><span class="dr-meter-fill" data-width="' + Math.max(0, Math.min(100, group.profitRate)).toFixed(1) + '"></span></span><span class="dr-rank-pct">' + group.profitRate.toFixed(1) + '%</span></span>' +
+          '<span class="dr-rank-share dr-rcol-share">' + group.share.toFixed(1) + '%</span>' +
+        '</div>';
+      });
+      $('#drRankBody').html(html);
+      $('#drRankBody .dr-meter-fill').each(function () {
+        this.style.width = (this.getAttribute('data-width') || 0) + '%';
+      });
+    }
+    function loadPivot(dim) {
+      currentDim = dim;
+      var token = ++pivotSeq;
+      var cached = pivotCache[dim];
+      if (cached) {
+        var cacheStart = performance.now();
+        perf.hits++;
+        renderPivot(dim, cached, true, Math.max(0, performance.now() - cacheStart));
+        updatePerfUI();
+        return;
+      }
+      perf.misses++;
+      renderPivotSkeleton(dim);
+      updatePerfUI();
+      setTimeout(function () {
+        if (token !== pivotSeq) return;
+        var renderStart = performance.now();
+        var groups = computePivot(dim);
+        pivotCache[dim] = groups;
+        renderPivot(dim, groups, false, Math.max(0, performance.now() - renderStart));
+      }, 220);
+    }
+
+    // ---------- 组件初始化与事件 ----------
+    tabs.render({
+      elem: '#drPeriodTabs',
+      id: 'drPeriodTabs',
+      className: 'ad-tabs-segmented',
+      index: 1,
+      header: [{ title: '近 7 天' }, { title: '近 30 天' }, { title: '近 90 天' }],
+      body: [{ content: '' }, { content: '' }, { content: '' }]
+    });
+    tabs.render({
+      elem: '#drDimensionTabs',
+      id: 'drDimensionTabs',
+      className: 'ad-tabs-segmented',
+      index: 0,
+      header: [{ title: '渠道' }, { title: '地区' }, { title: '品类' }],
+      body: [{ content: '' }, { content: '' }, { content: '' }]
+    });
+    form.render('select', 'drDetailForm');
+
+    tabs.on('afterChange(drPeriodTabs)', function (info) {
+      var period = PERIODS[info.index];
+      if (!period || period === currentPeriod) return;
+      loadOverview(period, false);
+    });
+    tabs.on('afterChange(drDimensionTabs)', function (info) {
+      var dim = DIMENSIONS[info.index];
+      if (!dim || dim === currentDim) return;
+      loadPivot(dim);
+    });
+    form.on('select(drDetailStatus)', applyDetailFilters);
+
+    $('#drReloadBtn').on('click', function () {
+      loadOverview(currentPeriod, true);
+    });
+    $('#drClearCacheBtn').on('click', function () {
+      overviewCache = {};
+      pivotCache = {};
+      perf.hits = 0;
+      perf.misses = 0;
+      updatePerfUI();
+      layer.msg('周期与维度缓存已清空');
+    });
+
+    applyDetailFilters();
+    updatePerfUI();
+    loadOverview('30', false);
+    loadPivot('channel');
+  });
+})();
+  </script>
+</body>
+</html>

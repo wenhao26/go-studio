@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>基础元素 · Layui 2.13.9 组件文档与中台模板</title>
+  <link rel="stylesheet" href="assets/vendor/layui/css/layui.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <link rel="stylesheet" href="assets/css/docs.css">
+</head>
+<body class="ad-app" data-page="elements">
+  <div class="layui-layout layui-layout-admin">
+    <div class="layui-body">
+      <main class="ad-main">
+        <div class="ad-container">
+          <div class="ad-docs-layout">
+            <div class="ad-docs-main">
+          <header class="ad-page-head">
+            <div>
+              <h1>基础元素与排版</h1>
+              <p class="ad-page-desc">Cobalt Console 色彩、系统字体阶梯、按钮体系、软底状态标签、进度条与通用布局卡片。</p>
+            </div>
+            <div class="ad-page-actions">
+              <a class="layui-btn layui-btn-primary" href="table.html">下一节：数据查询与表格</a>
+            </div>
+          </header>
+
+          <section class="ad-doc-section" id="tokens">
+            <div class="ad-doc-section-head">
+              <h2>色彩 Token 与字体阶梯</h2>
+              <p class="ad-doc-section-desc">单一钴蓝主色只用于主按钮、激活导航与焦点态；语义色仅用于状态反馈；数字使用 tabular-nums 对齐。</p>
+            </div>
+
+            <div class="ad-swatch-grid">
+              <div class="ad-swatch"><span class="ad-swatch-chip ad-swatch-chip-primary"></span><div><div class="ad-swatch-name">主色 Cobalt</div><div class="ad-swatch-meta">--ad-primary · #2563eb</div></div></div>
+              <div class="ad-swatch"><span class="ad-swatch-chip ad-swatch-chip-bg"></span><div><div class="ad-swatch-name">冷灰画布</div><div class="ad-swatch-meta">--ad-bg · #f6f8fb</div></div></div>
+              <div class="ad-swatch"><span class="ad-swatch-chip ad-swatch-chip-surface"></span><div><div class="ad-swatch-name">纯白表面</div><div class="ad-swatch-meta">--ad-surface · #ffffff</div></div></div>
+              <div class="ad-swatch"><span class="ad-swatch-chip ad-swatch-chip-text"></span><div><div class="ad-swatch-name">标题文字</div><div class="ad-swatch-meta">--ad-text · #101828</div></div></div>
+              <div class="ad-swatch"><span class="ad-swatch-chip ad-swatch-chip-success"></span><div><div class="ad-swatch-name">正常 / 通过</div><div class="ad-swatch-meta">--ad-success · #16a34a</div></div></div>
+              <div class="ad-swatch"><span class="ad-swatch-chip ad-swatch-chip-warning"></span><div><div class="ad-swatch-name">待审 / 告警</div><div class="ad-swatch-meta">--ad-warning · #f59e0b</div></div></div>
+              <div class="ad-swatch"><span class="ad-swatch-chip ad-swatch-chip-danger"></span><div><div class="ad-swatch-name">异常 / 危险</div><div class="ad-swatch-meta">--ad-danger · #dc2626</div></div></div>
+              <div class="ad-swatch"><span class="ad-swatch-chip ad-swatch-chip-violet"></span><div><div class="ad-swatch-name">扩展分类</div><div class="ad-swatch-meta">--ad-violet · #7c3aed</div></div></div>
+            </div>
+
+            <div class="ad-type-scale">
+              <div class="ad-type-row"><span class="ad-type-h1">页面主标题 Page Title</span><span class="ad-swatch-meta">22px / 600 · h1</span></div>
+              <div class="ad-type-row"><span class="ad-type-h2">卡片与区块标题 Section Heading</span><span class="ad-swatch-meta">15px / 600 · .ad-card-title</span></div>
+              <div class="ad-type-row"><span class="ad-type-body">正文、表单控件与描述文本 Body Copy</span><span class="ad-swatch-meta">14px / 400</span></div>
+              <div class="ad-type-row"><span class="ad-type-table ad-num">表格正文与等宽数字 12,840 / 86.6%</span><span class="ad-swatch-meta">13px / tabular-nums</span></div>
+              <div class="ad-type-row"><span class="ad-type-sub">最小辅助说明、脚注与标签文字（不低于 12px）</span><span class="ad-swatch-meta">12px / --ad-text-3</span></div>
+            </div>
+          </section>
+
+          <section class="ad-doc-section" id="buttons">
+            <div class="ad-doc-section-head">
+              <h2>按钮体系</h2>
+              <p class="ad-doc-section-desc">一屏主按钮建议不超过 2 个；表格行内与次级动作统一用 .ad-link 文本按钮。</p>
+            </div>
+
+            <div class="ad-demo" data-demo="elem-buttons" data-title="按钮变体、尺寸与行内文本按钮" data-tags="Layui btn,.ad-link">
+              <div class="ad-demo-stage">
+                <div class="ad-doc-row">
+                  <button type="button" class="layui-btn">主操作按钮</button>
+                  <button type="button" class="layui-btn layui-btn-primary">次级按钮</button>
+                  <button type="button" class="layui-btn layui-btn-danger">危险操作</button>
+                  <button type="button" class="layui-btn layui-btn-primary" disabled>禁用状态</button>
+                </div>
+                <div class="ad-doc-row ad-mt-md">
+                  <button type="button" class="layui-btn layui-btn-sm"><i class="layui-icon layui-icon-addition" aria-hidden="true"></i> 小号按钮 sm</button>
+                  <button type="button" class="layui-btn layui-btn-primary layui-btn-xs">超小按钮 xs</button>
+                  <button type="button" class="ad-link">详情</button>
+                  <span class="ad-op-sep" aria-hidden="true"></span>
+                  <button type="button" class="ad-link ad-link-strong">重点链接</button>
+                  <span class="ad-op-sep" aria-hidden="true"></span>
+                  <button type="button" class="ad-link is-done" disabled>已完成</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="ad-doc-section" id="tags">
+            <div class="ad-doc-section-head">
+              <h2>软底状态标签、脉冲圆点与标识块</h2>
+              <p class="ad-doc-section-desc">用于列表状态列、详情头部标签与人物/分类首字标识。</p>
+            </div>
+
+            <div class="ad-demo" data-demo="elem-tags" data-title="软底状态标签（.ad-tag）与标识块（.ad-mark）" data-tags="M-02 状态标签">
+              <div class="ad-demo-stage">
+                <div class="ad-doc-row">
+                  <span class="ad-tag ad-tag-primary"><i class="ad-dot ad-dot-pulse" aria-hidden="true"></i>生成中</span>
+                  <span class="ad-tag ad-tag-warning"><i class="ad-dot" aria-hidden="true"></i>待审大纲</span>
+                  <span class="ad-tag ad-tag-success"><i class="layui-icon layui-icon-ok" aria-hidden="true"></i>已完成</span>
+                  <span class="ad-tag ad-tag-danger"><i class="ad-dot" aria-hidden="true"></i>异常告警</span>
+                  <span class="ad-tag ad-tag-neutral"><i class="layui-icon layui-icon-pause" aria-hidden="true"></i>已暂停</span>
+                  <span class="ad-tag ad-tag-violet">扩展分类</span>
+                </div>
+                <div class="ad-doc-row ad-mt-md">
+                  <span class="ad-mark ad-mark-primary">悬</span>
+                  <span class="ad-mark ad-mark-violet">科</span>
+                  <span class="ad-mark ad-mark-success">古</span>
+                  <span class="ad-mark ad-mark-warning">审</span>
+                  <span class="ad-mark ad-mark-danger">异</span>
+                  <span class="ad-mark ad-mark-sm ad-mark-neutral">小</span>
+                  <span class="ad-avatar ad-avatar-primary">许</span>
+                  <span class="ad-avatar ad-avatar-sm ad-avatar-primary">陈</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="ad-doc-section" id="progress">
+            <div class="ad-doc-section-head">
+              <h2>进度条与 KPI 指标卡</h2>
+              <p class="ad-doc-section-desc">KPI 卡片默认无投影，采用 1px 边框 + 10px 圆角；细进度条 .ad-meter 用于表格与分布统计。</p>
+            </div>
+
+            <div class="ad-demo" data-demo="elem-kpi-progress" data-title="KPI 指标网格（.ad-kpi-grid）与进度条" data-tags="M-02 KPI,element">
+              <div class="ad-demo-stage-muted">
+                <section class="ad-kpi-grid" aria-label="示例指标">
+                  <article class="ad-kpi">
+                    <div class="ad-kpi-top"><span class="ad-kpi-label">运行中任务</span><span class="ad-kpi-icon"><i class="layui-icon layui-icon-engine" aria-hidden="true"></i></span></div>
+                    <div class="ad-kpi-value"><span class="ad-num">12</span><span class="ad-kpi-unit">个</span></div>
+                    <p class="ad-kpi-note"><i class="ad-dot ad-dot-pulse" aria-hidden="true"></i>实时队列同步</p>
+                  </article>
+                  <article class="ad-kpi">
+                    <div class="ad-kpi-top"><span class="ad-kpi-label">本月交付量</span><span class="ad-kpi-icon"><i class="layui-icon layui-icon-ok-circle" aria-hidden="true"></i></span></div>
+                    <div class="ad-kpi-value"><span class="ad-num">386</span><span class="ad-kpi-unit">单</span></div>
+                    <p class="ad-kpi-note ad-tone-success"><i class="ad-dot" aria-hidden="true"></i>较上月 +14.2%</p>
+                  </article>
+                  <article class="ad-kpi">
+                    <div class="ad-kpi-top"><span class="ad-kpi-label">待人工审阅</span><span class="ad-kpi-icon"><i class="layui-icon layui-icon-notice" aria-hidden="true"></i></span></div>
+                    <div class="ad-kpi-value"><span class="ad-num">5</span><span class="ad-kpi-unit">项</span></div>
+                    <p class="ad-kpi-note ad-tone-warning"><i class="ad-dot" aria-hidden="true"></i>含 1 条超时告警</p>
+                  </article>
+                  <article class="ad-kpi">
+                    <div class="ad-kpi-top"><span class="ad-kpi-label">通过率</span><span class="ad-kpi-icon"><i class="layui-icon layui-icon-chart" aria-hidden="true"></i></span></div>
+                    <div class="ad-kpi-value"><span class="ad-num">91.4</span><span class="ad-kpi-unit">%</span></div>
+                    <p class="ad-kpi-note ad-tone-success"><i class="ad-dot" aria-hidden="true"></i>高于基线 85%</p>
+                  </article>
+                </section>
+
+                <div class="ad-card ad-mt-md">
+                  <div class="ad-doc-grid-2">
+                    <div>
+                      <div class="ad-progress-meta"><span>Layui 原生进度条（element.progress）</span><span class="ad-num">68%</span></div>
+                      <div class="layui-progress layui-progress-big ad-progress" lay-filter="demoProgress">
+                        <div class="layui-progress-bar" lay-percent="68%"></div>
+                      </div>
+                    </div>
+                    <div>
+                      <div class="ad-progress-meta"><span>细进度条（.ad-meter，表格/卡片常用）</span><span class="ad-num">78%</span></div>
+                      <div class="ad-meter"><span class="ad-meter-fill ad-meter-primary" data-pct="78"></span></div>
+                      <div class="ad-meter ad-mt-sm"><span class="ad-meter-fill ad-meter-success" data-pct="92"></span></div>
+                      <div class="ad-meter ad-mt-sm"><span class="ad-meter-fill ad-meter-warning" data-pct="55"></span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="ad-doc-section" id="timeline">
+            <div class="ad-doc-section-head">
+              <h2>键值详情列表与时间线</h2>
+              <p class="ad-doc-section-desc">常用于详情页侧栏、审阅记录与运行日志。</p>
+            </div>
+
+            <div class="ad-demo" data-demo="elem-kv-timeline" data-title="键值列表（.ad-desc-list）与时间线（.ad-timeline）" data-tags="M-07 详情">
+              <div class="ad-demo-stage-muted">
+                <div class="ad-doc-grid-2">
+                  <article class="ad-card">
+                    <div class="ad-card-head">
+                      <div><h3 class="ad-card-title">任务基础信息</h3></div>
+                      <span class="ad-tag ad-tag-success">正常</span>
+                    </div>
+                    <dl class="ad-desc-list">
+                      <div><dt>任务编号</dt><dd class="ad-mono">NOV-20261029-041</dd></div>
+                      <div><dt>负责人</dt><dd>许澄</dd></div>
+                      <div><dt>质量阈值</dt><dd>85 分 / 自动修订</dd></div>
+                      <div><dt>预估费用</dt><dd class="is-strong ad-num">¥ 38.72</dd></div>
+                    </dl>
+                  </article>
+
+                  <article class="ad-card">
+                    <div class="ad-card-head">
+                      <div><h3 class="ad-card-title">审阅时间线</h3></div>
+                      <span class="ad-card-meta">最近 3 条</span>
+                    </div>
+                    <ul class="layui-timeline ad-timeline">
+                      <li class="layui-timeline-item is-current" data-level="info">
+                        <i class="layui-timeline-axis"></i>
+                        <div class="layui-timeline-content layui-text">
+                          <div class="ad-log-time">10:44:18</div>
+                          <h4 class="ad-log-title">第 28 章正文生成中</h4>
+                          <p class="ad-log-desc">一致性校验通过，已并入章节目录</p>
+                        </div>
+                      </li>
+                      <li class="layui-timeline-item" data-level="warn">
+                        <i class="layui-timeline-axis"></i>
+                        <div class="layui-timeline-content layui-text">
+                          <div class="ad-log-time">10:38:06</div>
+                          <h4 class="ad-log-title">第 23 章一致性告警 · 已自动修订</h4>
+                          <p class="ad-log-desc">质量分 76 → 88</p>
+                        </div>
+                      </li>
+                      <li class="layui-timeline-item" data-level="error">
+                        <i class="layui-timeline-axis"></i>
+                        <div class="layui-timeline-content layui-text">
+                          <div class="ad-log-time">09:14:02</div>
+                          <h4 class="ad-log-title">模型并发限流 · 已重试恢复</h4>
+                          <p class="ad-log-desc">等待 12 秒后继续生成</p>
+                        </div>
+                      </li>
+                    </ul>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <footer class="ad-footer" id="pageFooter"></footer>
+            </div>
+
+            <aside class="ad-docs-toc" aria-label="本页目录">
+              <div class="ad-docs-toc-card">
+                <div class="ad-docs-toc-title">本页目录</div>
+                <a href="#tokens">色彩与字体</a>
+                <a href="#buttons">按钮体系</a>
+                <a href="#tags">标签与标识</a>
+                <a href="#progress">进度与指标卡</a>
+                <a href="#timeline">键值与时间线</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/layui/layui.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/docs-kit.js"></script>
+  <script src="assets/js/pages/elements.js"></script>
+</body>
+</html>

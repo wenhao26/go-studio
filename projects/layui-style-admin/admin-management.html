@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>管理员管理 · Layui 2.13.9 组件文档与中台模板</title>
+  <link rel="stylesheet" href="assets/vendor/layui/css/layui.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <link rel="stylesheet" href="assets/css/docs.css">
+  <style>
+    /* 本页专属样式：随页面内联，复用 admin.css 的 --ad-* token 与 .ad-crud-* 组件。 */
+    .am-kpi-grid{margin-bottom:16px}
+    .am-kpi-grid .ad-kpi{padding:14px 16px}
+    .am-kpi-grid .ad-kpi-value{font-size:24px}
+    .am-kpi-grid .ad-kpi-note{margin-top:6px}
+
+    .am-admin-cell{display:flex;align-items:center;gap:8px;min-width:0}
+    .am-admin-info{min-width:0;flex:1 1 auto}
+    .am-admin-btn{display:block;max-width:100%;padding:0;overflow:hidden;border:0;background:none;color:var(--ad-text);font-size:12px;font-weight:600;line-height:1.45;text-align:left;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+    .am-admin-btn:hover{color:var(--ad-primary-hover);text-decoration:underline}
+    .am-sub{overflow:hidden;margin-top:1px;color:var(--ad-text-3);font-size:11px;line-height:1.4;text-overflow:ellipsis;white-space:nowrap}
+    .am-tags{display:flex;align-items:center;flex-wrap:nowrap;gap:4px;min-width:0}
+    .am-more{color:var(--ad-text-3);font-size:11px;white-space:nowrap}
+    .am-protected{color:var(--ad-text-3);font-size:12px;white-space:nowrap}
+    .ad-app .ad-link.am-link-danger{color:var(--ad-danger-fg)}
+    .ad-app .ad-link.am-link-danger:hover{color:var(--ad-danger-fg)}
+
+    .am-role-options{display:flex;flex-direction:column;gap:8px}
+    .am-role-option{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--ad-border);border-radius:var(--ad-radius-md);background:var(--ad-surface);cursor:pointer;transition:border-color .15s,background .15s}
+    .am-role-option:hover{border-color:var(--ad-border-strong);background:var(--ad-surface-hover)}
+    .am-role-option.is-checked{border-color:var(--ad-primary-soft-border);background:var(--ad-primary-soft)}
+    .am-role-option.is-locked{cursor:default;opacity:.82}
+    .am-role-option input{flex-shrink:0;width:15px;height:15px;margin:2px 0 0;accent-color:var(--ad-primary)}
+    .am-role-option-main{min-width:0;flex:1 1 auto}
+    .am-role-option-main strong{display:block;color:var(--ad-text);font-size:13px;font-weight:600}
+    .am-role-option-main small{display:block;margin-top:2px;color:var(--ad-text-3);font-size:12px;line-height:1.5}
+    .am-role-target{margin:0 0 12px;color:var(--ad-text-2);font-size:13px;line-height:1.6}
+    .am-role-target strong{color:var(--ad-text)}
+    .am-role-modal .ad-form-errors{margin-bottom:12px}
+
+    .am-modal-form .ad-form-grid{gap:14px 16px}
+    .am-modal-form .ad-form-errors{margin-bottom:14px}
+    .am-modal-form .ad-field.is-error .layui-input,
+    .am-modal-form .ad-field.is-error .layui-textarea,
+    .am-modal-form .ad-field.is-error .layui-form-select .layui-input{border-color:var(--ad-danger-fg)}
+    .am-modal-form .ad-field-error{display:block}
+    .am-modal-form .ad-field-error[hidden]{display:none}
+    .ad-app .am-modal-layer .layui-layer-content{max-height:calc(100vh - 190px);overflow-y:auto}
+    .am-modal-hint{margin:12px 0 0;color:var(--ad-text-3);font-size:12px;line-height:1.55}
+
+    .am-drawer{height:100%;overflow-y:auto;padding:16px 16px 22px;background:var(--ad-surface-muted)}
+    .am-drawer-body{display:flex;flex-direction:column;gap:12px}
+    .am-drawer-card{padding:16px;border:1px solid var(--ad-border);border-radius:var(--ad-radius-lg);background:var(--ad-surface)}
+    .am-drawer-head{display:flex;align-items:center;gap:10px}
+    .am-drawer-avatar{display:inline-grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:var(--ad-radius-pill);background:var(--ad-primary-soft);color:var(--ad-primary-soft-text);font-size:16px;font-weight:600}
+    .am-drawer-head-main{min-width:0;flex:1 1 auto}
+    .am-drawer-name{margin:0;color:var(--ad-text);font-size:16px;font-weight:600;line-height:1.4}
+    .am-drawer-account{margin:2px 0 0;overflow:hidden;color:var(--ad-text-3);font-size:12px;text-overflow:ellipsis;white-space:nowrap}
+    .am-drawer-roles{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+    .am-drawer-card .ad-desc-list>div{padding:7px 0}
+    .am-drawer-sec-title{margin:0 0 6px;color:var(--ad-text);font-size:13px;font-weight:600}
+    .am-drawer-tip{margin:0 0 10px;color:var(--ad-text-3);font-size:12px;line-height:1.55}
+    .am-perm-list{display:flex;flex-wrap:wrap;gap:6px}
+    .am-timeline{display:flex;flex-direction:column;gap:0;margin:0;padding:0;list-style:none}
+    .am-timeline li{position:relative;display:flex;gap:10px;padding:0 0 14px 0}
+    .am-timeline li:last-child{padding-bottom:0}
+    .am-timeline li::before{content:"";position:absolute;top:14px;bottom:0;left:4px;width:1px;background:var(--ad-divider)}
+    .am-timeline li:last-child::before{display:none}
+    .am-timeline-dot{position:relative;z-index:1;flex:0 0 9px;width:9px;height:9px;margin-top:5px;border:2px solid var(--ad-border-strong);border-radius:var(--ad-radius-pill);background:var(--ad-surface)}
+    .am-timeline li.is-done .am-timeline-dot{border-color:var(--ad-primary);background:var(--ad-primary)}
+    .am-timeline-text{min-width:0}
+    .am-timeline-text strong{display:block;color:var(--ad-text-2);font-size:12px;font-weight:600;line-height:1.45}
+    .am-timeline-text span{display:block;margin-top:2px;color:var(--ad-text-3);font-size:11px;line-height:1.5;word-break:break-word}
+
+    @media (max-width:767px){
+      .am-kpi-grid{gap:10px;margin-bottom:12px}
+      .am-kpi-grid .ad-kpi{padding:12px}
+      .am-kpi-grid .ad-kpi-value{font-size:21px}
+    }
+  </style>
+</head>
+<body class="ad-app" data-page="admin-management">
+  <div class="layui-layout layui-layout-admin">
+    <div class="layui-body">
+      <main class="ad-main">
+        <div class="ad-container">
+          <div class="ad-docs-layout">
+            <div class="ad-docs-main">
+              <header class="ad-page-head">
+                <div>
+                  <h1>管理员管理</h1>
+                  <p class="ad-page-desc">管理员管理实战页：把 KPI 汇总、多条件查询、状态 Tabs、Layui Table 分页、新增/编辑校验弹层、角色分配、批量启停、详情抽屉与 CSV 导出组合成完整的中台账号管理页面。</p>
+                </div>
+                <div class="ad-page-actions">
+                  <a class="layui-btn layui-btn-primary" href="transfer.html">上一节：穿梭框组件</a>
+                  <a class="layui-btn" href="permission-allocation.html">下一节：权限分配管理</a>
+                </div>
+              </header>
+
+              <section class="ad-doc-section" id="am-practice-sec">
+                <div class="ad-doc-section-head">
+                  <h2>管理员管理完整范式</h2>
+                  <p class="ad-doc-section-desc">数据保存在浏览器内存中，所有操作即时生效：试试按状态切换 Tabs、按关键词/角色/部门筛选、勾选批量启用或停用、点击姓名打开右侧详情抽屉、新增或编辑管理员，或为账号重新分配角色。</p>
+                </div>
+
+                <div class="ad-demo" data-demo="admin-management" data-title="管理员管理：KPI + 多条件查询 + 状态 Tabs + 分页表格 + 新增/编辑 + 角色分配 + 批量 + 抽屉 + 导出" data-tags="table,form,tabs,layer,权限">
+                  <div class="ad-demo-stage-muted">
+                    <div class="ad-kpi-grid am-kpi-grid" aria-label="管理员指标汇总">
+                      <article class="ad-kpi">
+                        <div class="ad-kpi-top">
+                          <span class="ad-kpi-label">当前范围管理员</span>
+                          <span class="ad-kpi-icon"><i class="layui-icon layui-icon-user" aria-hidden="true"></i></span>
+                        </div>
+                        <div class="ad-kpi-value"><span id="amKpiTotal">0</span><span class="ad-kpi-unit">位</span></div>
+                        <p class="ad-kpi-foot">随关键词、角色与部门筛选实时重算</p>
+                      </article>
+                      <article class="ad-kpi">
+                        <div class="ad-kpi-top">
+                          <span class="ad-kpi-label">已启用</span>
+                          <span class="ad-kpi-icon"><i class="layui-icon layui-icon-username" aria-hidden="true"></i></span>
+                        </div>
+                        <div class="ad-kpi-value"><span id="amKpiActive">0</span><span class="ad-kpi-unit">位</span></div>
+                        <p class="ad-kpi-foot">可以正常登录后台的管理员账号</p>
+                      </article>
+                      <article class="ad-kpi">
+                        <div class="ad-kpi-top">
+                          <span class="ad-kpi-label">已停用</span>
+                          <span class="ad-kpi-icon"><i class="layui-icon layui-icon-set" aria-hidden="true"></i></span>
+                        </div>
+                        <div class="ad-kpi-value"><span id="amKpiDisabled">0</span><span class="ad-kpi-unit">位</span></div>
+                        <p class="ad-kpi-foot">被管理员或批量操作停用的账号</p>
+                      </article>
+                      <article class="ad-kpi">
+                        <div class="ad-kpi-top">
+                          <span class="ad-kpi-label">已锁定</span>
+                          <span class="ad-kpi-icon"><i class="layui-icon layui-icon-auz" aria-hidden="true"></i></span>
+                        </div>
+                        <div class="ad-kpi-value"><span id="amKpiLocked">0</span><span class="ad-kpi-unit">位</span></div>
+                        <p class="ad-kpi-foot">连续登录失败触发锁定，可手动启用恢复</p>
+                      </article>
+                    </div>
+
+                    <section class="ad-crud-card" aria-label="管理员列表">
+                      <div class="ad-crud-head">
+                        <div>
+                          <h3 class="ad-crud-title">管理员列表</h3>
+                          <p class="ad-crud-sub">演示数据共 12 位，存于浏览器内存；超级管理员为内置账号，不允许停用</p>
+                        </div>
+                        <div class="ad-crud-actions">
+                          <button type="button" class="layui-btn layui-btn-primary" id="amRefresh"><i class="layui-icon layui-icon-refresh" aria-hidden="true"></i> 刷新</button>
+                          <button type="button" class="layui-btn layui-btn-primary" id="amExport"><i class="layui-icon layui-icon-download-circle" aria-hidden="true"></i> 导出 CSV</button>
+                          <button type="button" class="layui-btn" id="amCreateBtn"><i class="layui-icon layui-icon-addition" aria-hidden="true"></i> 新增管理员</button>
+                        </div>
+                      </div>
+
+                      <div class="ad-crud-filter">
+                        <form class="layui-form ad-crud-form" id="amFilterForm" lay-filter="amFilterForm" autocomplete="off" aria-label="管理员筛选">
+                          <div class="ad-crud-field">
+                            <label for="amKeyword">关键词</label>
+                            <input type="text" id="amKeyword" class="layui-input" maxlength="30" placeholder="姓名 / 账号 / 手机号 / 邮箱">
+                          </div>
+                          <div class="ad-crud-field">
+                            <label for="amRole">角色</label>
+                            <select id="amRole" lay-filter="amRole" aria-label="角色">
+                              <option value="">全部角色</option>
+                              <option value="super">超级管理员</option>
+                              <option value="ops">运营管理员</option>
+                              <option value="editor">内容编辑</option>
+                              <option value="analyst">数据分析</option>
+                              <option value="support">客服专员</option>
+                            </select>
+                          </div>
+                          <div class="ad-crud-field">
+                            <label for="amDept">部门</label>
+                            <select id="amDept" lay-filter="amDept" aria-label="部门">
+                              <option value="">全部部门</option>
+                              <option value="内容运营部">内容运营部</option>
+                              <option value="平台技术部">平台技术部</option>
+                              <option value="市场增长部">市场增长部</option>
+                              <option value="客户成功部">客户成功部</option>
+                              <option value="数据策略部">数据策略部</option>
+                            </select>
+                          </div>
+                        </form>
+                        <div class="ad-crud-filter-actions">
+                          <button type="button" class="layui-btn" id="amSearch"><i class="layui-icon layui-icon-search" aria-hidden="true"></i> 查询</button>
+                          <button type="button" class="layui-btn layui-btn-primary" id="amReset"><i class="layui-icon layui-icon-refresh" aria-hidden="true"></i> 重置</button>
+                        </div>
+                      </div>
+
+                      <div class="ad-crud-bar">
+                        <div id="amStatusTabs" class="ad-tabs-filter ad-crud-tabs"></div>
+                        <span class="ad-crud-result">筛选结果 <strong id="amResultCount">0</strong> 位</span>
+                      </div>
+
+                      <div class="ad-crud-table">
+                        <div class="ad-bulk-bar" id="amBulkBar" hidden>
+                          <span>已选 <strong id="amBulkCount">0</strong> 位管理员</span>
+                          <div class="ad-bulk-actions">
+                            <button type="button" class="layui-btn layui-btn-primary" id="amBulkEnable">批量启用</button>
+                            <button type="button" class="layui-btn layui-btn-primary" id="amBulkDisable">批量停用</button>
+                            <button type="button" class="layui-btn layui-btn-primary" id="amBulkExport">导出所选</button>
+                            <button type="button" class="ad-link" id="amBulkClear">取消选择</button>
+                          </div>
+                        </div>
+                        <table id="amTable" lay-filter="amTable"></table>
+                        <p class="ad-table-foot" id="amRangeText"></p>
+                      </div>
+                    </section>
+                  </div>
+                </div>
+              </section>
+
+              <section class="ad-doc-section" id="am-api-sec">
+                <div class="ad-doc-section-head">
+                  <h2>实战要点与 API 速查</h2>
+                  <p class="ad-doc-section-desc">页面专属 CSS / JS 均写在本 HTML 内，复用 <code>admin.css</code> 的 token 与 <code>.ad-crud-*</code> 组件；接入真实项目时把内存管理员数组替换为接口返回即可。</p>
+                </div>
+                <div class="ad-api-wrap">
+                  <table class="ad-api-table">
+                    <thead>
+                      <tr><th>能力</th><th>关键调用</th><th>说明</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>查询、KPI 与状态计数</td>
+                        <td><code>baseRows()</code> + 更新 KPI 与 <code>.ad-tab-count</code></td>
+                        <td>先按关键词、角色、部门过滤得到基础集合，再按状态拆分计数；状态 Tabs 只影响表格数据，不改变顶部 KPI 口径。</td>
+                      </tr>
+                      <tr>
+                        <td>状态 Tabs 联动</td>
+                        <td><code>tabs.on('afterChange(amStatusTabs)', fn)</code></td>
+                        <td>Layui 2.13.9 回调参数使用 <code>info.index</code> 映射状态值；重置筛选时通过 <code>tabs.change('amStatusTabs', 0)</code> 回到「全部」。</td>
+                      </tr>
+                      <tr>
+                        <td>刷新时清空勾选</td>
+                        <td><code>$.extend({}, row)</code> 后 <code>delete copy.LAY_CHECKED</code></td>
+                        <td>重新交给表格的数据必须浅拷贝并移除 <code>LAY_CHECKED</code>，否则 Layui 会把勾选状态回写到内存原数据。</td>
+                      </tr>
+                      <tr>
+                        <td>新增 / 编辑弹层</td>
+                        <td><code>layer.open</code> + <code>form.render(null, 'amAdminForm')</code></td>
+                        <td>每次打开重新渲染 Layui 下拉；校验失败聚焦顶部错误摘要，字段保留用户输入；登录账号、手机号、邮箱分别做唯一性校验。</td>
+                      </tr>
+                      <tr>
+                        <td>角色分配与内置保护</td>
+                        <td><code>amRoleOptions</code> 复选组 + <code>builtin</code> 标记</td>
+                        <td>超级管理员为内置角色，在分配弹层中固定勾选且不可取消；其他账号至少保留 1 个可分配角色。内置账号在列表与批量停用中自动跳过。</td>
+                      </tr>
+                      <tr>
+                        <td>批量操作与导出</td>
+                        <td><code>table.checkStatus('amTable')</code> + <code>Blob</code></td>
+                        <td>批量启用/停用后同步 KPI、页签计数与表格；导出带 UTF-8 BOM 的 CSV，直接下载且不发起网络请求。</td>
+                      </tr>
+                      <tr>
+                        <td>详情抽屉</td>
+                        <td><code>layer.open({ type: 1, offset: 'r', anim: 'slideLeft', skin: 'ad-layer-drawer' })</code></td>
+                        <td>直接打开时在页面内弹出；SPA iframe 内通过 <code>postMessage('ad:drawer')</code> 交给壳层渲染，抽屉始终贴住视口右侧。</td>
+                      </tr>
+                      <tr>
+                        <td>响应式列与空态</td>
+                        <td><code>ResizeObserver</code> + <code>table.reload</code></td>
+                        <td>按容器宽度依次收起最近登录、部门、角色、状态与复选框列；关键词无匹配时展示 Layui 空态文案。</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="ad-callout">
+                  <i class="layui-icon layui-icon-tips" aria-hidden="true"></i>
+                  <div>真实业务中管理员的新增、停用、角色分配必须由服务端再次校验权限与唯一性，并写入审计日志；这里用 12 位内存数据演示前端交互闭环，刷新页面即可恢复初始状态。</div>
+                </div>
+              </section>
+
+              <footer class="ad-footer" id="pageFooter"></footer>
+            </div>
+
+            <aside class="ad-docs-toc" aria-label="本页目录">
+              <div class="ad-docs-toc-card">
+                <div class="ad-docs-toc-title">本页目录</div>
+                <a href="#am-practice-sec">管理员管理完整范式</a>
+                <a href="#am-api-sec">实战要点与 API 速查</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/layui/layui.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/docs-kit.js"></script>
+  <script>
+(function () {
+  'use strict';
+
+  if (window.DocsKit) {
+    var practiceJs = [
+      "layui.use(['table', 'form', 'tabs', 'layer'], function () {",
+      "  var $ = layui.$, form = layui.form, table = layui.table, tabs = layui.tabs, layer = layui.layer;",
+      "",
+      "  // 1. 内存管理员数据：传给 table 前浅拷贝并删除 LAY_CHECKED",
+      "  var admins = loadAdmins();",
+      "  var filters = { keyword: '', role: '', dept: '' };",
+      "  var status = '';",
+      "",
+      "  function baseRows() {",
+      "    var kw = String(filters.keyword || '').trim().toLowerCase();",
+      "    return admins.filter(function (row) {",
+      "      if (filters.role && row.roles.indexOf(filters.role) < 0) return false;",
+      "      if (filters.dept && row.dept !== filters.dept) return false;",
+      "      if (kw && (row.name + ' ' + row.account + ' ' + row.phone + ' ' + row.email).toLowerCase().indexOf(kw) < 0) return false;",
+      "      return true;",
+      "    });",
+      "  }",
+      "  function filtered() {",
+      "    var rows = baseRows();",
+      "    return status ? rows.filter(function (row) { return row.status === status; }) : rows;",
+      "  }",
+      "",
+      "  // 2. KPI 与状态页签计数：先按非状态条件求 base，再分状态计数",
+      "  function syncDerived() {",
+      "    var base = baseRows();",
+      "    $('#amKpiTotal').text(base.length);",
+      "    $('#amKpiActive').text(base.filter(function (r) { return r.status === 'active'; }).length);",
+      "    $('#amKpiDisabled').text(base.filter(function (r) { return r.status === 'disabled'; }).length);",
+      "    $('#amKpiLocked').text(base.filter(function (r) { return r.status === 'locked'; }).length);",
+      "    $('#amStatusTabs .layui-tabs-header > li').each(function (index) {",
+      "      var value = STATUS_LIST[index] ? STATUS_LIST[index].value : '';",
+      "      var count = value ? base.filter(function (r) { return r.status === value; }).length : base.length;",
+      "      $(this).find('.ad-tab-count').text(count);",
+      "    });",
+      "  }",
+      "",
+      "  // 3. 表格渲染：状态 Tabs、筛选与批量操作统一走 reloadTable()",
+      "  table.render({",
+      "    elem: '#amTable', id: 'amTable', data: cloneRows(filtered()),",
+      "    page: { curr: 1, limit: 5, limits: [5, 10, 20] },",
+      "    cols: buildCols(tableHostWidth()),",
+      "    done: function (res, curr, count) {",
+      "      $('#amResultCount').text(count);",
+      "      updateRangeText(curr, count, currentLimit());",
+      "      syncBulkBar();",
+      "    }",
+      "  });",
+      "",
+      "  tabs.on('afterChange(amStatusTabs)', function (info) {",
+      "    var next = STATUS_LIST[info.index];",
+      "    if (!next || next.value === status) return;",
+      "    status = next.value;",
+      "    reloadTable(1);",
+      "  });",
+      "  $('#amSearch').on('click', function () { applyFilters(); });",
+      "  $('#amReset').on('click', function () { resetFilters(); });",
+      "  $('#amCreateBtn').on('click', function () { openAdminModal('add'); });",
+      "  $('#amExport').on('click', function () { exportCsv(filtered(), '管理员列表.csv'); });",
+      "  table.on('tool(amTable)', function (obj) {",
+      "    if (obj.event === 'detail') return openDrawer(obj.data);",
+      "    if (obj.event === 'edit') return openAdminModal('edit', obj.data);",
+      "    if (obj.event === 'roles') return openRoleModal(obj.data);",
+      "    if (obj.event === 'disable') return disableAdmin(obj.data);",
+      "    if (obj.event === 'enable') return enableAdmin(obj.data);",
+      "  });",
+      "});"
+    ].join('\n');
+    window.DocsKit.registerJs({ 'admin-management': practiceJs });
+  }
+
+  layui.use(['table', 'form', 'tabs', 'layer'], function () {
+    var $ = layui.$, form = layui.form, table = layui.table, tabs = layui.tabs, layer = layui.layer;
+
+    function esc(value) {
+      return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+    function pad2(n) { return n < 10 ? '0' + n : String(n); }
+    function todayStr() {
+      var d = new Date();
+      return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+    }
+    function nowTimeStr() {
+      var d = new Date();
+      return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+    }
+
+    var ROLE_META = {
+      super: { name: '超级管理员', tone: 'violet', desc: '内置角色，拥有全部菜单与操作权限，账号不可停用' },
+      ops: { name: '运营管理员', tone: 'primary', desc: '负责内容运营、订单履约与活动排期' },
+      editor: { name: '内容编辑', tone: 'success', desc: '负责作品、章节内容的创建与维护' },
+      analyst: { name: '数据分析', tone: 'warning', desc: '查看经营报表并导出数据' },
+      support: { name: '客服专员', tone: 'neutral', desc: '处理订单查询与售后工单' }
+    };
+    var ASSIGNABLE_ROLES = ['ops', 'editor', 'analyst', 'support'];
+    var ROLE_PERMS = {
+      super: ['全部菜单', '角色权限分配', '系统设置'],
+      ops: ['工作台', '内容管理', '订单管理', '数据报表'],
+      editor: ['工作台', '内容管理'],
+      analyst: ['工作台', '数据报表'],
+      support: ['工作台', '订单管理']
+    };
+    var DEPARTMENTS = ['内容运营部', '平台技术部', '市场增长部', '客户成功部', '数据策略部'];
+    var STATUS_LIST = [
+      { value: '', title: '全部' },
+      { value: 'active', title: '启用' },
+      { value: 'disabled', title: '停用' },
+      { value: 'locked', title: '已锁定' }
+    ];
+    var STATUS_META = {
+      active: { label: '启用', tone: 'success' },
+      disabled: { label: '停用', tone: 'neutral' },
+      locked: { label: '已锁定', tone: 'warning' }
+    };
+
+    var SEED = [
+      ['AM2024001', '许澄', 'xu_cheng', '13800001001', 'xucheng@example.com', '平台技术部', ['super'], 'active', true, '2026-12-24 09:12', '2024-03-12', '系统内置超级管理员，负责账号与权限治理'],
+      ['AM2024002', '沈砚', 'shen_yan', '13800001002', 'shenyan@example.com', '内容运营部', ['ops', 'editor'], 'active', false, '2026-12-24 08:40', '2024-06-18', '内容中台运营负责人'],
+      ['AM2024003', '顾砚秋', 'gu_yanqiu', '13800001003', 'guyanqiu@example.com', '内容运营部', ['editor'], 'active', false, '2026-12-23 18:22', '2024-08-02', '古言频道主编'],
+      ['AM2024004', '林深', 'lin_shen', '13800001004', 'linshen@example.com', '内容运营部', ['editor'], 'active', false, '2026-12-23 16:05', '2024-09-15', '科幻频道内容编辑'],
+      ['AM2024068', '周既白', 'zhou_jibai', '13800001005', 'zhoujibai@example.com', '市场增长部', ['ops'], 'locked', false, '2026-12-21 18:02', '2025-01-08', '连续登录失败已锁定，可手动启用恢复'],
+      ['AM2025011', '苏晚晴', 'su_wanqing', '13800001006', 'suwanqing@example.com', '数据策略部', ['analyst'], 'active', false, '2026-12-24 07:55', '2025-02-21', '负责经营数据日报与专题分析'],
+      ['AM2025018', '陆时雨', 'lu_shiyu', '13800001007', 'lushiyu@example.com', '客户成功部', ['support'], 'active', false, '2026-12-24 09:30', '2025-03-17', '售后工单一线客服'],
+      ['AM2025026', '唐知夏', 'tang_zhixia', '13800001008', 'tangzhixia@example.com', '客户成功部', ['support'], 'disabled', false, '2026-12-10 11:20', '2025-05-09', '已转岗，账号暂时停用'],
+      ['AM2025033', '江屿川', 'jiang_yuchuan', '13800001009', 'jiangyuchuan@example.com', '内容运营部', ['editor'], 'locked', false, '2026-12-19 20:14', '2025-06-24', '密码连续输错已锁定'],
+      ['AM2025041', '温如许', 'wen_ruxu', '13800001010', 'wenruxu@example.com', '市场增长部', ['ops'], 'active', false, '2026-12-23 14:10', '2025-08-12', '活动投放与渠道运营'],
+      ['AM2025049', '白露生', 'bai_lusheng', '13800001011', 'bailusheng@example.com', '数据策略部', ['analyst'], 'disabled', false, '2026-12-12 09:48', '2025-10-06', '外包项目结束，账号已停用'],
+      ['AM2025056', '叶知秋', 'ye_zhiqiu', '13800001012', 'yezhiqiu@example.com', '客户成功部', ['support'], 'active', false, '2026-12-24 08:03', '2025-11-20', '售后工单与回访专员']
+    ];
+
+    var admins = SEED.map(function (row) {
+      return {
+        id: row[0], name: row[1], account: row[2], phone: row[3], email: row[4], dept: row[5],
+        roles: row[6].slice(), status: row[7], builtin: row[8], lastLogin: row[9],
+        createdAt: row[10], remark: row[11]
+      };
+    });
+
+    var filters = { keyword: '', role: '', dept: '' };
+    var status = '';
+    var currentPageNo = 1;
+    var currentLimit = 5;
+    var PAGE_LIMITS = [5, 10, 20];
+    var currentWidth = 0;
+    var lastColsKey = '';
+    var modalLayerIndex = null;
+    var roleLayerIndex = null;
+    var seq = 0;
+
+    function statusTag(code) {
+      var meta = STATUS_META[code] || { label: code || '—', tone: 'neutral' };
+      return '<span class="ad-tag ad-tag-' + meta.tone + '"><i class="ad-dot" aria-hidden="true"></i>' + esc(meta.label) + '</span>';
+    }
+    function roleTag(key) {
+      var meta = ROLE_META[key];
+      if (!meta) return '<span class="ad-tag ad-tag-neutral">' + esc(key) + '</span>';
+      return '<span class="ad-tag ad-tag-' + meta.tone + '">' + esc(meta.name) + '</span>';
+    }
+    function roleCell(row) {
+      var roles = row.roles || [];
+      if (!roles.length) return '<span class="am-sub">未分配</span>';
+      var html = roleTag(roles[0]);
+      if (roles.length > 1) {
+        var names = roles.map(function (key) { return (ROLE_META[key] || {}).name || key; }).join('、');
+        html += '<span class="am-more" title="' + esc(names) + '">+' + (roles.length - 1) + '</span>';
+      }
+      return '<div class="am-tags">' + html + '</div>';
+    }
+    function avatarTone(code) {
+      return code === 'active' ? 'primary' : (code === 'locked' ? 'warning' : 'neutral');
+    }
+    function rowActions(row) {
+      var html = '<button type="button" class="ad-link" lay-event="edit">编辑</button>' +
+        '<span class="ad-op-sep" aria-hidden="true"></span>' +
+        '<button type="button" class="ad-link" lay-event="roles">角色</button>' +
+        '<span class="ad-op-sep" aria-hidden="true"></span>';
+      if (row.builtin) {
+        html += '<span class="am-protected" title="系统内置账号不可停用">内置</span>';
+      } else if (row.status === 'active') {
+        html += '<button type="button" class="ad-link am-link-danger" lay-event="disable">停用</button>';
+      } else {
+        html += '<button type="button" class="ad-link" lay-event="enable">启用</button>';
+      }
+      return html;
+    }
+    function buildCols(width) {
+      var cols = [];
+      if (width >= 390) cols.push({ type: 'checkbox', width: 40 });
+      cols.push({
+        field: 'name', title: '管理员', minWidth: 140,
+        templet: function (row) {
+          return '<div class="am-admin-cell">' +
+            '<span class="ad-avatar ad-avatar-sm ad-avatar-' + avatarTone(row.status) + '">' + esc(String(row.name).slice(0, 1)) + '</span>' +
+            '<div class="am-admin-info">' +
+              '<button type="button" class="am-admin-btn" lay-event="detail">' + esc(row.name) + '</button>' +
+              '<div class="am-sub">' + esc(row.account) + (row.builtin ? ' · 内置' : '') + '</div>' +
+            '</div>' +
+          '</div>';
+        }
+      });
+      cols.push({ field: 'roles', title: '角色', width: 124, hide: width < 560, templet: roleCell });
+      cols.push({
+        field: 'dept', title: '部门', width: 94, hide: width < 700,
+        templet: function (row) { return '<span class="am-sub">' + esc(row.dept) + '</span>'; }
+      });
+      cols.push({
+        field: 'status', title: '状态', width: 82, hide: width < 450,
+        templet: function (row) { return statusTag(row.status); }
+      });
+      cols.push({
+        field: 'lastLogin', title: '最近登录', width: 122, hide: width < 820,
+        templet: function (row) {
+          if (row.lastLogin === '从未登录') return '<span class="am-sub">从未登录</span>';
+          var parts = String(row.lastLogin).split(' ');
+          return '<div class="am-sub">' + esc(parts[0] || '') + '</div><div class="am-sub">' + esc(parts[1] || '') + '</div>';
+        }
+      });
+      cols.push({ title: '操作', width: 118, align: 'right', templet: rowActions });
+      return [cols];
+    }
+    function tableHostWidth() {
+      var host = document.querySelector('.ad-crud-table');
+      if (!host) return 900;
+      var cs = getComputedStyle(host);
+      return Math.max(0, host.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0));
+    }
+    function colsKey(width) {
+      return [
+        width >= 390 ? '1' : '0',
+        width >= 560 ? '1' : '0',
+        width >= 700 ? '1' : '0',
+        width >= 450 ? '1' : '0',
+        width >= 820 ? '1' : '0'
+      ].join('');
+    }
+    function cloneRows(rows) {
+      return rows.map(function (row) {
+        var copy = $.extend({}, row);
+        copy.roles = (row.roles || []).slice();
+        delete copy.LAY_CHECKED;
+        return copy;
+      });
+    }
+    function syncBulkBar() {
+      var picked = table.checkStatus('amTable').data || [];
+      $('#amBulkBar').prop('hidden', picked.length === 0);
+      $('#amBulkCount').text(picked.length);
+    }
+    function updateRangeText(curr, total, limit) {
+      if (!total) {
+        $('#amRangeText').text('共 0 位管理员，当前没有可显示的记录');
+        return;
+      }
+      var from = (curr - 1) * limit + 1;
+      var to = Math.min(curr * limit, total);
+      $('#amRangeText').text('显示第 ' + from + '—' + to + ' 条，共 ' + total + ' 位管理员（每页 ' + limit + ' 条）');
+    }
+    function reloadTable(page) {
+      var rows = filtered();
+      var maxPage = Math.max(1, Math.ceil(rows.length / currentLimit));
+      var next = page == null ? currentPageNo : page;
+      if (next > maxPage) next = maxPage;
+      if (next < 1) next = 1;
+      currentPageNo = next;
+      table.reload('amTable', {
+        data: cloneRows(rows),
+        page: { curr: currentPageNo, limit: currentLimit, limits: PAGE_LIMITS }
+      });
+    }
+    function applyCols() {
+      currentWidth = tableHostWidth();
+      lastColsKey = colsKey(currentWidth);
+      table.reload('amTable', {
+        cols: buildCols(currentWidth),
+        data: cloneRows(filtered()),
+        page: { curr: currentPageNo, limit: currentLimit, limits: PAGE_LIMITS }
+      });
+    }
+    function baseRows() {
+      var kw = String(filters.keyword || '').trim().toLowerCase();
+      return admins.filter(function (row) {
+        if (filters.role && row.roles.indexOf(filters.role) < 0) return false;
+        if (filters.dept && row.dept !== filters.dept) return false;
+        if (kw && (row.name + ' ' + row.account + ' ' + row.phone + ' ' + row.email).toLowerCase().indexOf(kw) < 0) return false;
+        return true;
+      });
+    }
+    function filtered() {
+      var rows = baseRows();
+      return status ? rows.filter(function (row) { return row.status === status; }) : rows;
+    }
+    function syncDerived() {
+      var base = baseRows();
+      var active = 0;
+      var disabled = 0;
+      var locked = 0;
+      base.forEach(function (row) {
+        if (row.status === 'active') active += 1;
+        else if (row.status === 'disabled') disabled += 1;
+        else if (row.status === 'locked') locked += 1;
+      });
+      $('#amKpiTotal').text(base.length);
+      $('#amKpiActive').text(active);
+      $('#amKpiDisabled').text(disabled);
+      $('#amKpiLocked').text(locked);
+      $('#amStatusTabs .layui-tabs-header > li').each(function (index) {
+        var item = STATUS_LIST[index];
+        if (!item) return;
+        var count = item.value ? base.filter(function (row) { return row.status === item.value; }).length : base.length;
+        $(this).find('.ad-tab-count').text(count);
+      });
+    }
+    function readFilters() {
+      filters.keyword = $.trim($('#amKeyword').val() || '');
+      filters.role = $('#amRole').val() || '';
+      filters.dept = $('#amDept').val() || '';
+    }
+    function applyFilters() {
+      readFilters();
+      syncDerived();
+      currentPageNo = 1;
+      reloadTable(1);
+    }
+    function resetFilters() {
+      $('#amKeyword').val('');
+      $('#amRole, #amDept').val('');
+      form.render('select');
+      filters = { keyword: '', role: '', dept: '' };
+      status = '';
+      tabs.change('amStatusTabs', 0);
+      syncDerived();
+      currentPageNo = 1;
+      reloadTable(1);
+      layer.msg('筛选条件已重置');
+    }
+    function findAdmin(id) {
+      for (var i = 0; i < admins.length; i++) {
+        if (admins[i].id === id) return admins[i];
+      }
+      return null;
+    }
+    function initialTabHeader() {
+      return STATUS_LIST.map(function (item) {
+        var count = item.value ? admins.filter(function (row) { return row.status === item.value; }).length : admins.length;
+        var cls = item.value === 'locked' ? ' ad-tab-count-warning' : (item.value === 'disabled' ? '' : '');
+        return { title: item.title + '<span class="ad-tab-count' + cls + '">' + count + '</span>' };
+      });
+    }
+    function disableAdmin(row) {
+      var target = findAdmin(row.id);
+      if (!target || target.builtin) return layer.msg('内置超级管理员不可停用');
+      layer.confirm('确定停用管理员「' + esc(target.name) + '」？停用后该账号将无法登录后台。', { title: '停用管理员', icon: 3 }, function (index) {
+        layer.close(index);
+        target.status = 'disabled';
+        syncDerived();
+        reloadTable(currentPageNo);
+        layer.msg('已停用管理员「' + target.name + '」');
+      });
+    }
+    function enableAdmin(row) {
+      var target = findAdmin(row.id);
+      if (!target) return;
+      target.status = 'active';
+      syncDerived();
+      reloadTable(currentPageNo);
+      layer.msg('已启用管理员「' + target.name + '」');
+    }
+    function exportCsv(rows, filename) {
+      if (!rows.length) return layer.msg('当前没有可导出的管理员');
+      var meta = rows.length + ' 位管理员';
+      downloadCsv(rows, filename);
+      layer.msg('已导出 ' + meta + '为 CSV');
+    }
+
+    form.render('select');
+    tabs.render({
+      elem: '#amStatusTabs',
+      id: 'amStatusTabs',
+      className: 'ad-tabs-underline',
+      header: initialTabHeader(),
+      body: STATUS_LIST.map(function () { return { content: '' }; })
+    });
+    tabs.on('afterChange(amStatusTabs)', function (info) {
+      var item = STATUS_LIST[info.index];
+      if (!item || item.value === status) return;
+      status = item.value;
+      currentPageNo = 1;
+      reloadTable(1);
+    });
+    form.on('select(amRole)', applyFilters);
+    form.on('select(amDept)', applyFilters);
+    $('#amFilterForm').on('submit', function (e) {
+      e.preventDefault();
+      applyFilters();
+    });
+    $('#amSearch').on('click', applyFilters);
+    $('#amReset').on('click', resetFilters);
+    $('#amRefresh').on('click', function () {
+      reloadTable(currentPageNo);
+      layer.msg('列表已刷新');
+    });
+    $('#amExport').on('click', function () { exportCsv(filtered(), '管理员列表.csv'); });
+    $('#amCreateBtn').on('click', function () { openAdminModal('add'); });
+
+    table.on('checkbox(amTable)', function () { syncBulkBar(); });
+    table.on('tool(amTable)', function (obj) {
+      var row = obj.data;
+      if (obj.event === 'detail') return openDrawer(row);
+      if (obj.event === 'edit') return openAdminModal('edit', row);
+      if (obj.event === 'roles') return openRoleModal(row);
+      if (obj.event === 'disable') return disableAdmin(row);
+      if (obj.event === 'enable') return enableAdmin(row);
+    });
+    $('#amBulkEnable').on('click', function () {
+      var picked = table.checkStatus('amTable').data || [];
+      if (!picked.length) return;
+      var changed = 0;
+      picked.forEach(function (row) {
+        var target = findAdmin(row.id);
+        if (target && target.status !== 'active') {
+          target.status = 'active';
+          changed += 1;
+        }
+      });
+      if (!changed) return layer.msg('所选管理员均已启用');
+      syncDerived();
+      reloadTable(currentPageNo);
+      layer.msg('已启用 ' + changed + ' 位管理员');
+    });
+    $('#amBulkDisable').on('click', function () {
+      var picked = table.checkStatus('amTable').data || [];
+      if (!picked.length) return;
+      var changed = 0;
+      var skipped = 0;
+      picked.forEach(function (row) {
+        var target = findAdmin(row.id);
+        if (target && !target.builtin && target.status !== 'disabled') {
+          target.status = 'disabled';
+          changed += 1;
+        } else {
+          skipped += 1;
+        }
+      });
+      if (!changed) return layer.msg('所选管理员包含内置账号或均已停用，未发生变更');
+      syncDerived();
+      reloadTable(currentPageNo);
+      layer.msg('已停用 ' + changed + ' 位管理员' + (skipped ? '，跳过 ' + skipped + ' 位（内置或已停用）' : ''));
+    });
+    $('#amBulkExport').on('click', function () {
+      var picked = table.checkStatus('amTable').data || [];
+      if (!picked.length) return layer.msg('请先勾选需要导出的管理员');
+      downloadCsv(picked, '所选管理员.csv');
+      layer.msg('已导出所选 ' + picked.length + ' 位管理员');
+    });
+    $('#amBulkClear').on('click', function () { reloadTable(currentPageNo); });
+
+    syncDerived();
+    currentWidth = tableHostWidth();
+    lastColsKey = colsKey(currentWidth);
+    table.render({
+      elem: '#amTable',
+      id: 'amTable',
+      data: cloneRows(filtered()),
+      page: { curr: 1, limit: currentLimit, limits: PAGE_LIMITS },
+      text: { none: '没有匹配的管理员，试试调整关键词或重置筛选条件' },
+      cols: buildCols(currentWidth),
+      done: function (res, curr, count) {
+        currentPageNo = curr;
+        var options = table.getOptions ? table.getOptions('amTable') : null;
+        if (options && options.page && options.page.limit) currentLimit = Number(options.page.limit) || currentLimit;
+        var limitSelect = document.querySelector('.ad-crud-table .layui-laypage-limits select');
+        if (limitSelect && limitSelect.value) currentLimit = Number(limitSelect.value) || currentLimit;
+        $('#amResultCount').text(count);
+        updateRangeText(curr, count, currentLimit);
+        syncBulkBar();
+      }
+    });
+
+    var resizeTimer = null;
+    function queueColsSync() {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () {
+        var width = tableHostWidth();
+        var key = colsKey(width);
+        if (key === lastColsKey) return;
+        currentWidth = width;
+        applyCols();
+      }, 80);
+    }
+    if (window.ResizeObserver) {
+      new ResizeObserver(queueColsSync).observe(document.querySelector('.ad-crud-table'));
+    } else {
+      window.addEventListener('resize', queueColsSync);
+    }
+
+    var modalLayero = null;
+
+    function modalField(name, label, required, control) {
+      return '<div class="ad-field" data-field="' + name + '">' +
+        '<label class="ad-label" for="' + name + '">' + label + (required ? ' <span class="ad-required">*</span>' : '') + '</label>' +
+        control +
+        '<span class="ad-field-error" id="err-' + name + '" hidden></span>' +
+      '</div>';
+    }
+    function deptOptions(selected) {
+      return DEPARTMENTS.map(function (dept) {
+        return '<option value="' + esc(dept) + '"' + (dept === selected ? ' selected' : '') + '>' + esc(dept) + '</option>';
+      }).join('');
+    }
+    function assignableRoleOptions(selected) {
+      return ASSIGNABLE_ROLES.map(function (key) {
+        return '<option value="' + key + '"' + (key === selected ? ' selected' : '') + '>' + esc(ROLE_META[key].name) + '</option>';
+      }).join('');
+    }
+    function adminFormHtml(mode, row) {
+      var isEdit = mode === 'edit';
+      return '<form class="layui-form am-modal-form" id="amAdminForm" lay-filter="amAdminForm" autocomplete="off" novalidate>' +
+        '<div class="ad-form-errors" id="amModalErrors" role="alert" tabindex="-1" hidden></div>' +
+        '<div class="ad-form-grid">' +
+          modalField('amName', '姓名', true, '<input type="text" id="amName" class="layui-input" maxlength="20" placeholder="2–20 个字符" value="' + esc(isEdit ? row.name : '') + '">') +
+          modalField('amAccount', '登录账号', true, '<input type="text" id="amAccount" class="layui-input" maxlength="20" placeholder="小写字母开头，4–20 位" value="' + esc(isEdit ? row.account : '') + '"' + (isEdit ? ' readonly' : '') + '>') +
+          modalField('amPhone', '手机号', true, '<input type="text" id="amPhone" class="layui-input" maxlength="11" inputmode="numeric" placeholder="11 位手机号" value="' + esc(isEdit ? row.phone : '') + '">') +
+          modalField('amEmail', '邮箱', true, '<input type="text" id="amEmail" class="layui-input" maxlength="40" placeholder="name@example.com" value="' + esc(isEdit ? row.email : '') + '">') +
+          modalField('amModalDept', '部门', true, '<select id="amModalDept" lay-filter="amModalDeptSelect">' + (isEdit ? '' : '<option value="">请选择部门</option>') + deptOptions(isEdit ? row.dept : '') + '</select>') +
+          (isEdit ? '' : modalField('amModalRole', '初始角色', true, '<select id="amModalRole" lay-filter="amModalRoleSelect"><option value="">请选择角色</option>' + assignableRoleOptions('') + '</select>')) +
+          '<div class="ad-field ad-field-full" data-field="amRemark">' +
+            '<label class="ad-label" for="amRemark">备注（选填）</label>' +
+            '<textarea id="amRemark" class="layui-textarea" rows="2" maxlength="60" placeholder="例如：负责频道或职责说明">' + esc(isEdit ? row.remark : '') + '</textarea>' +
+            '<span class="ad-field-error" id="err-amRemark" hidden></span>' +
+          '</div>' +
+        '</div>' +
+        '<p class="am-modal-hint">' + (isEdit ? '登录账号与角色通过独立入口维护；修改手机号或邮箱后会立即在列表与详情中生效。' : '新账号创建后状态默认为「启用」，角色可在列表中通过「角色」按钮继续调整。') + '</p>' +
+      '</form>';
+    }
+    function clearModalField(id, layero) {
+      if (!id || !layero) return;
+      var $field = $(layero).find('[data-field="' + id + '"]');
+      if (!$field.length || !$field.hasClass('is-error')) return;
+      $field.removeClass('is-error');
+      $field.find('.ad-field-error').text('').prop('hidden', true);
+      $field.find('#' + id).removeAttr('aria-invalid');
+    }
+    function validateAdminForm(layero, mode, editingId) {
+      var $form = $(layero).find('#amAdminForm');
+      var errors = [];
+      $form.find('.ad-field').removeClass('is-error');
+      $form.find('.ad-field-error').text('').prop('hidden', true);
+      $form.find('[aria-invalid]').removeAttr('aria-invalid');
+      $form.find('#amModalErrors').prop('hidden', true).empty();
+      function fail(name, label, message) {
+        errors.push({ label: label, message: message });
+        var $field = $form.find('[data-field="' + name + '"]');
+        $field.addClass('is-error');
+        $field.find('#err-' + name).text(message).prop('hidden', false);
+        $field.find('#' + name).attr('aria-invalid', 'true');
+      }
+      var name = $.trim($form.find('#amName').val() || '');
+      if (!name) fail('amName', '姓名', '请输入姓名');
+      else if (name.length < 2 || name.length > 20) fail('amName', '姓名', '姓名长度需为 2–20 个字符');
+      if (mode === 'add') {
+        var account = $.trim($form.find('#amAccount').val() || '');
+        if (!account) fail('amAccount', '登录账号', '请输入登录账号');
+        else if (!/^[a-z][a-z0-9_]{3,19}$/.test(account)) fail('amAccount', '登录账号', '需以小写字母开头，由 4–20 位小写字母、数字或下划线组成');
+        else if (admins.some(function (row) { return row.account === account; })) fail('amAccount', '登录账号', '该登录账号已存在');
+      }
+      var phone = $.trim($form.find('#amPhone').val() || '');
+      if (!phone) fail('amPhone', '手机号', '请输入手机号');
+      else if (!/^1\d{10}$/.test(phone)) fail('amPhone', '手机号', '请输入 11 位手机号');
+      else if (admins.some(function (row) { return row.phone === phone && row.id !== editingId; })) fail('amPhone', '手机号', '该手机号已被其他管理员使用');
+      var email = $.trim($form.find('#amEmail').val() || '');
+      if (!email) fail('amEmail', '邮箱', '请输入邮箱');
+      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fail('amEmail', '邮箱', '请输入正确的邮箱地址');
+      else if (admins.some(function (row) { return row.email.toLowerCase() === email.toLowerCase() && row.id !== editingId; })) fail('amEmail', '邮箱', '该邮箱已被其他管理员使用');
+      if (!$form.find('#amModalDept').val()) fail('amModalDept', '部门', '请选择所属部门');
+      if (mode === 'add' && !$form.find('#amModalRole').val()) fail('amModalRole', '初始角色', '请选择初始角色');
+      var remark = $.trim($form.find('#amRemark').val() || '');
+      if (remark.length > 60) fail('amRemark', '备注', '备注不能超过 60 个字符');
+      if (!errors.length) return true;
+      var html = '<p class="ad-form-errors-title">请修正以下 ' + errors.length + ' 项后再保存</p><ul>';
+      errors.forEach(function (item) {
+        html += '<li>' + esc(item.label) + '：' + esc(item.message) + '</li>';
+      });
+      var $summary = $form.find('#amModalErrors');
+      $summary.html(html + '</ul>').prop('hidden', false).trigger('focus');
+      return false;
+    }
+    function readAdminForm(layero) {
+      var $form = $(layero).find('#amAdminForm');
+      return {
+        name: $.trim($form.find('#amName').val() || ''),
+        account: $.trim($form.find('#amAccount').val() || ''),
+        phone: $.trim($form.find('#amPhone').val() || ''),
+        email: $.trim($form.find('#amEmail').val() || ''),
+        dept: $form.find('#amModalDept').val() || '',
+        role: $form.find('#amModalRole').val() || '',
+        remark: $.trim($form.find('#amRemark').val() || '')
+      };
+    }
+    function makeAdminId() {
+      var base = 'AM' + todayStr().replace(/-/g, '');
+      var candidate = '';
+      do {
+        candidate = base + String(101 + seq);
+        seq += 1;
+      } while (admins.some(function (row) { return row.id === candidate; }));
+      return candidate;
+    }
+    function openAdminModal(mode, row) {
+      if (modalLayerIndex != null) return;
+      var isEdit = mode === 'edit';
+      var editingId = isEdit ? row.id : null;
+      modalLayerIndex = layer.open({
+        type: 1, title: isEdit ? '编辑管理员' : '新增管理员',
+        skin: 'am-modal-layer',
+        area: [Math.max(260, Math.min(600, window.innerWidth - 24)) + 'px', 'auto'],
+        shade: 0.35, shadeClose: false, content: adminFormHtml(mode, row),
+        btn: ['保存', '取消'],
+        success: function (layero) {
+          modalLayero = layero;
+          form.render(null, 'amAdminForm');
+          var $form = $(layero).find('#amAdminForm');
+          $form.on('input', 'input, textarea', function () { clearModalField(this.id, layero); });
+          $form.on('change', 'select', function () { clearModalField(this.id, layero); });
+        },
+        yes: function (index, layero) {
+          if (!validateAdminForm(layero, mode, editingId)) return false;
+          var values = readAdminForm(layero);
+          if (isEdit) {
+            var target = findAdmin(editingId);
+            if (target) {
+              target.name = values.name;
+              target.phone = values.phone;
+              target.email = values.email;
+              target.dept = values.dept;
+              target.remark = values.remark;
+            }
+            layer.close(index);
+            syncDerived();
+            reloadTable(currentPageNo);
+            layer.msg('管理员「' + values.name + '」已更新');
+            return;
+          }
+          var id = makeAdminId();
+          admins.unshift({
+            id: id, name: values.name, account: values.account, phone: values.phone, email: values.email,
+            dept: values.dept, roles: [values.role], status: 'active', builtin: false,
+            lastLogin: '从未登录', createdAt: todayStr() + ' ' + nowTimeStr(), remark: values.remark
+          });
+          layer.close(index);
+          status = '';
+          tabs.change('amStatusTabs', 0);
+          syncDerived();
+          currentPageNo = 1;
+          reloadTable(1);
+          layer.msg('管理员「' + values.name + '」已创建');
+        },
+        btn2: function (index) { layer.close(index); return false; },
+        end: function () {
+          modalLayerIndex = null;
+          modalLayero = null;
+        }
+      });
+    }
+
+    function openRoleModal(row) {
+      if (roleLayerIndex != null) return;
+      var target = findAdmin(row.id) || row;
+      var isBuiltinSuper = target.roles.indexOf('super') >= 0;
+      function option(key) {
+        var meta = ROLE_META[key];
+        var checked = target.roles.indexOf(key) >= 0;
+        var locked = key === 'super';
+        return '<label class="am-role-option' + (checked ? ' is-checked' : '') + (locked ? ' is-locked' : '') + '">' +
+          '<input type="checkbox" lay-ignore value="' + key + '"' + (checked ? ' checked' : '') + (locked ? ' disabled' : '') + '>' +
+          '<span class="am-role-option-main"><strong>' + esc(meta.name) + '</strong><small>' + esc(meta.desc) + '</small></span>' +
+          '<span class="ad-tag ad-tag-' + meta.tone + '">' + (locked ? '内置' : '可分配') + '</span>' +
+        '</label>';
+      }
+      var html = '<div class="am-role-modal">' +
+        '<p class="am-role-target">为 <strong>' + esc(target.name) + '</strong>（' + esc(target.account) + '）分配角色；超级管理员为内置角色，仅展示不参与分配。</p>' +
+        '<div class="ad-form-errors" id="amRoleErrors" role="alert" tabindex="-1" hidden></div>' +
+        '<div class="am-role-options" id="amRoleOptions">' + ['super'].concat(ASSIGNABLE_ROLES).map(option).join('') + '</div>' +
+        '<p class="am-modal-hint">' + (isBuiltinSuper ? '当前账号为内置超级管理员，保留超级管理员角色，可按需追加其他可分配角色。' : '至少选择 1 个可分配角色；保存后列表中的角色标签与详情权限摘要会同步刷新。') + '</p>' +
+      '</div>';
+      roleLayerIndex = layer.open({
+        type: 1, title: '分配角色', skin: 'am-modal-layer',
+        area: [Math.max(260, Math.min(520, window.innerWidth - 24)) + 'px', 'auto'],
+        shade: 0.35, shadeClose: false, content: html,
+        btn: ['保存', '取消'],
+        success: function (layero) {
+          $(layero).find('.am-role-options').on('change', 'input[type="checkbox"]', function () {
+            $(this).closest('.am-role-option').toggleClass('is-checked', this.checked);
+            $(layero).find('#amRoleErrors').prop('hidden', true).empty();
+          });
+        },
+        yes: function (index, layero) {
+          var checked = [];
+          $(layero).find('#amRoleOptions input:checked').each(function () { checked.push(this.value); });
+          if (!isBuiltinSuper && !checked.length) {
+            $(layero).find('#amRoleErrors')
+              .html('<p class="ad-form-errors-title">请至少选择 1 个可分配角色</p>')
+              .prop('hidden', false).trigger('focus');
+            return false;
+          }
+          if (isBuiltinSuper && checked.indexOf('super') < 0) checked.unshift('super');
+          if (!isBuiltinSuper) checked = checked.filter(function (key) { return key !== 'super'; });
+          var targetNow = findAdmin(target.id);
+          if (targetNow) targetNow.roles = checked;
+          layer.close(index);
+          syncDerived();
+          reloadTable(currentPageNo);
+          layer.msg('已更新「' + target.name + '」的角色');
+        },
+        btn2: function (index) { layer.close(index); return false; },
+        end: function () { roleLayerIndex = null; }
+      });
+    }
+
+    function descRow(label, value) {
+      return '<div><dt>' + esc(label) + '</dt><dd>' + esc(value || '—') + '</dd></div>';
+    }
+    function uniquePerms(roles) {
+      var seen = {};
+      var out = [];
+      (roles || []).forEach(function (key) {
+        (ROLE_PERMS[key] || []).forEach(function (perm) {
+          if (!seen[perm]) {
+            seen[perm] = true;
+            out.push(perm);
+          }
+        });
+      });
+      return out;
+    }
+    function drawerHtml(admin) {
+      var roleNames = (admin.roles || []).map(function (key) { return (ROLE_META[key] || {}).name || key; });
+      var permTags = uniquePerms(admin.roles).map(function (perm) {
+        return '<span class="ad-tag ad-tag-primary">' + esc(perm) + '</span>';
+      }).join('');
+      var timeline = [
+        { cls: 'is-done', title: '最近登录', desc: admin.lastLogin === '从未登录' ? '尚未登录过后台' : admin.lastLogin + ' · IP 10.12.8.*（演示）' },
+        { cls: 'is-done', title: '角色配置', desc: '当前角色：' + roleNames.join('、') },
+        { cls: '', title: '当前账号状态', desc: admin.status === 'active' ? '账号启用中，可正常登录后台' : (admin.status === 'disabled' ? '账号已停用，等待管理员启用' : '连续登录失败触发锁定，可手动启用恢复') },
+        { cls: 'is-done', title: '账号创建', desc: admin.createdAt + ' · 创建管理员账号' }
+      ];
+      var timelineHtml = '';
+      timeline.forEach(function (item) {
+        timelineHtml += '<li class="' + item.cls + '"><span class="am-timeline-dot" aria-hidden="true"></span>' +
+          '<div class="am-timeline-text"><strong>' + esc(item.title) + '</strong><span>' + esc(item.desc) + '</span></div></li>';
+      });
+      return '<div class="am-drawer"><div class="am-drawer-body">' +
+        '<section class="am-drawer-card">' +
+          '<div class="am-drawer-head">' +
+            '<span class="am-drawer-avatar">' + esc(String(admin.name).slice(0, 1)) + '</span>' +
+            '<div class="am-drawer-head-main"><h3 class="am-drawer-name">' + esc(admin.name) + '</h3><p class="am-drawer-account">' + esc(admin.account) + ' · ' + esc(admin.id) + '</p></div>' +
+            statusTag(admin.status) +
+          '</div>' +
+          '<div class="am-drawer-roles">' + (admin.roles || []).map(roleTag).join('') + (admin.builtin ? '<span class="ad-tag ad-tag-neutral">系统内置</span>' : '') + '</div>' +
+          '<dl class="ad-desc-list">' +
+            descRow('所属部门', admin.dept) +
+            descRow('手机号', admin.phone) +
+            descRow('邮箱', admin.email) +
+            descRow('最近登录', admin.lastLogin) +
+            descRow('创建时间', admin.createdAt) +
+            descRow('备注', admin.remark) +
+          '</dl>' +
+        '</section>' +
+        '<section class="am-drawer-card">' +
+          '<h4 class="am-drawer-sec-title">权限范围</h4>' +
+          '<p class="am-drawer-tip">由绑定角色推导的演示权限摘要，实际项目以服务端鉴权结果为准。</p>' +
+          '<div class="am-perm-list">' + (permTags || '<span class="ad-tag ad-tag-neutral">未分配角色</span>') + '</div>' +
+        '</section>' +
+        '<section class="am-drawer-card">' +
+          '<h4 class="am-drawer-sec-title">账号动态</h4>' +
+          '<ol class="am-timeline">' + timelineHtml + '</ol>' +
+        '</section>' +
+      '</div></div>';
+    }
+    function openDrawer(row) {
+      var admin = findAdmin(row && row.id) || row;
+      if (!admin) return;
+      var html = drawerHtml(admin);
+      if (document.body.classList.contains('ad-embed') && window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: 'ad:drawer', offset: 'r', title: '管理员详情', content: html }, '*');
+        return;
+      }
+      var width = Math.max(280, Math.min(420, window.innerWidth - 32));
+      layer.open({
+        type: 1, title: '管理员详情', offset: 'r', anim: 'slideLeft',
+        area: [width + 'px', '100%'], shade: 0.25, shadeClose: true,
+        skin: 'ad-layer-drawer', content: html
+      });
+    }
+
+    function csvCell(value) {
+      return '"' + String(value == null ? '' : value).replace(/"/g, '""') + '"';
+    }
+    function downloadCsv(rows, filename) {
+      var header = ['姓名', '登录账号', '手机号', '邮箱', '部门', '角色', '状态', '最近登录', '创建时间'];
+      var lines = [header.map(csvCell).join(',')];
+      rows.forEach(function (row) {
+        var roleNames = (row.roles || []).map(function (key) { return (ROLE_META[key] || {}).name || key; }).join('、');
+        var statusLabel = (STATUS_META[row.status] || {}).label || row.status;
+        lines.push([row.name, row.account, row.phone, row.email, row.dept, roleNames, statusLabel, row.lastLogin, row.createdAt].map(csvCell).join(','));
+      });
+      var blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    }
+
+    form.on('select(amModalDeptSelect)', function () { clearModalField('amModalDept', modalLayero); });
+    form.on('select(amModalRoleSelect)', function () { clearModalField('amModalRole', modalLayero); });
+  });
+})();
+  </script>
+</body>
+</html>

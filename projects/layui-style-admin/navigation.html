@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>导航与 Tabs · Layui 2.13.9 组件文档与中台模板</title>
+  <link rel="stylesheet" href="assets/vendor/layui/css/layui.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <link rel="stylesheet" href="assets/css/docs.css">
+</head>
+<body class="ad-app" data-page="navigation">
+  <div class="layui-layout layui-layout-admin">
+    <div class="layui-body">
+      <main class="ad-main">
+        <div class="ad-container">
+          <div class="ad-docs-layout">
+            <div class="ad-docs-main">
+          <header class="ad-page-head">
+            <div>
+              <h1>导航与 Tabs</h1>
+              <p class="ad-page-desc">Layui 原生导航菜单、面包屑、Tabs 下划线/分段皮肤与 afterChange 用法，以及 dropdown 下拉菜单。</p>
+            </div>
+            <div class="ad-page-actions">
+              <a class="layui-btn layui-btn-primary" href="data-report.html">上一节：数据报表</a>
+              <a class="layui-btn" href="layer.html">下一节：弹层与反馈</a>
+            </div>
+          </header>
+
+          <section class="ad-doc-section" id="nav-sec">
+            <div class="ad-doc-section-head">
+              <h2>导航菜单与面包屑</h2>
+              <p class="ad-doc-section-desc">Layui <code>layui-nav</code> 横向/纵向菜单与中台顶栏面包屑样式；当前页使用主色高亮。</p>
+            </div>
+
+            <div class="ad-demo" data-demo="nav-basic" data-title="layui-nav 横向导航 + .ad-breadcrumb 面包屑" data-tags="nav,面包屑">
+              <div class="ad-demo-stage">
+                <ul class="layui-nav ad-demo-nav" lay-filter="docTopNav">
+                  <li class="layui-nav-item layui-this"><a href="javascript:;">概览</a></li>
+                  <li class="layui-nav-item"><a href="javascript:;">组件</a></li>
+                  <li class="layui-nav-item"><a href="javascript:;">模板</a></li>
+                </ul>
+                <div class="ad-breadcrumb ad-mt-md" aria-label="面包屑示例">
+                  <a class="ad-crumb-home" href="index.html" aria-label="首页"><i class="layui-icon layui-icon-home" aria-hidden="true"></i></a>
+                  <span class="ad-crumb-sep" aria-hidden="true">/</span>
+                  <span class="ad-crumb-group">交互组件</span>
+                  <span class="ad-crumb-sep" aria-hidden="true">/</span>
+                  <span class="ad-crumb-current">导航与 Tabs</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="ad-doc-section" id="tabs-basic-sec">
+            <div class="ad-doc-section-head">
+              <h2>基础 Tabs（layui-tabs）</h2>
+              <p class="ad-doc-section-desc">最简配置：仅传 header 与 body 即可渲染原生分段标签页，支持点击与左右方向键切换。</p>
+            </div>
+
+            <div class="ad-demo" data-demo="tabs-basic" data-title="最小配置 tabs.render" data-tags="tabs,基础">
+              <div class="ad-demo-stage">
+                <article class="ad-card">
+                  <div id="docBasicTabs"></div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section class="ad-doc-section" id="tabs-skin-sec">
+            <div class="ad-doc-section-head">
+              <h2>Tabs 皮肤（.ad-tabs-underline / .ad-tabs-segmented）</h2>
+              <p class="ad-doc-section-desc">通过 className 切换 Cobalt Console 皮肤；下方同时演示将 Tabs 与状态筛选下拉绑定。</p>
+            </div>
+
+            <div class="ad-demo" data-demo="tabs-skin" data-title="下划线 Tabs + 分段 Tabs" data-tags="tabs,皮肤">
+              <div class="ad-demo-stage-muted">
+                <div class="ad-doc-grid-2">
+                  <article class="ad-card">
+                    <div class="ad-card-head">
+                      <div><h3 class="ad-card-title">下划线 Tabs（.ad-tabs-underline）</h3></div>
+                    </div>
+                    <div id="docUnderlineTabs"></div>
+                  </article>
+
+                  <article class="ad-card">
+                    <div class="ad-card-head">
+                      <div><h3 class="ad-card-title">分段 Tabs（.ad-tabs-segmented）</h3></div>
+                    </div>
+                    <div id="docSegmentedTabs"></div>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="ad-doc-section" id="dropdown-sec">
+            <div class="ad-doc-section-head">
+              <h2>Dropdown 下拉菜单</h2>
+              <p class="ad-doc-section-desc">使用 dropdown.render 绑定触发按钮与菜单项，替代自造菜单或原生 select。</p>
+            </div>
+
+            <div class="ad-demo" data-demo="dropdown-basic" data-title="dropdown.render 基础演示" data-tags="dropdown">
+              <div class="ad-demo-stage">
+                <div class="ad-doc-row">
+                  <button type="button" class="layui-btn layui-btn-primary" id="docDropdownBtn">
+                    更多操作 <i class="layui-icon layui-icon-down" aria-hidden="true"></i>
+                  </button>
+                  <span class="ad-field-hint">点击展开菜单，分隔线与禁用项均支持。</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="ad-doc-section" id="tabs-api-sec">
+            <div class="ad-doc-section-head">
+              <h2>Tabs 2.13.9 关键写法速查</h2>
+            </div>
+            <div class="ad-api-wrap">
+              <table class="ad-api-table">
+                <thead>
+                  <tr><th>事件</th><th>回调参数</th><th>说明</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>tabs.on('afterChange(id)', fn)</code></td>
+                    <td><code>info.index</code></td>
+                    <td>2.13.9 的 afterChange 回调对象没有 <code>info.to</code>，必须使用 <code>info.index</code> 取当前激活索引。</td>
+                  </tr>
+                  <tr>
+                    <td><code>tabs.on('beforeChange(id)', fn)</code></td>
+                    <td><code>info.from.index</code> / <code>info.to.index</code></td>
+                    <td>切换前可取消或记录方向；适合做表单未保存拦截。</td>
+                  </tr>
+                  <tr>
+                    <td><code>tabs.change(id, index)</code></td>
+                    <td>目标索引</td>
+                    <td>程序化切换并同步触发渲染与体面板显隐。</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <footer class="ad-footer" id="pageFooter"></footer>
+            </div>
+
+            <aside class="ad-docs-toc" aria-label="本页目录">
+              <div class="ad-docs-toc-card">
+                <div class="ad-docs-toc-title">本页目录</div>
+                <a href="#nav-sec">导航菜单与面包屑</a>
+                <a href="#tabs-basic-sec">基础 Tabs</a>
+                <a href="#tabs-skin-sec">皮肤与同步</a>
+                <a href="#dropdown-sec">下拉菜单</a>
+                <a href="#tabs-api-sec">API 速查</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/layui/layui.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/docs-kit.js"></script>
+  <script src="assets/js/pages/navigation.js"></script>
+</body>
+</html>

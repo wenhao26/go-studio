@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>表格数据综合实战业务 · Layui 2.13.9 组件文档与中台模板</title>
+  <link rel="stylesheet" href="assets/vendor/layui/css/layui.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <link rel="stylesheet" href="assets/css/docs.css">
+  <style>
+    /* 本页专属样式：随页面内联，复用 admin.css 的 --ad-* token 与 .ad-crud-* 组件。 */
+    .tp-kpi-grid{margin-bottom:16px}
+    .tp-kpi-grid .ad-kpi{padding:14px 16px}
+    .tp-kpi-grid .ad-kpi-value{font-size:24px}
+    .tp-kpi-grid .ad-kpi-note{margin-top:6px}
+    .tp-amount-range{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:center;min-width:0}
+    .tp-amount-range .layui-input{width:100%;min-width:0}
+    .tp-amount-range>span{color:var(--ad-text-3);font-size:12px}
+
+    .tp-order-btn{display:inline;padding:0;border:0;background:none;color:var(--ad-text);font-size:12px;font-weight:600;line-height:1.45;text-align:left;cursor:pointer}
+    .tp-order-btn:hover{color:var(--ad-primary-hover);text-decoration:underline}
+    .tp-price{color:var(--ad-text);font-weight:600;font-variant-numeric:tabular-nums}
+    .tp-sub{color:var(--ad-text-3);font-size:11px;line-height:1.45}
+    .tp-owner{display:inline-flex;align-items:center;gap:6px;min-width:0}
+    .tp-owner-dot{display:inline-grid;place-items:center;flex-shrink:0;width:22px;height:22px;border-radius:var(--ad-radius-pill);background:var(--ad-primary-soft);color:var(--ad-primary-soft-text);font-size:11px;font-weight:600}
+    .ad-app .ad-link.tp-link-danger{color:var(--ad-danger-fg)}
+    .ad-app .ad-link.tp-link-danger:hover{color:var(--ad-danger-fg)}
+
+    .tp-colset{display:flex;flex-direction:column;gap:2px}
+    .tp-colset-item{display:flex;align-items:center;gap:8px;padding:8px 6px;border-radius:var(--ad-radius-sm);color:var(--ad-text-2);font-size:13px;cursor:pointer}
+    .tp-colset-item:hover{background:var(--ad-surface-hover)}
+    .tp-colset-item input{flex-shrink:0;width:15px;height:15px;margin:0;accent-color:var(--ad-primary)}
+    .tp-colset-tip{margin:8px 0 0;padding-top:10px;border-top:1px solid var(--ad-divider);color:var(--ad-text-3);font-size:12px;line-height:1.55}
+
+    .tp-modal-form .ad-form-grid{gap:14px 16px}
+    .tp-modal-form .ad-form-errors{margin-bottom:14px}
+    .tp-modal-form .ad-field.is-error .layui-input{border-color:var(--ad-danger-fg)}
+    .tp-modal-form .ad-field.is-error .layui-textarea{border-color:var(--ad-danger-fg)}
+    .tp-modal-amount{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:14px;padding:10px 12px;border-radius:var(--ad-radius-md);background:var(--ad-primary-soft);color:var(--ad-primary-soft-text);font-size:13px}
+    .tp-modal-amount strong{font-size:18px;font-variant-numeric:tabular-nums}
+    .ad-app .tp-create-layer .layui-layer-content{max-height:calc(100vh - 190px);overflow-y:auto}
+    .tp-modal-hint{margin:10px 0 0;color:var(--ad-text-3);font-size:12px;line-height:1.55}
+
+    .ad-app .ad-layer-drawer .layui-layer-content{height:100%;padding:0;overflow-y:auto}
+    .tp-drawer{display:flex;flex-direction:column;min-height:100%;background:var(--ad-surface)}
+    .tp-drawer-head{padding:22px 48px 16px 20px;border-bottom:1px solid var(--ad-divider)}
+    .tp-drawer-kicker{color:var(--ad-text-3);font-size:12px}
+    .tp-drawer-title-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
+    .tp-drawer-title{margin:0;color:var(--ad-text);font-size:18px;font-weight:600;line-height:1.35}
+    .tp-drawer-sub{margin:6px 0 0;color:var(--ad-text-3);font-size:12px;line-height:1.5;word-break:break-word}
+    .tp-drawer-body{display:flex;flex:1 1 auto;flex-direction:column;gap:12px;padding:16px 20px}
+    .tp-drawer-card{padding:14px;border:1px solid var(--ad-border);border-radius:var(--ad-radius-lg);background:var(--ad-surface-muted)}
+    .tp-drawer-card-title{margin:0 0 10px;color:var(--ad-text);font-size:13px;font-weight:600}
+    .tp-drawer-amount{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px;padding-bottom:10px;border-bottom:1px solid var(--ad-divider)}
+    .tp-drawer-amount span{color:var(--ad-text-3);font-size:12px}
+    .tp-drawer-amount strong{color:var(--ad-text);font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+    .tp-drawer-card .ad-desc-list>div{padding:6px 0}
+    .tp-drawer-foot{padding:12px 20px 18px;border-top:1px solid var(--ad-divider);text-align:right}
+    .tp-timeline{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+    .tp-tl-item{position:relative;display:flex;align-items:flex-start;gap:10px;padding:0 0 14px}
+    .tp-tl-item:last-child{padding-bottom:0}
+    .tp-tl-item::before{content:"";position:absolute;top:16px;bottom:0;left:5px;width:1px;background:var(--ad-divider)}
+    .tp-tl-item:last-child::before{display:none}
+    .tp-tl-dot{position:relative;z-index:1;flex-shrink:0;width:11px;height:11px;margin-top:4px;border:2px solid var(--ad-border-strong);border-radius:var(--ad-radius-pill);background:var(--ad-surface)}
+    .tp-tl-text strong{display:block;color:var(--ad-text-2);font-size:13px;font-weight:500;line-height:1.45}
+    .tp-tl-text span{display:block;color:var(--ad-text-3);font-size:11px;line-height:1.5}
+    .tp-tl-item.is-done .tp-tl-dot{border-color:var(--ad-primary);background:var(--ad-primary)}
+    .tp-tl-item.is-done .tp-tl-text strong{color:var(--ad-text)}
+    .tp-tl-item.is-current .tp-tl-dot{border-color:var(--ad-primary);background:var(--ad-primary-soft)}
+    .tp-tl-item.is-current .tp-tl-text strong{color:var(--ad-primary-soft-text);font-weight:600}
+    .tp-tl-item.is-danger .tp-tl-dot{border-color:var(--ad-danger-fg);background:var(--ad-danger-fg)}
+    .tp-tl-item.is-danger .tp-tl-text strong{color:var(--ad-danger-fg)}
+
+    @media (max-width:767px){
+      .tp-kpi-grid{gap:10px;margin-bottom:12px}
+      .tp-kpi-grid .ad-kpi{padding:12px}
+      .tp-kpi-grid .ad-kpi-value{font-size:21px}
+      .tp-drawer-head{padding:18px 44px 14px 16px}
+      .tp-drawer-body{padding:14px 16px}
+      .tp-drawer-foot{padding:10px 16px 14px}
+    }
+    @media (max-width:640px){
+      .layui-laydate.layui-laydate-range{width:auto;max-width:calc(100vw - 16px);overflow-x:auto;white-space:nowrap;left:8px!important;-webkit-overflow-scrolling:touch}
+      .layui-laydate.layui-laydate-range .layui-laydate-main{width:272px;max-width:none}
+    }
+  </style>
+</head>
+<body class="ad-app" data-page="table-practice">
+  <div class="layui-layout layui-layout-admin">
+    <div class="layui-body">
+      <main class="ad-main">
+        <div class="ad-container">
+          <div class="ad-docs-layout is-wide">
+            <div class="ad-docs-main">
+              <header class="ad-page-head">
+                <div>
+                  <h1>表格数据综合实战业务</h1>
+                  <p class="ad-page-desc">以「订单履约台」为例，把 KPI 汇总、多条件查询、状态 Tabs、分页表格、批量操作、行内流转、详情抽屉、新建弹层、列设置与 CSV 导出组合成一套完整的中台列表页。</p>
+                </div>
+                <div class="ad-page-actions">
+                  <a class="layui-btn layui-btn-primary" href="table.html">上一节：数据查询与表格</a>
+                  <a class="layui-btn" href="datacenter.html">下一节：数据中心与图表</a>
+                </div>
+              </header>
+
+              <section class="ad-doc-section" id="tp-practice-sec">
+                <div class="ad-doc-section-head">
+                  <h2>订单履约台完整范式</h2>
+                  <p class="ad-doc-section-desc">数据保存在浏览器内存中，所有操作立即生效：试试按状态切换 Tabs、搜索订单、勾选批量发货、点击订单号打开右侧抽屉、新建一笔订单，或在列设置里隐藏部分列。</p>
+                </div>
+
+                <div class="ad-demo" data-demo="table-practice" data-title="订单履约台：KPI + 多条件查询 + 状态 Tabs + 分页 + 批量 + 行操作 + 抽屉 + 新建 + 列设置 + 导出" data-tags="table,form,tabs,layer,列设置">
+                  <div class="ad-demo-stage-muted">
+                    <div class="ad-kpi-grid tp-kpi-grid" aria-label="订单指标汇总">
+                      <article class="ad-kpi">
+                        <div class="ad-kpi-top">
+                          <span class="ad-kpi-label">当前范围订单</span>
+                          <span class="ad-kpi-icon"><i class="layui-icon layui-icon-form" aria-hidden="true"></i></span>
+                        </div>
+                        <div class="ad-kpi-value"><span id="tpKpiTotal">0</span><span class="ad-kpi-unit">笔</span></div>
+                        <p class="ad-kpi-foot">随关键词、渠道、负责人等筛选实时重算</p>
+                      </article>
+                      <article class="ad-kpi">
+                        <div class="ad-kpi-top">
+                          <span class="ad-kpi-label">待发货</span>
+                          <span class="ad-kpi-icon"><i class="layui-icon layui-icon-cart-simple" aria-hidden="true"></i></span>
+                        </div>
+                        <div class="ad-kpi-value"><span id="tpKpiPaid">0</span><span class="ad-kpi-unit">笔</span></div>
+                        <p class="ad-kpi-foot">已付款、等待仓库出库的订单</p>
+                      </article>
+                      <article class="ad-kpi">
+                        <div class="ad-kpi-top">
+                          <span class="ad-kpi-label">售后中</span>
+                          <span class="ad-kpi-icon"><i class="layui-icon layui-icon-service" aria-hidden="true"></i></span>
+                        </div>
+                        <div class="ad-kpi-value"><span id="tpKpiRefund">0</span><span class="ad-kpi-unit">笔</span></div>
+                        <p class="ad-kpi-foot">需要客服或仓储跟进的售后申请</p>
+                      </article>
+                      <article class="ad-kpi">
+                        <div class="ad-kpi-top">
+                          <span class="ad-kpi-label">已支付金额</span>
+                          <span class="ad-kpi-icon"><i class="layui-icon layui-icon-rmb" aria-hidden="true"></i></span>
+                        </div>
+                        <div class="ad-kpi-value"><span id="tpKpiAmount">¥0.00</span></div>
+                        <p class="ad-kpi-foot">待发货、已发货与已完成订单金额合计</p>
+                      </article>
+                    </div>
+
+                    <section class="ad-crud-card" aria-label="订单履约列表">
+                      <div class="ad-crud-head">
+                        <div>
+                          <h3 class="ad-crud-title">订单列表</h3>
+                          <p class="ad-crud-sub">演示数据共 28 笔，存于浏览器内存；刷新页面即可恢复初始状态</p>
+                        </div>
+                        <div class="ad-crud-actions">
+                          <button type="button" class="layui-btn layui-btn-primary" id="tpColBtn"><i class="layui-icon layui-icon-set" aria-hidden="true"></i> 列设置</button>
+                          <button type="button" class="layui-btn layui-btn-primary" id="tpRefresh"><i class="layui-icon layui-icon-refresh" aria-hidden="true"></i> 刷新</button>
+                          <button type="button" class="layui-btn layui-btn-primary" id="tpExport"><i class="layui-icon layui-icon-download-circle" aria-hidden="true"></i> 导出 CSV</button>
+                          <button type="button" class="layui-btn" id="tpCreateBtn"><i class="layui-icon layui-icon-addition" aria-hidden="true"></i> 新建订单</button>
+                        </div>
+                      </div>
+
+                      <div class="ad-crud-filter">
+                        <form class="layui-form ad-crud-form" id="tpFilterForm" lay-filter="tpFilterForm" autocomplete="off" aria-label="订单筛选">
+                          <div class="ad-crud-field">
+                            <label for="tpKeyword">关键词</label>
+                            <input type="text" id="tpKeyword" class="layui-input" maxlength="30" placeholder="订单号 / 客户 / 商品">
+                          </div>
+                          <div class="ad-crud-field">
+                            <label for="tpChannel">下单渠道</label>
+                            <select id="tpChannel" lay-filter="tpChannel" aria-label="下单渠道">
+                              <option value="">全部渠道</option>
+                              <option value="小程序">小程序</option>
+                              <option value="天猫">天猫</option>
+                              <option value="京东">京东</option>
+                              <option value="抖音">抖音</option>
+                              <option value="线下门店">线下门店</option>
+                            </select>
+                          </div>
+                          <div class="ad-crud-field">
+                            <label for="tpOwner">负责人</label>
+                            <select id="tpOwner" lay-filter="tpOwner" aria-label="负责人">
+                              <option value="">全部负责人</option>
+                              <option value="沈砚">沈砚</option>
+                              <option value="顾砚秋">顾砚秋</option>
+                              <option value="林深">林深</option>
+                              <option value="周既白">周既白</option>
+                            </select>
+                          </div>
+                          <div class="ad-crud-field">
+                            <label for="tpDate">下单日期</label>
+                            <input type="text" id="tpDate" class="layui-input" placeholder="开始日期 - 结束日期" readonly>
+                          </div>
+                          <div class="ad-crud-field">
+                            <label for="tpAmountMin">金额（元）</label>
+                            <div class="tp-amount-range">
+                              <input type="number" id="tpAmountMin" class="layui-input" min="0" step="1" inputmode="numeric" placeholder="最低" aria-label="最低金额">
+                              <span aria-hidden="true">—</span>
+                              <input type="number" id="tpAmountMax" class="layui-input" min="0" step="1" inputmode="numeric" placeholder="最高" aria-label="最高金额">
+                            </div>
+                          </div>
+                        </form>
+                        <div class="ad-crud-filter-actions">
+                          <button type="button" class="layui-btn" id="tpSearch"><i class="layui-icon layui-icon-search" aria-hidden="true"></i> 查询</button>
+                          <button type="button" class="layui-btn layui-btn-primary" id="tpReset"><i class="layui-icon layui-icon-refresh" aria-hidden="true"></i> 重置</button>
+                        </div>
+                      </div>
+
+                      <div class="ad-crud-bar">
+                        <div id="tpStatusTabs" class="ad-tabs-filter ad-crud-tabs"></div>
+                        <span class="ad-crud-result">筛选结果 <strong id="tpResultCount">0</strong> 条</span>
+                      </div>
+
+                      <div class="ad-crud-table">
+                        <div class="ad-bulk-bar" id="tpBulkBar" hidden>
+                          <span>已选 <strong id="tpBulkCount">0</strong> 笔订单</span>
+                          <div class="ad-bulk-actions">
+                            <button type="button" class="layui-btn layui-btn-primary" id="tpBulkShip">批量发货</button>
+                            <button type="button" class="layui-btn layui-btn-primary" id="tpBulkExport">导出所选</button>
+                            <button type="button" class="layui-btn layui-btn-primary" id="tpBulkDelete">批量删除</button>
+                            <button type="button" class="ad-link" id="tpBulkClear">取消选择</button>
+                          </div>
+                        </div>
+                        <table id="tpTable" lay-filter="tpTable"></table>
+                        <p class="ad-table-foot" id="tpRangeText"></p>
+                      </div>
+                    </section>
+                  </div>
+                </div>
+              </section>
+              <section class="ad-doc-section" id="tp-api-sec">
+                <div class="ad-doc-section-head">
+                  <h2>实战要点与 API 速查</h2>
+                  <p class="ad-doc-section-desc">页面专属 CSS / JS 均写在本 HTML 内，复用 <code>admin.css</code> 的 token 与 <code>.ad-crud-*</code> 组件；接入真实项目时把内存订单数组替换为接口返回即可。</p>
+                </div>
+                <div class="ad-api-wrap">
+                  <table class="ad-api-table">
+                    <thead>
+                      <tr><th>能力</th><th>关键调用</th><th>说明</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>KPI 与状态页签计数</td>
+                        <td><code>baseRows()</code> + 更新 <code>.ad-tab-count</code></td>
+                        <td>先按关键词、渠道、负责人、日期、金额过滤，再按状态拆分计数；KPI 的已支付金额只统计待发货、已发货与已完成订单。</td>
+                      </tr>
+                      <tr>
+                        <td>刷新时清空勾选</td>
+                        <td><code>$.extend({}, row)</code> 后 <code>delete copy.LAY_CHECKED</code></td>
+                        <td>传给 <code>table.render / table.reload</code> 的数据必须是浅拷贝，否则 Layui 会把勾选态回写到内存原数据。</td>
+                      </tr>
+                      <tr>
+                        <td>状态 Tabs 联动</td>
+                        <td><code>tabs.on('afterChange(tpStatusTabs)', fn)</code></td>
+                        <td>Layui 2.13.9 回调参数用 <code>info.index</code> 取当前页签下标，再映射到状态值并重载表格。</td>
+                      </tr>
+                      <tr>
+                        <td>分页与结果区间</td>
+                        <td><code>table.reload('tpTable', { data, page: { curr, limit } })</code></td>
+                        <td>删除或状态流转导致当前页超界时，先按总条数把页码收回到最后一页；<code>done</code> 回调里读取实际 limit 更新区间文案。</td>
+                      </tr>
+                      <tr>
+                        <td>批量与行内操作</td>
+                        <td><code>table.checkStatus('tpTable')</code> + <code>table.on('tool(tpTable)')</code></td>
+                        <td>批量发货只处理待发货订单，批量删除前使用 <code>layer.confirm</code>；状态流转后同步 KPI、页签计数并重载。</td>
+                      </tr>
+                      <tr>
+                        <td>详情抽屉</td>
+                        <td><code>layer.open({ type: 1, offset: 'r', anim: 'slideLeft', skin: 'ad-layer-drawer' })</code></td>
+                        <td>直接打开时在页面内弹出；SPA iframe 内通过 <code>postMessage('ad:drawer')</code> 交给壳层渲染，抽屉始终贴住视口右侧。</td>
+                      </tr>
+                      <tr>
+                        <td>新建订单弹层</td>
+                        <td><code>layer.open</code> 内容表单 + <code>form.render(null, filter)</code> + <code>laydate.render</code></td>
+                        <td>每次打开后重新渲染 Layui 下拉与日期；校验失败保留弹层并写入错误摘要，成功后写入内存数组、切回「全部」并重载。</td>
+                      </tr>
+                      <tr>
+                        <td>列设置与响应式</td>
+                        <td><code>table.reload('tpTable', { cols })</code> + <code>ResizeObserver</code></td>
+                        <td>列设置只允许隐藏次要业务列，订单信息与操作列始终保留；窄屏按阈值先隐藏创建时间、渠道、负责人、金额、状态与复选框。</td>
+                      </tr>
+                      <tr>
+                        <td>CSV 导出</td>
+                        <td><code>Blob</code> + <code>URL.createObjectURL</code></td>
+                        <td>导出当前筛选结果或勾选订单；文件带 UTF-8 BOM，Excel 打开中文不乱码；演示环境不发任何网络请求。</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="ad-callout">
+                  <i class="layui-icon layui-icon-tips" aria-hidden="true"></i>
+                  <div>真实业务中分页、排序、筛选与批量操作应由服务端完成并重新校验权限；这里用 28 笔内存数据演示完整交互闭环，刷新页面即可恢复初始状态。</div>
+                </div>
+              </section>
+
+              <footer class="ad-footer" id="pageFooter"></footer>
+            </div>
+
+            <aside class="ad-docs-toc" aria-label="本页目录">
+              <div class="ad-docs-toc-card">
+                <div class="ad-docs-toc-title">本页目录</div>
+                <a href="#tp-practice-sec">订单履约台完整范式</a>
+                <a href="#tp-api-sec">实战要点与 API 速查</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/layui/layui.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/docs-kit.js"></script>
+  <script>
+(function () {
+  'use strict';
+
+  if (window.DocsKit) {
+    var practiceJs = [
+      "layui.use(['form', 'table', 'tabs', 'laydate', 'layer'], function () {",
+      "  var $ = layui.$, form = layui.form, table = layui.table, tabs = layui.tabs, laydate = layui.laydate, layer = layui.layer;",
+      "",
+      "  // 1. 内存订单：真实项目替换为接口返回；传给 table 前浅拷贝并删除 LAY_CHECKED",
+      "  var orders = loadOrders();",
+      "  var filters = { keyword: '', channel: '', owner: '', from: '', to: '', min: null, max: null };",
+      "  var status = '';",
+      "",
+      "  function cloneRows(rows) {",
+      "    return rows.map(function (row) { var copy = $.extend({}, row); delete copy.LAY_CHECKED; return copy; });",
+      "  }",
+      "  function baseRows() {",
+      "    var kw = String(filters.keyword || '').trim().toLowerCase();",
+      "    return orders.filter(function (row) {",
+      "      if (filters.channel && row.channel !== filters.channel) return false;",
+      "      if (filters.owner && row.owner !== filters.owner) return false;",
+      "      var day = row.createdAt.slice(0, 10);",
+      "      if (filters.from && day < filters.from) return false;",
+      "      if (filters.to && day > filters.to) return false;",
+      "      if (filters.min != null && row.amount < filters.min) return false;",
+      "      if (filters.max != null && row.amount > filters.max) return false;",
+      "      if (kw && (row.orderNo + ' ' + row.customer + ' ' + row.product).toLowerCase().indexOf(kw) < 0) return false;",
+      "      return true;",
+      "    });",
+      "  }",
+      "  function filtered() {",
+      "    var rows = baseRows();",
+      "    return status ? rows.filter(function (row) { return row.status === status; }) : rows;",
+      "  }",
+      "",
+      "  // 2. KPI 与状态页签计数：先按非状态条件求 base，再分状态计数",
+      "  function syncDerived() {",
+      "    var base = baseRows();",
+      "    var paidTotal = 0;",
+      "    base.forEach(function (row) { if (['pending', 'shipped', 'completed'].indexOf(row.status) >= 0) paidTotal += row.amount; });",
+      "    $('#tpKpiTotal').text(base.length);",
+      "    $('#tpKpiPaid').text(base.filter(function (row) { return row.status === 'pending'; }).length);",
+      "    $('#tpKpiRefund').text(base.filter(function (row) { return row.status === 'aftersale'; }).length);",
+      "    $('#tpKpiAmount').text(formatMoney(paidTotal));",
+      "    $('#tpStatusTabs .layui-tabs-header > li').each(function (index) {",
+      "      var value = STATUS_LIST[index] ? STATUS_LIST[index].value : '';",
+      "      var count = value ? base.filter(function (row) { return row.status === value; }).length : base.length;",
+      "      $(this).find('.ad-tab-count').text(count);",
+      "    });",
+      "  }",
+      "",
+      "  // 3. 分页表格：done 中更新结果数、区间与批量条",
+      "  table.render({",
+      "    elem: '#tpTable', id: 'tpTable', data: cloneRows(filtered()),",
+      "    page: { curr: 1, limit: 5, limits: [5, 10, 20] },",
+      "    cols: buildCols(tableHostWidth()),",
+      "    done: function (res, curr, count) {",
+      "      $('#tpResultCount').text(count);",
+      "      updateRangeText(curr, count, currentLimit());",
+      "      syncBulkBar();",
+      "    }",
+      "  });",
+      "",
+      "  // 4. 事件分工：筛选重载 / Tabs afterChange(info.index) 切状态 / tool 行操作",
+      "  tabs.on('afterChange(tpStatusTabs)', function (info) {",
+      "    var next = STATUS_LIST[info.index];",
+      "    if (!next || next.value === status) return;",
+      "    status = next.value;",
+      "    reloadTable(1);",
+      "  });",
+      "  $('#tpSearch').on('click', applyFilters);",
+      "  $('#tpReset').on('click', resetFilters);",
+      "  $('#tpCreateBtn').on('click', openCreateModal);",
+      "  $('#tpColBtn').on('click', openColumnSettings);",
+      "  $('#tpExport').on('click', function () { exportCsv(filtered(), '订单履约列表.csv'); });",
+      "  table.on('tool(tpTable)', function (obj) {",
+      "    if (obj.event === 'detail') return openDrawer(obj.data);",
+      "    if (obj.event === 'ship') return changeStatus(obj.data.id, 'shipped', '已发货');",
+      "    if (obj.event === 'complete') return changeStatus(obj.data.id, 'completed', '已签收');",
+      "    if (obj.event === 'aftersale') return changeStatus(obj.data.id, 'aftersale', '已转入售后');",
+      "    if (obj.event === 'resolve') return changeStatus(obj.data.id, 'completed', '售后已处理');",
+      "  });",
+      "});"
+    ].join('\n');
+    window.DocsKit.registerJs({ 'table-practice': practiceJs });
+  }
+
+  layui.use(['form', 'table', 'tabs', 'laydate', 'layer'], function () {
+    var $ = layui.$, form = layui.form, table = layui.table, tabs = layui.tabs, laydate = layui.laydate, layer = layui.layer;
+
+    function esc(value) {
+      return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+    function pad2(n) { return n < 10 ? '0' + n : String(n); }
+    function formatMoney(value) {
+      var n = Number(value);
+      if (!isFinite(n)) n = 0;
+      return '¥' + n.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function formatDate(d) {
+      return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+    }
+    function todayStr() { return formatDate(new Date()); }
+    function nowTimeStr() { var d = new Date(); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+    function addMinutes(text, minutes) {
+      var m = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})$/.exec(String(text || ''));
+      if (!m) return text || '';
+      var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(m[4]), Number(m[5]));
+      d.setMinutes(d.getMinutes() + minutes);
+      return formatDate(d) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+    }
+
+    var STATUS_LIST = [
+      { value: '', title: '全部' },
+      { value: 'pending', title: '待发货' },
+      { value: 'shipped', title: '已发货' },
+      { value: 'completed', title: '已完成' },
+      { value: 'aftersale', title: '售后中' },
+      { value: 'cancelled', title: '已取消' }
+    ];
+    var STATUS_META = {
+      pending: { label: '待发货', tone: 'warning' },
+      shipped: { label: '已发货', tone: 'primary' },
+      completed: { label: '已完成', tone: 'success' },
+      aftersale: { label: '售后中', tone: 'danger' },
+      cancelled: { label: '已取消', tone: 'neutral' }
+    };
+
+    var SEED = [
+      ['TP20261224001', '陈知遥', '雾港来信·典藏礼盒', '小程序', '沈砚', 1299, 'pending', '2026-12-24 09:42', '杭州', '138****2041', '请工作日送达'],
+      ['TP20261224002', '林见鹿', '长夜灯行·首发精装', '天猫', '顾砚秋', 468, 'pending', '2026-12-24 08:15', '上海', '139****7712', ''],
+      ['TP20261223005', '周予安', '星轨之外·全套周边', '抖音', '林深', 899, 'pending', '2026-12-23 21:08', '成都', '136****9033', '含限量徽章'],
+      ['TP20261223003', '苏晚晴', '山河旧梦·手账套装', '京东', '周既白', 356, 'pending', '2026-12-23 16:30', '南京', '137****1186', ''],
+      ['TP20261222006', '沈星回', '雾港来信·帆布包', '线下门店', '沈砚', 129, 'pending', '2026-12-22 15:12', '苏州', '135****6620', '门店自提'],
+      ['TP20261222002', '顾南乔', '长夜灯行·签名版', '小程序', '顾砚秋', 688, 'pending', '2026-12-22 10:05', '武汉', '158****4401', '需签名卡'],
+      ['TP20261221004', '许嘉木', '星轨之外·设定集', '天猫', '林深', 219, 'pending', '2026-12-21 19:24', '西安', '159****3328', ''],
+      ['TP20261223002', '陆时雨', '长夜灯行·首发精装', '京东', '顾砚秋', 468, 'shipped', '2026-12-23 11:20', '北京', '186****1705', '顺丰 SF142809'],
+      ['TP20261222004', '唐知夏', '雾港来信·典藏礼盒', '小程序', '沈砚', 1299, 'shipped', '2026-12-22 13:38', '广州', '185****0922', ''],
+      ['TP20261221001', '江屿川', '山河旧梦·手账套装', '天猫', '周既白', 356, 'shipped', '2026-12-21 09:50', '重庆', '187****6214', ''],
+      ['TP20261220006', '温如许', '星轨之外·全套周边', '抖音', '林深', 899, 'shipped', '2026-12-20 18:02', '杭州', '188****7319', '礼盒装'],
+      ['TP20261220003', '白露生', '长夜灯行·签名版', '小程序', '顾砚秋', 688, 'shipped', '2026-12-20 12:11', '长沙', '133****5540', ''],
+      ['TP20261219007', '叶知秋', '雾港来信·帆布包', '线下门店', '沈砚', 129, 'shipped', '2026-12-19 16:45', '上海', '131****8017', '门店自提已核销'],
+      ['TP20261219002', '宋清和', '雾港来信·典藏礼盒', '天猫', '沈砚', 1299, 'completed', '2026-12-19 10:26', '深圳', '130****4822', ''],
+      ['TP20261218005', '何夕照', '长夜灯行·首发精装', '京东', '顾砚秋', 468, 'completed', '2026-12-18 15:04', '北京', '132****9120', ''],
+      ['TP20261218001', '秦书白', '星轨之外·设定集', '小程序', '林深', 219, 'completed', '2026-12-18 09:18', '苏州', '155****2306', ''],
+      ['TP20261217008', '孟夏至', '山河旧梦·手账套装', '抖音', '周既白', 356, 'completed', '2026-12-17 20:40', '成都', '156****7731', ''],
+      ['TP20261217003', '姜予怀', '雾港来信·帆布包', '线下门店', '沈砚', 129, 'completed', '2026-12-17 14:22', '杭州', '157****3098', ''],
+      ['TP20261216009', '谢知微', '长夜灯行·签名版', '天猫', '顾砚秋', 688, 'completed', '2026-12-16 11:35', '南京', '176****5504', ''],
+      ['TP20261216002', '程以安', '星轨之外·全套周边', '京东', '林深', 899, 'completed', '2026-12-16 08:47', '武汉', '177****1429', ''],
+      ['TP20261215006', '黎未晚', '雾港来信·典藏礼盒', '小程序', '沈砚', 1299, 'completed', '2026-12-15 17:26', '广州', '178****6653', ''],
+      ['TP20261214004', '阮清欢', '山河旧梦·手账套装', '抖音', '周既白', 356, 'completed', '2026-12-14 13:05', '西安', '189****8702', ''],
+      ['TP20261222001', '纪云深', '长夜灯行·首发精装', '天猫', '顾砚秋', 468, 'aftersale', '2026-12-22 09:10', '上海', '190****3147', '封面压痕申请换货'],
+      ['TP20261219004', '夏栀', '雾港来信·典藏礼盒', '小程序', '沈砚', 1299, 'aftersale', '2026-12-19 19:53', '深圳', '191****2668', '礼盒缺少藏书票'],
+      ['TP20261216005', '池砚', '星轨之外·设定集', '京东', '林深', 219, 'aftersale', '2026-12-16 10:28', '北京', '192****9981', '申请七天无理由'],
+      ['TP20261213003', '闻人语', '山河旧梦·手账套装', '抖音', '周既白', 356, 'aftersale', '2026-12-13 16:14', '重庆', '193****4020', '物流长时间未更新'],
+      ['TP20261221002', '顾星野', '雾港来信·帆布包', '小程序', '沈砚', 129, 'cancelled', '2026-12-21 11:46', '苏州', '194****7713', '用户主动取消'],
+      ['TP20261212001', '许愿', '长夜灯行·签名版', '天猫', '顾砚秋', 688, 'cancelled', '2026-12-12 09:32', '杭州', '195****5580', '超时未支付自动关闭']
+    ];
+
+    var orders = SEED.map(function (row) {
+      return {
+        id: row[0], orderNo: row[0], customer: row[1], product: row[2], channel: row[3], owner: row[4],
+        amount: row[5], status: row[6], createdAt: row[7], city: row[8], phone: row[9], remark: row[10] || '',
+        address: row[8] + ' · 演示收货地址（客户下单时填写）'
+      };
+    }).sort(function (a, b) {
+      return a.createdAt < b.createdAt ? 1 : (a.createdAt > b.createdAt ? -1 : 0);
+    });
+
+    var filters = { keyword: '', channel: '', owner: '', from: '', to: '', min: null, max: null };
+    var status = '';
+    var currentPageNo = 1;
+    var currentWidth = 0;
+    var lastColsKey = '';
+    var hiddenCols = {};
+    var createSeq = 0;
+    var PAGE_LIMITS = [5, 10, 20];
+    var COL_SETTINGS = [
+      { key: 'channel', label: '下单渠道' },
+      { key: 'owner', label: '负责人' },
+      { key: 'amount', label: '订单金额' },
+      { key: 'status', label: '订单状态' },
+      { key: 'createdAt', label: '下单时间' }
+    ];
+
+    var currentLimit = 5;
+
+    function baseRows() {
+      var kw = String(filters.keyword || '').trim().toLowerCase();
+      return orders.filter(function (row) {
+        if (filters.channel && row.channel !== filters.channel) return false;
+        if (filters.owner && row.owner !== filters.owner) return false;
+        var day = row.createdAt.slice(0, 10);
+        if (filters.from && day < filters.from) return false;
+        if (filters.to && day > filters.to) return false;
+        if (filters.min != null && row.amount < filters.min) return false;
+        if (filters.max != null && row.amount > filters.max) return false;
+        if (kw && (row.orderNo + ' ' + row.customer + ' ' + row.product).toLowerCase().indexOf(kw) < 0) return false;
+        return true;
+      });
+    }
+    function filtered() {
+      var rows = baseRows();
+      return status ? rows.filter(function (row) { return row.status === status; }) : rows;
+    }
+
+    function statusTag(code) {
+      var meta = STATUS_META[code] || { label: code || '—', tone: 'neutral' };
+      return '<span class="ad-tag ad-tag-' + meta.tone + '"><i class="ad-dot" aria-hidden="true"></i>' + esc(meta.label) + '</span>';
+    }
+    function orderCell(row) {
+      return '<div class="tp-order-cell">' +
+        '<button type="button" class="tp-order-btn" lay-event="detail">' + esc(row.orderNo) + '</button>' +
+        '<div class="tp-sub">' + esc(row.customer) + ' · ' + esc(row.product) + '</div>' +
+      '</div>';
+    }
+    function rowActions(row) {
+      var html = '<button type="button" class="ad-link" lay-event="detail">详情</button>';
+      var next = null;
+      if (row.status === 'pending') next = { event: 'ship', label: '发货' };
+      else if (row.status === 'shipped') next = { event: 'complete', label: '完成' };
+      else if (row.status === 'completed') next = { event: 'aftersale', label: '售后' };
+      else if (row.status === 'aftersale') next = { event: 'resolve', label: '处理' };
+      if (next) {
+        html += '<span class="ad-op-sep" aria-hidden="true"></span>' +
+          '<button type="button" class="ad-link' + (next.event === 'aftersale' ? ' tp-link-danger' : '') + '" lay-event="' + next.event + '">' + next.label + '</button>';
+      }
+      return html;
+    }
+    function buildCols(width) {
+      var cols = [];
+      if (width >= 390) cols.push({ type: 'checkbox', width: 40 });
+      cols.push({
+        field: 'orderNo', title: '订单 / 客户与商品', minWidth: 160,
+        templet: function (row) { return orderCell(row); }
+      });
+      cols.push({
+        field: 'channel', title: '渠道', width: 76, hide: hiddenCols.channel || width < 700,
+        templet: function (row) { return '<span class="ad-tag ad-tag-neutral">' + esc(row.channel) + '</span>'; }
+      });
+      cols.push({
+        field: 'owner', title: '负责人', width: 78, hide: hiddenCols.owner || width < 600,
+        templet: function (row) {
+          return '<div class="tp-owner"><span class="tp-owner-dot">' + esc(String(row.owner).slice(0, 1)) + '</span><span>' + esc(row.owner) + '</span></div>';
+        }
+      });
+      cols.push({
+        field: 'amount', title: '金额', width: 96, align: 'right', hide: hiddenCols.amount || width < 500,
+        templet: function (row) { return '<span class="tp-price">' + formatMoney(row.amount) + '</span>'; }
+      });
+      cols.push({
+        field: 'status', title: '状态', width: 84, hide: hiddenCols.status || width < 430,
+        templet: function (row) { return statusTag(row.status); }
+      });
+      cols.push({
+        field: 'createdAt', title: '下单时间', width: 126, hide: hiddenCols.createdAt || width < 840,
+        templet: function (row) {
+          return '<div class="tp-sub">' + esc(row.createdAt.slice(0, 10)) + '</div><div class="tp-sub">' + esc(row.createdAt.slice(11)) + '</div>';
+        }
+      });
+      cols.push({ title: '操作', width: 100, align: 'right', templet: rowActions });
+      return [cols];
+    }
+    function tableHostWidth() {
+      var host = document.querySelector('.ad-crud-table');
+      if (!host) return 900;
+      var cs = getComputedStyle(host);
+      return Math.max(0, host.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0));
+    }
+    function colsKey(width) {
+      return [
+        width >= 390 ? '1' : '0',
+        width >= 700 && !hiddenCols.channel ? '1' : '0',
+        width >= 600 && !hiddenCols.owner ? '1' : '0',
+        width >= 500 && !hiddenCols.amount ? '1' : '0',
+        width >= 430 && !hiddenCols.status ? '1' : '0',
+        width >= 840 && !hiddenCols.createdAt ? '1' : '0'
+      ].join('');
+    }
+    function syncBulkBar() {
+      var picked = table.checkStatus('tpTable').data || [];
+      $('#tpBulkBar').prop('hidden', picked.length === 0);
+      $('#tpBulkCount').text(picked.length);
+    }
+    function updateRangeText(curr, total, limit) {
+      if (!total) {
+        $('#tpRangeText').text('共 0 条订单，当前没有可显示的记录');
+        return;
+      }
+      var from = (curr - 1) * limit + 1;
+      var to = Math.min(curr * limit, total);
+      $('#tpRangeText').text('显示第 ' + from + '—' + to + ' 条，共 ' + total + ' 条订单（每页 ' + limit + ' 条）');
+    }
+    function reloadTable(page) {
+      var rows = filtered();
+      var maxPage = Math.max(1, Math.ceil(rows.length / currentLimit));
+      var next = page == null ? currentPageNo : page;
+      if (next > maxPage) next = maxPage;
+      if (next < 1) next = 1;
+      currentPageNo = next;
+      table.reload('tpTable', {
+        data: rows.map(function (row) { var copy = $.extend({}, row); delete copy.LAY_CHECKED; return copy; }),
+        page: { curr: currentPageNo, limit: currentLimit, limits: PAGE_LIMITS }
+      });
+    }
+    function applyCols(resetPage) {
+      currentWidth = tableHostWidth();
+      lastColsKey = colsKey(currentWidth);
+      if (resetPage) currentPageNo = 1;
+      table.reload('tpTable', {
+        cols: buildCols(currentWidth),
+        data: filtered().map(function (row) { var copy = $.extend({}, row); delete copy.LAY_CHECKED; return copy; }),
+        page: { curr: currentPageNo, limit: currentLimit, limits: PAGE_LIMITS }
+      });
+    }
+
+    function syncDerived() {
+      var base = baseRows();
+      var pending = 0;
+      var aftersale = 0;
+      var paidTotal = 0;
+      base.forEach(function (row) {
+        if (row.status === 'pending') pending += 1;
+        if (row.status === 'aftersale') aftersale += 1;
+        if (row.status === 'pending' || row.status === 'shipped' || row.status === 'completed') paidTotal += row.amount;
+      });
+      $('#tpKpiTotal').text(base.length);
+      $('#tpKpiPaid').text(pending);
+      $('#tpKpiRefund').text(aftersale);
+      $('#tpKpiAmount').text(formatMoney(paidTotal));
+      var $tabs = $('#tpStatusTabs .layui-tabs-header > li');
+      $tabs.each(function (index) {
+        var item = STATUS_LIST[index];
+        if (!item) return;
+        var count = item.value ? base.filter(function (row) { return row.status === item.value; }).length : base.length;
+        $(this).find('.ad-tab-count').text(count);
+      });
+    }
+    function parseDateRange(raw) {
+      var parts = String(raw || '').trim().split(' - ');
+      return { from: $.trim(parts[0] || ''), to: $.trim(parts[1] || '') };
+    }
+    function readFilters() {
+      filters.keyword = $.trim($('#tpKeyword').val() || '');
+      filters.channel = $('#tpChannel').val() || '';
+      filters.owner = $('#tpOwner').val() || '';
+      var range = parseDateRange($('#tpDate').val());
+      filters.from = range.from;
+      filters.to = range.to;
+      var minRaw = $.trim($('#tpAmountMin').val() == null ? '' : $('#tpAmountMin').val());
+      var maxRaw = $.trim($('#tpAmountMax').val() == null ? '' : $('#tpAmountMax').val());
+      var min = minRaw !== '' && isFinite(Number(minRaw)) ? Number(minRaw) : null;
+      var max = maxRaw !== '' && isFinite(Number(maxRaw)) ? Number(maxRaw) : null;
+      if (min != null && max != null && min > max) {
+        var swap = min;
+        min = max;
+        max = swap;
+      }
+      filters.min = min;
+      filters.max = max;
+    }
+    function applyFilters() {
+      readFilters();
+      syncDerived();
+      currentPageNo = 1;
+      reloadTable(1);
+    }
+    function resetFilters() {
+      $('#tpKeyword, #tpDate, #tpAmountMin, #tpAmountMax').val('');
+      $('#tpChannel, #tpOwner').val('');
+      form.render('select');
+      filters = { keyword: '', channel: '', owner: '', from: '', to: '', min: null, max: null };
+      status = '';
+      tabs.change('tpStatusTabs', 0);
+      syncDerived();
+      currentPageNo = 1;
+      reloadTable(1);
+      layer.msg('筛选条件已重置');
+    }
+    function findOrder(id) {
+      for (var i = 0; i < orders.length; i++) {
+        if (orders[i].id === id) return orders[i];
+      }
+      return null;
+    }
+    function changeStatus(id, nextStatus, actionLabel) {
+      var order = findOrder(id);
+      if (!order) return;
+      order.status = nextStatus;
+      syncDerived();
+      reloadTable(currentPageNo);
+      layer.msg('订单 ' + order.orderNo + ' ' + actionLabel);
+    }
+
+    function initialTabHeader() {
+      return STATUS_LIST.map(function (item) {
+        var count = item.value ? orders.filter(function (row) { return row.status === item.value; }).length : orders.length;
+        var cls = item.value === 'pending' ? ' ad-tab-count-warning' : (item.value === 'aftersale' ? ' ad-tab-count-danger' : '');
+        return { title: item.title + '<span class="ad-tab-count' + cls + '">' + count + '</span>' };
+      });
+    }
+
+    form.render('select');
+    tabs.render({
+      elem: '#tpStatusTabs',
+      id: 'tpStatusTabs',
+      className: 'ad-tabs-underline',
+      header: initialTabHeader(),
+      body: STATUS_LIST.map(function () { return { content: '' }; })
+    });
+    laydate.render({
+      elem: '#tpDate', range: true, trigger: 'click',
+      done: function () {
+        readFilters();
+        syncDerived();
+        currentPageNo = 1;
+        reloadTable(1);
+      }
+    });
+
+    tabs.on('afterChange(tpStatusTabs)', function (info) {
+      var item = STATUS_LIST[info.index];
+      if (!item || item.value === status) return;
+      status = item.value;
+      currentPageNo = 1;
+      reloadTable(1);
+    });
+    form.on('select(tpChannel)', function () { applyFilters(); });
+    form.on('select(tpOwner)', function () { applyFilters(); });
+    $('#tpCreateBtn').on('click', openCreateModal);
+    $('#tpColBtn').on('click', openColumnSettings);
+    $('#tpFilterForm').on('submit', function (e) {
+      e.preventDefault();
+      applyFilters();
+    });
+    $('#tpSearch').on('click', function () { applyFilters(); });
+    $('#tpReset').on('click', function () { resetFilters(); });
+    $('#tpRefresh').on('click', function () {
+      reloadTable(currentPageNo);
+      layer.msg('列表已刷新');
+    });
+    $('#tpExport').on('click', function () {
+      var rows = filtered();
+      if (!rows.length) return layer.msg('当前没有可导出的订单');
+      downloadCsv(rows, '订单履约列表.csv');
+      layer.msg('已导出 ' + rows.length + ' 笔订单为 CSV');
+    });
+
+    table.on('checkbox(tpTable)', function () { syncBulkBar(); });
+    table.on('tool(tpTable)', function (obj) {
+      var row = obj.data;
+      if (obj.event === 'detail') return openDrawer(row);
+      if (obj.event === 'ship') return changeStatus(row.id, 'shipped', '已发货');
+      if (obj.event === 'complete') return changeStatus(row.id, 'completed', '已签收');
+      if (obj.event === 'aftersale') return changeStatus(row.id, 'aftersale', '已转入售后');
+      if (obj.event === 'resolve') return changeStatus(row.id, 'completed', '售后已处理');
+    });
+    $('#tpBulkShip').on('click', function () {
+      var picked = table.checkStatus('tpTable').data || [];
+      if (!picked.length) return;
+      var changed = 0;
+      var skipped = 0;
+      picked.forEach(function (row) {
+        var target = findOrder(row.id);
+        if (target && target.status === 'pending') {
+          target.status = 'shipped';
+          changed += 1;
+        } else {
+          skipped += 1;
+        }
+      });
+      if (!changed) return layer.msg('所选订单中没有待发货订单');
+      syncDerived();
+      reloadTable(currentPageNo);
+      layer.msg('已发货 ' + changed + ' 笔待发货订单' + (skipped ? '，跳过 ' + skipped + ' 笔其他状态' : ''));
+    });
+    $('#tpBulkExport').on('click', function () {
+      var picked = table.checkStatus('tpTable').data || [];
+      if (!picked.length) return layer.msg('请先勾选需要导出的订单');
+      downloadCsv(picked, '所选订单.csv');
+      layer.msg('已导出所选 ' + picked.length + ' 笔订单');
+    });
+    $('#tpBulkDelete').on('click', function () {
+      var picked = table.checkStatus('tpTable').data || [];
+      if (!picked.length) return layer.msg('请先勾选需要删除的订单');
+      layer.confirm('确定删除所选 ' + picked.length + ' 笔订单？删除后仅刷新页面可恢复演示数据。', { title: '批量删除', icon: 3 }, function (index) {
+        var ids = picked.map(function (row) { return row.id; });
+        orders = orders.filter(function (order) { return ids.indexOf(order.id) < 0; });
+        layer.close(index);
+        syncDerived();
+        reloadTable(currentPageNo);
+        layer.msg('已删除 ' + ids.length + ' 笔订单');
+      });
+    });
+    $('#tpBulkClear').on('click', function () { reloadTable(currentPageNo); });
+
+    syncDerived();
+    currentWidth = tableHostWidth();
+    lastColsKey = colsKey(currentWidth);
+    table.render({
+      elem: '#tpTable',
+      id: 'tpTable',
+      data: filtered().map(function (row) { var copy = $.extend({}, row); delete copy.LAY_CHECKED; return copy; }),
+      page: { curr: 1, limit: currentLimit, limits: PAGE_LIMITS },
+      text: { none: '没有匹配的订单，试试调整关键词或重置筛选条件' },
+      cols: buildCols(currentWidth),
+      done: function (res, curr, count) {
+        currentPageNo = curr;
+        var options = table.getOptions ? table.getOptions('tpTable') : null;
+        if (options && options.page && options.page.limit) currentLimit = Number(options.page.limit) || currentLimit;
+        var limitSelect = document.querySelector('.ad-crud-table .layui-laypage-limits select');
+        if (limitSelect && limitSelect.value) currentLimit = Number(limitSelect.value) || currentLimit;
+        $('#tpResultCount').text(count);
+        updateRangeText(curr, count, currentLimit);
+        syncBulkBar();
+      }
+    });
+
+    var resizeTimer = null;
+    function queueColsSync() {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () {
+        var width = tableHostWidth();
+        var key = colsKey(width);
+        if (key === lastColsKey) return;
+        currentWidth = width;
+        applyCols(false);
+      }, 80);
+    }
+    if (window.ResizeObserver) {
+      new ResizeObserver(queueColsSync).observe(document.querySelector('.ad-crud-table'));
+    } else {
+      window.addEventListener('resize', queueColsSync);
+    }
+
+    var createLayerIndex = null;
+
+    function descRow(label, value) {
+      return '<div><dt>' + esc(label) + '</dt><dd>' + esc(value || '—') + '</dd></div>';
+    }
+    function timelineFor(order) {
+      var items = [{ cls: 'is-done', title: '提交订单', desc: order.createdAt }];
+      if (order.status === 'cancelled') {
+        items.push({ cls: 'is-danger', title: '订单取消', desc: addMinutes(order.createdAt, 30) + ' · ' + (order.remark || '订单已关闭') });
+        return items;
+      }
+      items.push({ cls: 'is-done', title: '支付成功', desc: addMinutes(order.createdAt, 4) + ' · ' + formatMoney(order.amount) });
+      if (order.status === 'pending') {
+        items.push({ cls: 'is-current', title: '仓库备货中', desc: '等待出库，预计 24 小时内发货' });
+      } else if (order.status === 'shipped') {
+        items.push({ cls: 'is-done', title: '仓库发货', desc: addMinutes(order.createdAt, 180) + ' · 运输中' });
+      } else if (order.status === 'completed') {
+        items.push({ cls: 'is-done', title: '仓库发货', desc: addMinutes(order.createdAt, 150) });
+        items.push({ cls: 'is-done', title: '已签收', desc: addMinutes(order.createdAt, 2880) + ' · 订单完成' });
+      } else if (order.status === 'aftersale') {
+        items.push({ cls: 'is-done', title: '仓库发货', desc: addMinutes(order.createdAt, 160) });
+        items.push({ cls: 'is-danger is-current', title: '售后处理中', desc: order.remark || '客户已提交换货或退款申请' });
+      }
+      return items;
+    }
+    function drawerHtml(order) {
+      var body = '';
+      timelineFor(order).forEach(function (item) {
+        body += '<li class="tp-tl-item ' + item.cls + '">' +
+          '<span class="tp-tl-dot" aria-hidden="true"></span>' +
+          '<div class="tp-tl-text"><strong>' + esc(item.title) + '</strong><span>' + esc(item.desc) + '</span></div>' +
+        '</li>';
+      });
+      return '<div class="tp-drawer"><div class="tp-drawer-body">' +
+        '<section class="tp-drawer-card">' +
+          '<p class="tp-drawer-kicker">订单编号</p>' +
+          '<div class="tp-drawer-title-row"><h3 class="tp-drawer-title">' + esc(order.orderNo) + '</h3>' + statusTag(order.status) + '</div>' +
+          '<p class="tp-drawer-sub">' + esc(order.product) + '</p>' +
+          '<div class="tp-drawer-amount"><span>实付金额</span><strong>' + formatMoney(order.amount) + '</strong></div>' +
+          '<dl class="ad-desc-list">' +
+            descRow('客户', order.customer) +
+            descRow('联系电话', order.phone) +
+            descRow('收货地址', order.address) +
+            descRow('下单渠道', order.channel) +
+            descRow('下单时间', order.createdAt) +
+            descRow('负责人', order.owner) +
+            descRow('备注', order.remark || '无') +
+          '</dl>' +
+        '</section>' +
+        '<section class="tp-drawer-card">' +
+          '<h4 class="tp-drawer-card-title">履约进度</h4>' +
+          '<ol class="tp-timeline">' + body + '</ol>' +
+        '</section>' +
+      '</div></div>';
+    }
+    function openDrawer(row) {
+      var order = findOrder(row && row.id) || row;
+      if (!order) return;
+      var html = drawerHtml(order);
+      if (document.body.classList.contains('ad-embed') && window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: 'ad:drawer', offset: 'r', title: '订单详情', content: html }, '*');
+        return;
+      }
+      var width = Math.max(280, Math.min(420, window.innerWidth - 32));
+      layer.open({
+        type: 1, title: '订单详情', offset: 'r', anim: 'slideLeft',
+        area: [width + 'px', '100%'], shade: 0.25, shadeClose: true,
+        skin: 'ad-layer-drawer', content: html
+      });
+    }
+
+    function openColumnSettings() {
+      var html = '<div class="tp-colset">' + COL_SETTINGS.map(function (item) {
+        var checked = !hiddenCols[item.key];
+        return '<label class="tp-colset-item">' +
+          '<input type="checkbox" lay-ignore data-col="' + item.key + '"' + (checked ? ' checked' : '') + '>' +
+          '<span>' + esc(item.label) + '</span>' +
+        '</label>';
+      }).join('') + '<p class="tp-colset-tip">订单信息与操作列固定保留；窄屏还会按宽度自动收起次要列。</p></div>';
+      layer.open({
+        type: 1, title: '列设置',
+        area: [Math.max(240, Math.min(320, window.innerWidth - 24)) + 'px', 'auto'],
+        shade: 0.25, shadeClose: true, content: html,
+        success: function (layero) {
+          $(layero).find('input[data-col]').on('change', function () {
+            hiddenCols[this.getAttribute('data-col')] = !this.checked;
+            applyCols(false);
+          });
+        }
+      });
+    }
+
+    function modalField(name, label, required, control) {
+      return '<div class="ad-field" data-field="' + name + '">' +
+        '<label class="ad-label" for="' + name + '">' + label + (required ? ' <span class="ad-required">*</span>' : '') + '</label>' +
+        control +
+        '<span class="ad-field-error" id="err-' + name + '" hidden></span>' +
+      '</div>';
+    }
+    function selectControl(id, options) {
+      return '<select id="' + id + '" lay-filter="' + id + '">' + options.map(function (item) {
+        return '<option value="' + esc(item) + '">' + esc(item) + '</option>';
+      }).join('') + '</select>';
+    }
+    function createFormHtml() {
+      var channels = ['小程序', '天猫', '京东', '抖音', '线下门店'];
+      var owners = ['沈砚', '顾砚秋', '林深', '周既白'];
+      return '<form class="layui-form tp-modal-form" id="tpCreateForm" lay-filter="tpCreateForm" autocomplete="off" novalidate>' +
+        '<div class="ad-form-errors" id="tpModalErrors" role="alert" tabindex="-1" hidden></div>' +
+        '<div class="ad-form-grid">' +
+          modalField('tpNewCustomer', '客户名称', true, '<input type="text" id="tpNewCustomer" class="layui-input" maxlength="20" placeholder="2–20 个字符，例如：陈知遥">') +
+          modalField('tpNewProduct', '商品名称', true, '<input type="text" id="tpNewProduct" class="layui-input" maxlength="30" placeholder="例如：雾港来信·典藏礼盒">') +
+          modalField('tpNewChannel', '下单渠道', true, selectControl('tpNewChannel', channels)) +
+          modalField('tpNewOwner', '负责人', true, selectControl('tpNewOwner', owners)) +
+          modalField('tpNewAmount', '订单金额（元）', true, '<input type="number" id="tpNewAmount" class="layui-input" min="0.01" step="0.01" inputmode="decimal" placeholder="例如：468">') +
+          modalField('tpNewDate', '下单日期', true, '<input type="text" id="tpNewDate" class="layui-input" readonly placeholder="请选择日期">') +
+          '<div class="ad-field ad-field-full" data-field="tpNewRemark">' +
+            '<label class="ad-label" for="tpNewRemark">备注（选填）</label>' +
+            '<textarea id="tpNewRemark" class="layui-textarea" rows="2" maxlength="60" placeholder="选填：礼品卡、配送要求等"></textarea>' +
+            '<span class="ad-field-error" id="err-tpNewRemark" hidden></span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="tp-modal-amount"><span>订单金额合计</span><strong id="tpModalAmount">¥0.00</strong></div>' +
+        '<p class="tp-modal-hint">创建后订单状态为「待发货」，并同步更新 KPI 与状态页签计数；演示数据保存在当前页面内存中。</p>' +
+      '</form>';
+    }
+    function clearModalField(id, layero) {
+      if (!id) return;
+      var $field = $(layero).find('[data-field="' + id + '"]');
+      if (!$field.length || !$field.hasClass('is-error')) return;
+      $field.removeClass('is-error');
+      $field.find('.ad-field-error').text('').prop('hidden', true);
+      $field.find('#' + id).removeAttr('aria-invalid');
+    }
+    function updateModalAmount(layero) {
+      var raw = $(layero).find('#tpNewAmount').val();
+      var value = Number(raw);
+      var valid = String(raw == null ? '' : raw).trim() !== '' && isFinite(value) && value > 0;
+      $(layero).find('#tpModalAmount').text(formatMoney(valid ? value : 0));
+    }
+    function validateCreateForm(layero) {
+      var $form = $(layero).find('#tpCreateForm');
+      var errors = [];
+      $form.find('.ad-field').removeClass('is-error');
+      $form.find('.ad-field-error').text('').prop('hidden', true);
+      $form.find('[aria-invalid]').removeAttr('aria-invalid');
+      $form.find('#tpModalErrors').prop('hidden', true).empty();
+      function fail(name, label, message) {
+        errors.push({ label: label, message: message });
+        var $field = $form.find('[data-field="' + name + '"]');
+        $field.addClass('is-error');
+        $field.find('#err-' + name).text(message).prop('hidden', false);
+        $field.find('#' + name).attr('aria-invalid', 'true');
+      }
+      var customer = $.trim($form.find('#tpNewCustomer').val() || '');
+      if (!customer) fail('tpNewCustomer', '客户名称', '请输入客户名称');
+      else if (customer.length < 2) fail('tpNewCustomer', '客户名称', '客户名称至少需要 2 个字符');
+      var product = $.trim($form.find('#tpNewProduct').val() || '');
+      if (!product) fail('tpNewProduct', '商品名称', '请输入商品名称');
+      else if (product.length < 2) fail('tpNewProduct', '商品名称', '商品名称至少需要 2 个字符');
+      if (!$form.find('#tpNewChannel').val()) fail('tpNewChannel', '下单渠道', '请选择下单渠道');
+      if (!$form.find('#tpNewOwner').val()) fail('tpNewOwner', '负责人', '请选择负责人');
+      var amountRaw = $.trim(String($form.find('#tpNewAmount').val() == null ? '' : $form.find('#tpNewAmount').val()));
+      var amount = Number(amountRaw);
+      if (amountRaw === '' || !isFinite(amount) || amount <= 0) fail('tpNewAmount', '订单金额', '请输入大于 0 的金额');
+      else if (amount > 1000000) fail('tpNewAmount', '订单金额', '单笔金额不能超过 1,000,000 元');
+      if (!$.trim($form.find('#tpNewDate').val() || '')) fail('tpNewDate', '下单日期', '请选择下单日期');
+      if ($.trim($form.find('#tpNewRemark').val() || '').length > 60) fail('tpNewRemark', '备注', '备注不能超过 60 个字符');
+      if (!errors.length) return true;
+      var html = '<p class="ad-form-errors-title">请修正以下 ' + errors.length + ' 项后再创建</p><ul>';
+      errors.forEach(function (item) {
+        html += '<li>' + esc(item.label) + '：' + esc(item.message) + '</li>';
+      });
+      var $summary = $form.find('#tpModalErrors');
+      $summary.html(html + '</ul>').prop('hidden', false);
+      $summary.trigger('focus');
+      return false;
+    }
+    function readCreateForm(layero) {
+      var $form = $(layero).find('#tpCreateForm');
+      return {
+        customer: $.trim($form.find('#tpNewCustomer').val() || ''),
+        product: $.trim($form.find('#tpNewProduct').val() || ''),
+        channel: $form.find('#tpNewChannel').val(),
+        owner: $form.find('#tpNewOwner').val(),
+        amount: Number($form.find('#tpNewAmount').val()),
+        date: $.trim($form.find('#tpNewDate').val() || ''),
+        remark: $.trim($form.find('#tpNewRemark').val() || '')
+      };
+    }
+    function makeOrderNo(date) {
+      var base = 'TP' + String(date || todayStr()).replace(/-/g, '');
+      var candidate = '';
+      do {
+        candidate = base + (901 + createSeq);
+        createSeq += 1;
+      } while (orders.some(function (order) { return order.orderNo === candidate; }));
+      return candidate;
+    }
+    function openCreateModal() {
+      if (createLayerIndex != null) return;
+      createLayerIndex = layer.open({
+        type: 1, title: '新建订单', skin: 'ad-layer tp-create-layer',
+        area: [Math.max(260, Math.min(560, window.innerWidth - 24)) + 'px', 'auto'],
+        shade: 0.35, shadeClose: false, content: createFormHtml(),
+        btn: ['创建订单', '取消'],
+        success: function (layero) {
+          var $form = $(layero).find('#tpCreateForm');
+          form.render(null, 'tpCreateForm');
+          laydate.render({
+            elem: '#tpNewDate', type: 'date', trigger: 'click',
+            done: function () { clearModalField('tpNewDate', layero); }
+          });
+          $form.find('#tpNewDate').val(todayStr());
+          updateModalAmount(layero);
+          $form.on('input', '#tpNewAmount', function () {
+            clearModalField('tpNewAmount', layero);
+            updateModalAmount(layero);
+          });
+          $form.on('input', 'input, textarea', function () { clearModalField(this.id, layero); });
+          $form.on('change', 'select', function () { clearModalField(this.id, layero); });
+        },
+        yes: function (index, layero) {
+          if (!validateCreateForm(layero)) return false;
+          var values = readCreateForm(layero);
+          var orderNo = makeOrderNo(values.date);
+          orders.unshift({
+            id: orderNo, orderNo: orderNo, customer: values.customer, product: values.product,
+            channel: values.channel, owner: values.owner, amount: values.amount, status: 'pending',
+            createdAt: values.date + ' ' + nowTimeStr(), city: '待补充', phone: '待补充',
+            remark: values.remark, address: '客户尚未填写收货地址（新建演示订单）'
+          });
+          layer.close(index);
+          status = '';
+          tabs.change('tpStatusTabs', 0);
+          syncDerived();
+          currentPageNo = 1;
+          reloadTable(1);
+          layer.msg('订单 ' + orderNo + ' 已创建并进入待发货');
+        },
+        btn2: function (index) {
+          layer.close(index);
+          return false;
+        },
+        end: function () { createLayerIndex = null; }
+      });
+    }
+
+    function csvCell(value) {
+      return '"' + String(value == null ? '' : value).replace(/"/g, '""') + '"';
+    }
+    function downloadCsv(rows, filename) {
+      var header = ['订单号', '客户', '商品', '下单渠道', '负责人', '金额（元）', '状态', '下单时间', '备注'];
+      var lines = [header.map(csvCell).join(',')];
+      rows.forEach(function (row) {
+        var meta = STATUS_META[row.status] || { label: row.status || '' };
+        lines.push([
+          row.orderNo, row.customer, row.product, row.channel, row.owner,
+          Number(row.amount).toFixed(2), meta.label, row.createdAt, row.remark || ''
+        ].map(csvCell).join(','));
+      });
+      var blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    }
+
+  });
+})();
+  </script>
+</body>
+</html>

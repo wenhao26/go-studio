@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>数据查询与表格 · Layui 2.13.9 组件文档与中台模板</title>
+  <link rel="stylesheet" href="assets/vendor/layui/css/layui.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <link rel="stylesheet" href="assets/css/docs.css">
+</head>
+<body class="ad-app" data-page="table">
+  <div class="layui-layout layui-layout-admin">
+    <div class="layui-body">
+      <main class="ad-main">
+        <div class="ad-container">
+          <div class="ad-docs-layout is-wide">
+            <div class="ad-docs-main">
+              <header class="ad-page-head">
+                <div>
+                  <h1>数据查询与表格</h1>
+                  <p class="ad-page-desc">中台高频「查询表格」范式：紧凑查询条件区 + 轻量工具栏 + 状态 Tabs + Layui Table，支持分页、全选、复选批量与行操作。</p>
+                </div>
+                <div class="ad-page-actions">
+                  <a class="layui-btn layui-btn-primary" href="form-practice.html">上一节：表单综合实战业务</a>
+                  <a class="layui-btn" href="table-practice.html">下一节：表格数据综合实战业务</a>
+                </div>
+              </header>
+
+              <section class="ad-doc-section" id="query-table">
+                <div class="ad-doc-section-head">
+                  <h2>查询表格完整范式</h2>
+                  <p class="ad-doc-section-desc">在基础字段上新增 任务类型、优先级、字数规模、使用模型、责任编审、预计完成、创建时间、预估成本 8 个字段；表格最大高度 560px，宽度不足时按优先级自动收起次要列。</p>
+                </div>
+
+                <div class="ad-demo" data-demo="table-full" data-title="查询表格：条件区 + 工具栏 + 状态 Tabs + Layui Table" data-tags="M-03 查询,M-04 表格,tabs,layer">
+                  <div class="ad-demo-stage-muted">
+                    <section class="ad-crud-card" aria-label="任务列表">
+                      <div class="ad-crud-head">
+                        <div>
+                          <h3 class="ad-crud-title">任务列表</h3>
+                          <p class="ad-crud-sub">按作品、题材、状态与质量筛选，勾选行后支持批量操作</p>
+                        </div>
+                        <div class="ad-crud-actions">
+                          <button type="button" class="layui-btn layui-btn-primary" id="qExport"><i class="layui-icon layui-icon-download-circle" aria-hidden="true"></i> 导出</button>
+                          <button type="button" class="layui-btn" id="docNewTask"><i class="layui-icon layui-icon-addition" aria-hidden="true"></i> 新建任务</button>
+                        </div>
+                      </div>
+
+                      <div class="ad-crud-filter">
+                        <form class="layui-form ad-crud-form" id="docQueryForm" lay-filter="docQueryForm" autocomplete="off" aria-label="任务筛选">
+                          <div class="ad-crud-field">
+                            <label for="qKeyword">作品名称</label>
+                            <input type="text" id="qKeyword" class="layui-input" placeholder="作品名 / 编号 / 作者">
+                          </div>
+                          <div class="ad-crud-field">
+                            <label for="qGenre">内容题材</label>
+                            <select id="qGenre" lay-filter="qGenre" aria-label="内容题材">
+                              <option value="">全部</option>
+                            </select>
+                          </div>
+                          <div class="ad-crud-field">
+                            <label for="qAuthor">创作者</label>
+                            <select id="qAuthor" lay-filter="qAuthor" aria-label="创作者">
+                              <option value="">全部</option>
+                            </select>
+                          </div>
+                          <div class="ad-crud-field">
+                            <label for="qStatus">状态</label>
+                            <select id="qStatus" lay-filter="qStatus" aria-label="状态">
+                              <option value="">全部</option>
+                              <option value="generating">生成中</option>
+                              <option value="pendingOutline">待审大纲</option>
+                              <option value="completed">已完成</option>
+                              <option value="paused">已暂停</option>
+                              <option value="error">异常</option>
+                            </select>
+                          </div>
+                          <div class="ad-crud-field">
+                            <label for="qProgress">生成进度</label>
+                            <select id="qProgress" lay-filter="qProgress" aria-label="生成进度">
+                              <option value="">全部</option>
+                              <option value="zero">未开始（0%）</option>
+                              <option value="doing">进行中（1–99%）</option>
+                              <option value="done">已完成（100%）</option>
+                            </select>
+                          </div>
+                          <div class="ad-crud-field">
+                            <label for="qQuality">质量分</label>
+                            <select id="qQuality" lay-filter="qQuality" aria-label="质量分">
+                              <option value="">全部</option>
+                              <option value="high">优秀（≥ 95）</option>
+                              <option value="good">良好（90–94）</option>
+                              <option value="mid">关注（85–89）</option>
+                              <option value="low">偏低（&lt; 85）</option>
+                            </select>
+                          </div>
+                        </form>
+                        <div class="ad-crud-filter-actions">
+                          <button type="button" class="layui-btn" id="qSearch"><i class="layui-icon layui-icon-search" aria-hidden="true"></i> 查询</button>
+                          <button type="button" class="layui-btn layui-btn-primary" id="qReset"><i class="layui-icon layui-icon-refresh" aria-hidden="true"></i> 重置</button>
+                        </div>
+                      </div>
+
+                      <div class="ad-crud-bar">
+                        <div id="docStatusTabs" class="ad-tabs-filter ad-crud-tabs"></div>
+                        <span class="ad-crud-result">筛选结果 <strong id="docResultCount">0</strong> 条</span>
+                      </div>
+
+                      <div class="ad-crud-table">
+                        <div class="ad-bulk-bar" id="docBulkBar" hidden>
+                          <span>已选中 <strong id="docBulkCount">0</strong> 个任务</span>
+                          <div class="ad-bulk-actions">
+                            <button type="button" class="layui-btn layui-btn-primary" id="docBulkPause">批量暂停</button>
+                            <button type="button" class="layui-btn layui-btn-primary" id="docBulkExport">导出所选</button>
+                            <button type="button" class="ad-link" id="docBulkClear">取消选择</button>
+                          </div>
+                        </div>
+                        <table id="docTaskTable" lay-filter="docTaskTable"></table>
+                        <p class="ad-table-foot" id="docRangeText"></p>
+                      </div>
+                    </section>
+                  </div>
+                </div>
+              </section>
+
+              <section class="ad-doc-section" id="table-basic">
+                <div class="ad-doc-section-head">
+                  <h2>基础表格与空态</h2>
+                  <p class="ad-doc-section-desc">轻量汇总使用原生 <code>.layui-table</code>；数据较多时用 <code>table.render</code> 内置分页。</p>
+                </div>
+
+                <div class="ad-demo" data-demo="table-compact" data-title="静态表格（.layui-table + .ad-tag + .ad-num）" data-tags="table,静态">
+                  <div class="ad-demo-stage">
+                    <div class="ad-table-scroll">
+                      <table class="layui-table">
+                        <thead>
+                          <tr><th>作品名称</th><th>题材</th><th>章节进度</th><th>质量分</th><th>状态</th><th>操作</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td><strong>《雾港来信》</strong></td><td>都市悬疑</td><td class="ad-num">60 / 60 章</td><td class="ad-num">94.8</td><td><span class="ad-tag ad-tag-success">已完成</span></td><td><a class="ad-link" href="table.html">查看</a></td></tr>
+                          <tr><td><strong>《长安旧梦》</strong></td><td>古言权谋</td><td class="ad-num">52 / 52 章</td><td class="ad-num">86.2</td><td><span class="ad-tag ad-tag-warning">需复核</span></td><td><a class="ad-link" href="table.html">查看</a></td></tr>
+                          <tr><td><strong>《夜行列车》</strong></td><td>都市悬疑</td><td class="ad-num">31 / 56 章</td><td class="ad-num">82.7</td><td><span class="ad-tag ad-tag-danger">异常</span></td><td><a class="ad-link" href="table.html">排查</a></td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="ad-empty ad-mt-md">
+                      <div class="ad-empty-icon"><i class="layui-icon layui-icon-file-b" aria-hidden="true"></i></div>
+                      <p class="ad-empty-title">暂无数据</p>
+                      <p class="ad-empty-desc">查询无结果时保留筛选条件，可展示空态说明或引导重置。</p>
+                      <button type="button" class="layui-btn layui-btn-primary" id="docEmptyReset">重置筛选</button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="ad-doc-section" id="table-api">
+                <div class="ad-doc-section-head">
+                  <h2>查询表单与表格要点</h2>
+                </div>
+                <div class="ad-api-wrap">
+                  <table class="ad-api-table">
+                    <thead><tr><th>场景</th><th>写法</th><th>说明</th></tr></thead>
+                    <tbody>
+                      <tr><td>查询表格版式</td><td><code>.ad-crud-card</code> + <code>.ad-crud-form</code></td><td>卡片内依次为标题操作、查询区、Tabs/计数、表格；按钮统一 30px 紧凑高度。</td></tr>
+                      <tr><td>溢出滚动限制</td><td><code>height: 560</code> + 响应式列</td><td>高度超限时固定表头、仅数据区上下滚动；宽度不足时按「创建时间 → 预估成本 → 责任编审 → 预计完成 → 使用模型 → 字数 → 优先级 → 任务类型 → 最近更新 → 质量分 → 题材/作者 → 状态 → 生成进度」顺序收起次要列，始终保留作品信息与操作列。</td></tr>
+                      <tr><td>重载清空勾选</td><td><code>table.reload(id, { data: cloneRows })</code></td><td>rows 需浅拷贝并剥离 <code>LAY_CHECKED</code>，避免 Layui 回写原数据。</td></tr>
+                      <tr><td>固定列与多级表头</td><td><code>fixed: 'left' / 'right'</code> + <code>rowspan</code> / <code>colspan</code></td><td>宽表不隐藏字段，数据区横向滚动；左右固定列独立同步滚动，配合 <code>height</code> 固定表头。</td></tr>
+                      <tr><td>全选与批量</td><td><code>table.checkStatus(id)</code> + <code>checkbox</code> 事件</td><td>表头复选框全选当前页；批量暂停/导出后重载清空勾选。</td></tr>
+                      <tr><td>Tabs 同步</td><td><code>tabs.on('afterChange(id)', fn)</code></td><td>回调参数使用 <code>info.index</code>；选中下划线为钴蓝色。</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section class="ad-doc-section" id="table-fixed">
+                <div class="ad-doc-section-head">
+                  <h2>宽表横向滚动与固定操作列</h2>
+                  <p class="ad-doc-section-desc">字段较多时不隐藏列：中间数据区横向滚动，左侧「联系人」与右侧「操作」固定不动；表头按业务分组为多级结构，查询条件区沿用与上方一致的「标签 + 白底输入框」三列排版。</p>
+                </div>
+
+                <div class="ad-demo" data-demo="table-fixed" data-title="宽表：多级表头 + 左右固定列 + 横向滚动（Layui Table fixed）" data-tags="table,fixed,复杂表头">
+                  <div class="ad-demo-stage-muted">
+                    <section class="ad-crud-card ad-fixed-card" aria-label="合作方联系与结算档案">
+                      <div class="ad-crud-head">
+                        <div>
+                          <h3 class="ad-crud-title">合作方档案</h3>
+                          <p class="ad-crud-sub">左右拖动表格查看完整字段，联系人、操作列固定；表头支持多级分组</p>
+                        </div>
+                        <div class="ad-crud-actions">
+                          <button type="button" class="layui-btn layui-btn-primary" id="addrExport"><i class="layui-icon layui-icon-download-circle" aria-hidden="true"></i> 导出</button>
+                          <button type="button" class="layui-btn" id="addrNew"><i class="layui-icon layui-icon-addition" aria-hidden="true"></i> 新增合作方</button>
+                        </div>
+                      </div>
+
+                      <div class="ad-crud-filter">
+                        <form class="layui-form ad-crud-form" id="addrQueryForm" lay-filter="addrQueryForm" autocomplete="off" aria-label="合作方筛选">
+                          <div class="ad-crud-field">
+                            <label for="addrKeyword">联系人</label>
+                            <input type="text" id="addrKeyword" class="layui-input" placeholder="姓名 / 手机 / 邮箱">
+                          </div>
+                          <div class="ad-crud-field">
+                            <label for="addrProvince">省份</label>
+                            <select id="addrProvince" lay-filter="addrProvince" aria-label="省份">
+                              <option value="">全部</option>
+                            </select>
+                          </div>
+                          <div class="ad-crud-field">
+                            <label for="addrCity">城市</label>
+                            <select id="addrCity" lay-filter="addrCity" aria-label="城市">
+                              <option value="">全部</option>
+                            </select>
+                          </div>
+                          <div class="ad-crud-field">
+                            <label for="addrAddress">地址</label>
+                            <input type="text" id="addrAddress" class="layui-input" placeholder="街道 / 小区 / 单元">
+                          </div>
+                          <div class="ad-crud-field">
+                            <label for="addrBank">开户行</label>
+                            <select id="addrBank" lay-filter="addrBank" aria-label="开户行">
+                              <option value="">全部</option>
+                            </select>
+                          </div>
+                          <div class="ad-crud-field">
+                            <label for="addrCycle">结算周期</label>
+                            <select id="addrCycle" lay-filter="addrCycle" aria-label="结算周期">
+                              <option value="">全部</option>
+                            </select>
+                          </div>
+                        </form>
+                        <div class="ad-crud-filter-actions">
+                          <button type="button" class="layui-btn" id="addrSearch"><i class="layui-icon layui-icon-search" aria-hidden="true"></i> 查询</button>
+                          <button type="button" class="layui-btn layui-btn-primary" id="addrReset"><i class="layui-icon layui-icon-refresh" aria-hidden="true"></i> 重置</button>
+                        </div>
+                      </div>
+
+                      <div class="ad-crud-table">
+                        <table id="fixedAddrTable" lay-filter="fixedAddrTable"></table>
+                      </div>
+                    </section>
+                  </div>
+                </div>
+              </section>
+
+              <footer class="ad-footer" id="pageFooter"></footer>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/layui/layui.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/docs-kit.js"></script>
+  <script src="assets/js/pages/table.js"></script>
+</body>
+</html>

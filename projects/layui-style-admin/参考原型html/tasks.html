@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>任务管理 · 墨衡 AI 小说创作中台</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.js"></script>
+</head>
+<body class="h-screen overflow-hidden bg-[#f4f6f8] font-sans text-slate-800 antialiased">
+<div class="flex h-full w-full">
+<aside class="flex h-full w-[244px] shrink-0 flex-col bg-[#0b1220] text-slate-400">
+<a class="flex h-[68px] shrink-0 items-center gap-3 border-b border-white/[0.06] px-5" href="home.html">
+<span class="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-400 text-slate-950 shadow-lg shadow-teal-500/10">
+<iconify-icon class="text-[20px]" icon="lucide:feather"></iconify-icon>
+</span>
+<span class="min-w-0">
+<span class="block text-[15px] font-semibold tracking-wide text-white">墨衡 AI</span>
+<span class="mt-0.5 block text-[9px] font-medium tracking-[0.18em] text-slate-500">NOVEL OPERATIONS</span>
+</span>
+</a>
+<div class="mx-4 mt-5 flex items-center gap-3 rounded-xl border border-white/[0.06] bg-white/[0.04] px-3 py-3">
+<span class="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-400/10 text-[13px] font-semibold text-teal-300">星</span>
+<div class="min-w-0 flex-1">
+<p class="truncate text-[12px] font-medium text-slate-200">星野文学 · 运营中心</p>
+<p class="mt-0.5 text-[10px] text-slate-500">企业版 / 内容运营组</p>
+</div>
+<iconify-icon class="text-[14px] text-slate-500" icon="lucide:chevrons-up-down"></iconify-icon>
+</div>
+<nav class="mt-5 flex-1 overflow-y-auto px-3 pb-5 [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+<p class="px-3 pb-2 text-[10px] font-medium tracking-[0.14em] text-slate-600">总览</p>
+<a class="mb-1 flex items-center gap-3 rounded-lg px-3 py-2.5 text-[13px] transition hover:bg-white/[0.05] hover:text-slate-200" href="home.html">
+<iconify-icon class="text-[18px]" icon="lucide:layout-dashboard"></iconify-icon>
+<span>运营工作台</span>
+</a>
+<p class="px-3 pb-2 pt-5 text-[10px] font-medium tracking-[0.14em] text-slate-600">创作任务</p>
+<a class="mb-1 flex items-center gap-3 rounded-lg px-3 py-2.5 text-[13px] transition hover:bg-white/[0.05] hover:text-slate-200" href="create-task.html">
+<iconify-icon class="text-[18px]" icon="lucide:circle-plus"></iconify-icon>
+<span>创建创作任务</span>
+</a>
+<a class="mb-1 flex items-center gap-3 rounded-lg px-3 py-2.5 text-[13px] transition hover:bg-white/[0.05] hover:text-slate-200" href="task-detail.html">
+<iconify-icon class="text-[18px]" icon="lucide:activity"></iconify-icon>
+<span>运行中任务</span>
+<span class="ml-auto flex items-center gap-1 text-[10px] text-teal-300"><span class="h-1.5 w-1.5 animate-pulse rounded-full bg-teal-400"></span>3</span>
+</a>
+<a class="mb-1 flex items-center gap-3 rounded-lg border border-teal-400/20 bg-teal-400/10 px-3 py-2.5 text-[13px] font-medium text-teal-200" href="tasks.html">
+<iconify-icon class="text-[18px]" icon="lucide:list-filter"></iconify-icon>
+<span>任务管理</span>
+</a>
+<p class="px-3 pb-2 pt-5 text-[10px] font-medium tracking-[0.14em] text-slate-600">内容与质量</p>
+<a class="mb-1 flex items-center gap-3 rounded-lg px-3 py-2.5 text-[13px] transition hover:bg-white/[0.05] hover:text-slate-200" href="outline.html">
+<iconify-icon class="text-[18px]" icon="lucide:git-branch"></iconify-icon>
+<span>大纲审阅</span>
+<span class="ml-auto rounded-md bg-amber-400/10 px-1.5 py-0.5 text-[9px] font-medium text-amber-300">4 待审</span>
+</a>
+<a class="mb-1 flex items-center gap-3 rounded-lg px-3 py-2.5 text-[13px] transition hover:bg-white/[0.05] hover:text-slate-200" href="reports.html">
+<iconify-icon class="text-[18px]" icon="lucide:chart-no-axes-combined"></iconify-icon>
+<span>创作报表</span>
+</a>
+</nav>
+<div class="shrink-0 px-4 pb-4">
+<div class="rounded-xl border border-white/[0.06] bg-white/[0.03] p-3.5">
+<div class="flex items-center justify-between">
+<span class="text-[11px] text-slate-400">本月算力额度</span>
+<span class="text-[10px] text-teal-300">68%</span>
+</div>
+<div class="mt-2.5 h-1.5 overflow-hidden rounded-full bg-white/[0.08]"><div class="h-full w-[68%] rounded-full bg-teal-400"></div></div>
+<p class="mt-2 text-[10px] leading-4 text-slate-500">已消耗 1,280 万 token，剩余约 602 万</p>
+</div>
+<div class="mt-3 flex items-center gap-3 rounded-lg px-1 py-2">
+<span class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-700 text-[12px] font-medium text-white">许</span>
+<div class="min-w-0 flex-1"><p class="text-[12px] font-medium text-slate-200">许澄</p><p class="text-[10px] text-slate-500">内容运营管理员</p></div>
+<iconify-icon class="text-[15px] text-slate-500" icon="lucide:settings-2"></iconify-icon>
+</div>
+</div>
+</aside>
+<div class="flex min-w-0 flex-1 flex-col">
+<header class="flex h-[68px] shrink-0 items-center justify-between border-b border-slate-200/80 bg-white px-7">
+<div class="flex items-center gap-2 text-[12px] text-slate-400">
+<span>创作任务</span>
+<iconify-icon class="text-[13px]" icon="lucide:chevron-right"></iconify-icon>
+<span class="font-medium text-slate-700">任务管理</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="mr-2 hidden items-center gap-2 text-[11px] text-slate-500 xl:flex">
+<span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+            队列运行正常
+          </div>
+<button aria-label="通知" class="relative flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-800">
+<iconify-icon class="text-[18px]" icon="lucide:bell"></iconify-icon>
+<span class="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-rose-500 ring-2 ring-white"></span>
+</button>
+<div class="mx-1 h-5 w-px bg-slate-200"></div>
+<button class="flex items-center gap-2.5 rounded-lg py-1 pl-1 pr-2">
+<span class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-900 text-[12px] font-medium text-white">许</span>
+<span class="hidden text-left sm:block"><span class="block text-[12px] font-medium leading-4 text-slate-700">许澄</span><span class="block text-[10px] leading-4 text-slate-400">管理员</span></span>
+<iconify-icon class="text-[13px] text-slate-400" icon="lucide:chevron-down"></iconify-icon>
+</button>
+</div>
+</header>
+<main class="flex-1 overflow-y-auto overflow-x-hidden [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+<div class="mx-auto max-w-[1520px] px-7 py-6">
+<div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+<div>
+<h1 class="text-[24px] font-semibold tracking-tight text-slate-900">任务管理</h1>
+<p class="mt-1.5 text-[12px] text-slate-500">管理全部创作任务的生成、审阅与交付状态，共 86 个任务。</p>
+</div>
+<div class="flex items-center gap-2.5">
+<button class="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-[11px] font-medium text-slate-600 transition hover:bg-slate-50" onclick="showToast('任务列表已导出为 CSV，共 86 条记录')" type="button">
+<iconify-icon class="text-[14px]" icon="lucide:download"></iconify-icon>
+                导出列表
+              </button>
+<a class="flex items-center gap-1.5 rounded-lg bg-teal-500 px-3.5 py-2.5 text-[11px] font-semibold text-white shadow-sm shadow-teal-600/20 transition hover:bg-teal-600" href="create-task.html">
+<iconify-icon class="text-[14px]" icon="lucide:plus"></iconify-icon>
+                创建任务
+              </a>
+</div>
+</div>
+<!-- 快速指标 -->
+<div class="mt-5 grid grid-cols-2 gap-3 xl:grid-cols-4">
+<div class="flex items-center justify-between rounded-xl border border-slate-200/80 bg-white px-4 py-3.5">
+<div>
+<p class="text-[10px] text-slate-400">正在生成</p>
+<p class="mt-1 text-[20px] font-semibold tabular-nums text-slate-900">3 <span class="text-[10px] font-normal text-slate-400">个任务</span></p>
+</div>
+<span class="flex h-9 w-9 items-center justify-center rounded-lg bg-teal-50 text-teal-600"><iconify-icon class="text-[18px]" icon="lucide:activity"></iconify-icon></span>
+</div>
+<div class="flex items-center justify-between rounded-xl border border-slate-200/80 bg-white px-4 py-3.5">
+<div>
+<p class="text-[10px] text-slate-400">今日完成</p>
+<p class="mt-1 text-[20px] font-semibold tabular-nums text-slate-900">12 <span class="text-[10px] font-normal text-slate-400">本</span></p>
+</div>
+<span class="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600"><iconify-icon class="text-[18px]" icon="lucide:book-check"></iconify-icon></span>
+</div>
+<div class="flex items-center justify-between rounded-xl border border-slate-200/80 bg-white px-4 py-3.5">
+<div>
+<p class="text-[10px] text-slate-400">待人工处理</p>
+<p class="mt-1 text-[20px] font-semibold tabular-nums text-slate-900">5 <span class="text-[10px] font-normal text-slate-400">项</span></p>
+</div>
+<span class="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-50 text-amber-600"><iconify-icon class="text-[18px]" icon="lucide:hand"></iconify-icon></span>
+</div>
+<div class="flex items-center justify-between rounded-xl border border-slate-200/80 bg-white px-4 py-3.5">
+<div>
+<p class="text-[10px] text-slate-400">本月完成率</p>
+<p class="mt-1 text-[20px] font-semibold tabular-nums text-slate-900">86.6 <span class="text-[10px] font-normal text-slate-400">%</span></p>
+</div>
+<span class="flex h-9 w-9 items-center justify-center rounded-lg bg-sky-50 text-sky-600"><iconify-icon class="text-[18px]" icon="lucide:target"></iconify-icon></span>
+</div>
+</div>
+<!-- 筛选区 -->
+<section class="mt-5 overflow-hidden rounded-xl border border-slate-200/80 bg-white">
+<div class="flex items-center gap-1 overflow-x-auto border-b border-slate-100 px-4 pt-3 [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+<button class="status-tab shrink-0 border-b-2 border-teal-600 px-3.5 pb-3 text-[11px] font-semibold text-teal-700" data-status="全部" onclick="selectStatusTab('全部', this)" type="button">全部 <span class="ml-1 text-[9px] font-normal text-slate-400">86</span></button>
+<button class="status-tab shrink-0 border-b-2 border-transparent px-3.5 pb-3 text-[11px] text-slate-500 transition hover:text-slate-800" data-status="生成中" onclick="selectStatusTab('生成中', this)" type="button">生成中 <span class="ml-1 text-[9px] font-normal text-slate-400">3</span></button>
+<button class="status-tab shrink-0 border-b-2 border-transparent px-3.5 pb-3 text-[11px] text-slate-500 transition hover:text-slate-800" data-status="待审大纲" onclick="selectStatusTab('待审大纲', this)" type="button">待审大纲 <span class="ml-1 text-[9px] font-normal text-amber-600">4</span></button>
+<button class="status-tab shrink-0 border-b-2 border-transparent px-3.5 pb-3 text-[11px] text-slate-500 transition hover:text-slate-800" data-status="已完成" onclick="selectStatusTab('已完成', this)" type="button">已完成 <span class="ml-1 text-[9px] font-normal text-slate-400">72</span></button>
+<button class="status-tab shrink-0 border-b-2 border-transparent px-3.5 pb-3 text-[11px] text-slate-500 transition hover:text-slate-800" data-status="已暂停" onclick="selectStatusTab('已暂停', this)" type="button">已暂停 <span class="ml-1 text-[9px] font-normal text-slate-400">6</span></button>
+<button class="status-tab shrink-0 border-b-2 border-transparent px-3.5 pb-3 text-[11px] text-slate-500 transition hover:text-slate-800" data-status="异常" onclick="selectStatusTab('异常', this)" type="button">异常 <span class="ml-1 text-[9px] font-normal text-rose-600">1</span></button>
+</div>
+<div class="flex flex-col gap-3 px-5 py-4 xl:flex-row xl:items-center">
+<div class="relative w-full xl:w-[280px]">
+<iconify-icon class="absolute left-3 top-1/2 -translate-y-1/2 text-[14px] text-slate-400" icon="lucide:search"></iconify-icon>
+<input class="h-9 w-full rounded-lg border border-slate-200 bg-white pl-9 pr-3 text-[11px] text-slate-700 outline-none transition placeholder:text-slate-300 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/10" id="searchInput" oninput="applyFilters()" placeholder="搜索作品名、作者或任务编号" type="text"/>
+</div>
+<div class="flex flex-1 flex-wrap items-center gap-2.5">
+<div class="relative">
+<select class="h-9 appearance-none rounded-lg border border-slate-200 bg-white pl-3 pr-8 text-[11px] text-slate-600 outline-none transition focus:border-teal-500" id="genreFilter" onchange="applyFilters()">
+<option value="全部">全部题材</option>
+<option value="都市悬疑">都市悬疑</option>
+<option value="古言权谋">古言权谋</option>
+<option value="科幻未来">科幻未来</option>
+<option value="仙侠修真">仙侠修真</option>
+<option value="现实情感">现实情感</option>
+</select>
+<iconify-icon class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[12px] text-slate-400" icon="lucide:chevron-down"></iconify-icon>
+</div>
+<div class="relative">
+<select class="h-9 appearance-none rounded-lg border border-slate-200 bg-white pl-3 pr-8 text-[11px] text-slate-600 outline-none transition focus:border-teal-500" id="authorFilter" onchange="applyFilters()">
+<option value="全部">全部作者</option>
+<option value="沈砚">沈砚</option>
+<option value="苏棠">苏棠</option>
+<option value="陆离">陆离</option>
+<option value="林深">林深</option>
+<option value="周既白">周既白</option>
+<option value="江照">江照</option>
+<option value="顾青禾">顾青禾</option>
+<option value="陈默">陈默</option>
+</select>
+<iconify-icon class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[12px] text-slate-400" icon="lucide:chevron-down"></iconify-icon>
+</div>
+<div class="relative">
+<select class="h-9 appearance-none rounded-lg border border-slate-200 bg-white pl-3 pr-8 text-[11px] text-slate-600 outline-none transition focus:border-teal-500" id="statusFilter" onchange="applyFilters()">
+<option value="全部">全部状态</option>
+<option value="生成中">生成中</option>
+<option value="待审大纲">待审大纲</option>
+<option value="已完成">已完成</option>
+<option value="已暂停">已暂停</option>
+<option value="异常">异常</option>
+</select>
+<iconify-icon class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[12px] text-slate-400" icon="lucide:chevron-down"></iconify-icon>
+</div>
+<button class="flex h-9 items-center gap-1.5 rounded-lg px-3 text-[10px] text-slate-500 transition hover:bg-slate-50 hover:text-slate-700" onclick="resetFilters()" type="button">
+<iconify-icon class="text-[12px]" icon="lucide:rotate-ccw"></iconify-icon>重置
+                </button>
+<span class="ml-auto hidden text-[10px] text-slate-400 xl:block">筛选结果 <span class="font-medium tabular-nums text-slate-600" id="filterCount">9</span> 条</span>
+</div>
+</div>
+<div class="hidden items-center justify-between border-t border-teal-100 bg-teal-50/60 px-5 py-2.5" id="bulkBar">
+<span class="text-[10px] text-teal-800">已选中 <span class="font-semibold" id="selectedCount">0</span> 个任务</span>
+<div class="flex items-center gap-2">
+<button class="rounded-md border border-teal-200 bg-white px-2.5 py-1.5 text-[9px] font-medium text-teal-700 transition hover:bg-teal-50" onclick="batchAction('暂停')" type="button">批量暂停</button>
+<button class="rounded-md border border-teal-200 bg-white px-2.5 py-1.5 text-[9px] font-medium text-teal-700 transition hover:bg-teal-50" onclick="batchAction('导出')" type="button">导出所选</button>
+<button class="px-2 py-1.5 text-[9px] text-slate-500 hover:text-slate-700" onclick="clearSelection()" type="button">取消选择</button>
+</div>
+</div>
+<div class="overflow-x-auto [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+<table class="w-full min-w-[1120px] text-left">
+<thead>
+<tr class="border-y border-slate-100 bg-slate-50/60 text-[9px] font-medium tracking-wide text-slate-400">
+<th class="w-10 px-4 py-3"><input class="h-3.5 w-3.5 rounded border-slate-300 accent-teal-600" id="selectAll" onchange="toggleAll(this)" type="checkbox"/></th>
+<th class="min-w-[240px] px-3 py-3 font-medium">作品信息</th>
+<th class="px-3 py-3 font-medium">题材 / 作者</th>
+<th class="px-3 py-3 font-medium">生成进度</th>
+<th class="px-3 py-3 font-medium">质量分</th>
+<th class="px-3 py-3 font-medium">状态</th>
+<th class="px-3 py-3 font-medium">最近更新</th>
+<th class="px-4 py-3 text-right font-medium">操作</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 text-[11px]" id="taskTableBody">
+<tr class="task-row transition hover:bg-slate-50/60" data-author="沈砚" data-genre="都市悬疑" data-status="生成中" data-title="长夜万灯 沈砚 NOV-20261029-041">
+<td class="px-4 py-4"><input class="row-check h-3.5 w-3.5 rounded border-slate-300 accent-teal-600" onchange="updateBulk()" type="checkbox"/></td>
+<td class="px-3 py-4">
+<div class="flex items-center gap-3">
+<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#0f172a] text-[12px] font-semibold text-amber-200">长</span>
+<div class="min-w-0">
+<a class="font-semibold text-slate-800 transition hover:text-teal-700" href="task-detail.html">《长夜万灯》</a>
+<p class="mt-0.5 font-mono text-[8px] text-slate-400">NOV-20261029-041</p>
+</div>
+</div>
+</td>
+<td class="px-3 py-4"><p class="text-slate-600">都市悬疑</p><p class="mt-0.5 text-[9px] text-slate-400">沈砚</p></td>
+<td class="px-3 py-4">
+<div class="flex items-center justify-between text-[9px]"><span class="text-slate-500">28 / 60 章</span><span class="tabular-nums text-teal-600">47%</span></div>
+<div class="mt-1.5 h-1.5 w-28 overflow-hidden rounded-full bg-slate-100"><div class="h-full w-[47%] rounded-full bg-teal-500"></div></div>
+<p class="mt-1 text-[8px] text-slate-400">第 28 章生成中</p>
+</td>
+<td class="px-3 py-4"><span class="font-semibold tabular-nums text-slate-800">91.4</span><p class="mt-0.5 text-[8px] text-emerald-600">高于阈值</p></td>
+<td class="px-3 py-4"><span class="inline-flex items-center gap-1.5 rounded-md bg-teal-50 px-2 py-1 text-[9px] font-medium text-teal-700"><span class="h-1.5 w-1.5 animate-pulse rounded-full bg-teal-500"></span>生成中</span></td>
+<td class="px-3 py-4 text-[9px] text-slate-500">2 分钟前<br/><span class="text-slate-400">自动生成</span></td>
+<td class="px-4 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<a class="text-[10px] font-medium text-teal-600 hover:text-teal-700" href="task-detail.html">详情</a>
+<button class="text-[10px] text-slate-400 hover:text-slate-700" onclick="rowAction('已暂停《长夜万灯》的生成')" type="button">暂停</button>
+</div>
+</td>
+</tr>
+<tr class="task-row transition hover:bg-slate-50/60" data-author="陆离" data-genre="科幻未来" data-status="生成中" data-title="机械心跳 陆离 NOV-20261029-038">
+<td class="px-4 py-4"><input class="row-check h-3.5 w-3.5 rounded border-slate-300 accent-teal-600" onchange="updateBulk()" type="checkbox"/></td>
+<td class="px-3 py-4">
+<div class="flex items-center gap-3">
+<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-sky-50 text-[12px] font-semibold text-sky-700">机</span>
+<div class="min-w-0"><p class="font-semibold text-slate-800">《机械心跳》</p><p class="mt-0.5 font-mono text-[8px] text-slate-400">NOV-20261029-038</p></div>
+</div>
+</td>
+<td class="px-3 py-4"><p class="text-slate-600">科幻未来</p><p class="mt-0.5 text-[9px] text-slate-400">陆离</p></td>
+<td class="px-3 py-4">
+<div class="flex items-center justify-between text-[9px]"><span class="text-slate-500">51 / 72 章</span><span class="tabular-nums text-teal-600">71%</span></div>
+<div class="mt-1.5 h-1.5 w-28 overflow-hidden rounded-full bg-slate-100"><div class="h-full w-[71%] rounded-full bg-teal-500"></div></div>
+<p class="mt-1 text-[8px] text-slate-400">第 51 章生成中</p>
+</td>
+<td class="px-3 py-4"><span class="font-semibold tabular-nums text-slate-800">90.2</span><p class="mt-0.5 text-[8px] text-emerald-600">高于阈值</p></td>
+<td class="px-3 py-4"><span class="inline-flex items-center gap-1.5 rounded-md bg-teal-50 px-2 py-1 text-[9px] font-medium text-teal-700"><span class="h-1.5 w-1.5 animate-pulse rounded-full bg-teal-500"></span>生成中</span></td>
+<td class="px-3 py-4 text-[9px] text-slate-500">5 分钟前<br/><span class="text-slate-400">自动生成</span></td>
+<td class="px-4 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="text-[10px] font-medium text-teal-600 hover:text-teal-700" onclick="rowAction('已打开《机械心跳》任务详情')" type="button">详情</button>
+<button class="text-[10px] text-slate-400 hover:text-slate-700" onclick="rowAction('已暂停《机械心跳》的生成')" type="button">暂停</button>
+</div>
+</td>
+</tr>
+<tr class="task-row transition hover:bg-slate-50/60" data-author="苏棠" data-genre="古言权谋" data-status="生成中" data-title="春山有信 苏棠 NOV-20261029-035">
+<td class="px-4 py-4"><input class="row-check h-3.5 w-3.5 rounded border-slate-300 accent-teal-600" onchange="updateBulk()" type="checkbox"/></td>
+<td class="px-3 py-4">
+<div class="flex items-center gap-3">
+<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-rose-50 text-[12px] font-semibold text-rose-700">春</span>
+<div class="min-w-0"><p class="font-semibold text-slate-800">《春山有信》</p><p class="mt-0.5 font-mono text-[8px] text-slate-400">NOV-20261029-035</p></div>
+</div>
+</td>
+<td class="px-3 py-4"><p class="text-slate-600">古言权谋</p><p class="mt-0.5 text-[9px] text-slate-400">苏棠</p></td>
+<td class="px-3 py-4">
+<div class="flex items-center justify-between text-[9px]"><span class="text-slate-500">24 / 48 章</span><span class="tabular-nums text-teal-600">50%</span></div>
+<div class="mt-1.5 h-1.5 w-28 overflow-hidden rounded-full bg-slate-100"><div class="h-full w-1/2 rounded-full bg-teal-500"></div></div>
+<p class="mt-1 text-[8px] text-slate-400">第 24 章生成中</p>
+</td>
+<td class="px-3 py-4"><span class="font-semibold tabular-nums text-slate-800">92.8</span><p class="mt-0.5 text-[8px] text-emerald-600">高于阈值</p></td>
+<td class="px-3 py-4"><span class="inline-flex items-center gap-1.5 rounded-md bg-teal-50 px-2 py-1 text-[9px] font-medium text-teal-700"><span class="h-1.5 w-1.5 animate-pulse rounded-full bg-teal-500"></span>生成中</span></td>
+<td class="px-3 py-4 text-[9px] text-slate-500">13 分钟前<br/><span class="text-slate-400">自动生成</span></td>
+<td class="px-4 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="text-[10px] font-medium text-teal-600 hover:text-teal-700" onclick="rowAction('已打开《春山有信》任务详情')" type="button">详情</button>
+<button class="text-[10px] text-slate-400 hover:text-slate-700" onclick="rowAction('已暂停《春山有信》的生成')" type="button">暂停</button>
+</div>
+</td>
+</tr>
+<tr class="task-row transition hover:bg-slate-50/60" data-author="林深" data-genre="科幻未来" data-status="待审大纲" data-title="第七次日落 林深 NOV-20261028-112">
+<td class="px-4 py-4"><input class="row-check h-3.5 w-3.5 rounded border-slate-300 accent-teal-600" onchange="updateBulk()" type="checkbox"/></td>
+<td class="px-3 py-4">
+<div class="flex items-center gap-3">
+<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-[12px] font-semibold text-indigo-700">第</span>
+<div class="min-w-0"><p class="font-semibold text-slate-800">《第七次日落》</p><p class="mt-0.5 font-mono text-[8px] text-slate-400">NOV-20261028-112</p></div>
+</div>
+</td>
+<td class="px-3 py-4"><p class="text-slate-600">科幻未来</p><p class="mt-0.5 text-[9px] text-slate-400">林深</p></td>
+<td class="px-3 py-4">
+<div class="flex items-center justify-between text-[9px]"><span class="text-slate-500">0 / 40 章</span><span class="tabular-nums text-amber-600">待审</span></div>
+<div class="mt-1.5 h-1.5 w-28 overflow-hidden rounded-full bg-slate-100"><div class="h-full w-[4%] rounded-full bg-amber-400"></div></div>
+<p class="mt-1 text-[8px] text-slate-400">大纲已生成 · 等待确认</p>
+</td>
+<td class="px-3 py-4"><span class="font-semibold tabular-nums text-slate-800">95.1</span><p class="mt-0.5 text-[8px] text-slate-400">大纲置信度</p></td>
+<td class="px-3 py-4"><span class="inline-flex items-center gap-1.5 rounded-md bg-amber-50 px-2 py-1 text-[9px] font-medium text-amber-700"><span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>待审大纲</span></td>
+<td class="px-3 py-4 text-[9px] text-slate-500">2 小时前<br/><span class="text-slate-400">等待运营</span></td>
+<td class="px-4 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<a class="text-[10px] font-medium text-teal-600 hover:text-teal-700" href="outline.html">审阅大纲</a>
+<button class="text-[10px] text-slate-400 hover:text-slate-700" onclick="rowAction('已提醒作者林深确认大纲')" type="button">提醒</button>
+</div>
+</td>
+</tr>
+<tr class="task-row transition hover:bg-slate-50/60" data-author="周既白" data-genre="都市悬疑" data-status="已完成" data-title="雾港来信 周既白 NOV-20261024-006">
+<td class="px-4 py-4"><input class="row-check h-3.5 w-3.5 rounded border-slate-300 accent-teal-600" onchange="updateBulk()" type="checkbox"/></td>
+<td class="px-3 py-4">
+<div class="flex items-center gap-3">
+<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-[12px] font-semibold text-slate-600">雾</span>
+<div class="min-w-0"><p class="font-semibold text-slate-800">《雾港来信》</p><p class="mt-0.5 font-mono text-[8px] text-slate-400">NOV-20261024-006</p></div>
+</div>
+</td>
+<td class="px-3 py-4"><p class="text-slate-600">都市悬疑</p><p class="mt-0.5 text-[9px] text-slate-400">周既白</p></td>
+<td class="px-3 py-4">
+<div class="flex items-center justify-between text-[9px]"><span class="text-slate-500">60 / 60 章</span><span class="tabular-nums text-slate-500">100%</span></div>
+<div class="mt-1.5 h-1.5 w-28 overflow-hidden rounded-full bg-slate-100"><div class="h-full w-full rounded-full bg-slate-400"></div></div>
+<p class="mt-1 text-[8px] text-slate-400">14.2 万字 · 已归档</p>
+</td>
+<td class="px-3 py-4"><span class="font-semibold tabular-nums text-slate-800">94.8</span><p class="mt-0.5 text-[8px] text-emerald-600">终稿通过</p></td>
+<td class="px-3 py-4"><span class="inline-flex items-center gap-1.5 rounded-md bg-emerald-50 px-2 py-1 text-[9px] font-medium text-emerald-700"><iconify-icon class="text-[11px]" icon="lucide:check-circle-2"></iconify-icon>已完成</span></td>
+<td class="px-3 py-4 text-[9px] text-slate-500">10-28 21:40<br/><span class="text-slate-400">周既白</span></td>
+<td class="px-4 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="text-[10px] font-medium text-teal-600 hover:text-teal-700" onclick="rowAction('《雾港来信》终稿已导出')" type="button">导出</button>
+<button class="text-[10px] text-slate-400 hover:text-slate-700" onclick="rowAction('已将《雾港来信》归档')" type="button">归档</button>
+</div>
+</td>
+</tr>
+<tr class="task-row transition hover:bg-slate-50/60" data-author="江照" data-genre="仙侠修真" data-status="已暂停" data-title="折月记 江照 NOV-20261026-089">
+<td class="px-4 py-4"><input class="row-check h-3.5 w-3.5 rounded border-slate-300 accent-teal-600" onchange="updateBulk()" type="checkbox"/></td>
+<td class="px-3 py-4">
+<div class="flex items-center gap-3">
+<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-violet-50 text-[12px] font-semibold text-violet-700">折</span>
+<div class="min-w-0"><p class="font-semibold text-slate-800">《折月记》</p><p class="mt-0.5 font-mono text-[8px] text-slate-400">NOV-20261026-089</p></div>
+</div>
+</td>
+<td class="px-3 py-4"><p class="text-slate-600">仙侠修真</p><p class="mt-0.5 text-[9px] text-slate-400">江照</p></td>
+<td class="px-3 py-4">
+<div class="flex items-center justify-between text-[9px]"><span class="text-slate-500">18 / 64 章</span><span class="tabular-nums text-slate-500">28%</span></div>
+<div class="mt-1.5 h-1.5 w-28 overflow-hidden rounded-full bg-slate-100"><div class="h-full w-[28%] rounded-full bg-slate-300"></div></div>
+<p class="mt-1 text-[8px] text-slate-400">第二卷大纲待确认</p>
+</td>
+<td class="px-3 py-4"><span class="font-semibold tabular-nums text-slate-800">88.1</span><p class="mt-0.5 text-[8px] text-slate-400">暂停前快照</p></td>
+<td class="px-3 py-4"><span class="inline-flex items-center gap-1.5 rounded-md bg-slate-100 px-2 py-1 text-[9px] font-medium text-slate-600"><iconify-icon class="text-[11px]" icon="lucide:pause"></iconify-icon>已暂停</span></td>
+<td class="px-3 py-4 text-[9px] text-slate-500">10-28 16:22<br/><span class="text-slate-400">许澄</span></td>
+<td class="px-4 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<a class="text-[10px] font-medium text-teal-600 hover:text-teal-700" href="outline.html">审阅</a>
+<button class="text-[10px] text-slate-400 hover:text-slate-700" onclick="rowAction('已恢复《折月记》的生成队列')" type="button">继续</button>
+</div>
+</td>
+</tr>
+<tr class="task-row transition hover:bg-slate-50/60" data-author="顾青禾" data-genre="古言权谋" data-status="已完成" data-title="锦绣谋 顾青禾 NOV-20261021-023">
+<td class="px-4 py-4"><input class="row-check h-3.5 w-3.5 rounded border-slate-300 accent-teal-600" onchange="updateBulk()" type="checkbox"/></td>
+<td class="px-3 py-4">
+<div class="flex items-center gap-3">
+<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-rose-50 text-[12px] font-semibold text-rose-700">锦</span>
+<div class="min-w-0"><p class="font-semibold text-slate-800">《锦绣谋》</p><p class="mt-0.5 font-mono text-[8px] text-slate-400">NOV-20261021-023</p></div>
+</div>
+</td>
+<td class="px-3 py-4"><p class="text-slate-600">古言权谋</p><p class="mt-0.5 text-[9px] text-slate-400">顾青禾</p></td>
+<td class="px-3 py-4">
+<div class="flex items-center justify-between text-[9px]"><span class="text-slate-500">45 / 45 章</span><span class="tabular-nums text-slate-500">100%</span></div>
+<div class="mt-1.5 h-1.5 w-28 overflow-hidden rounded-full bg-slate-100"><div class="h-full w-full rounded-full bg-slate-400"></div></div>
+<p class="mt-1 text-[8px] text-slate-400">11.6 万字 · 已归档</p>
+</td>
+<td class="px-3 py-4"><span class="font-semibold tabular-nums text-slate-800">93.6</span><p class="mt-0.5 text-[8px] text-emerald-600">终稿通过</p></td>
+<td class="px-3 py-4"><span class="inline-flex items-center gap-1.5 rounded-md bg-emerald-50 px-2 py-1 text-[9px] font-medium text-emerald-700"><iconify-icon class="text-[11px]" icon="lucide:check-circle-2"></iconify-icon>已完成</span></td>
+<td class="px-3 py-4 text-[9px] text-slate-500">10-27 18:12<br/><span class="text-slate-400">顾青禾</span></td>
+<td class="px-4 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="text-[10px] font-medium text-teal-600 hover:text-teal-700" onclick="rowAction('《锦绣谋》终稿已导出')" type="button">导出</button>
+<button class="text-[10px] text-slate-400 hover:text-slate-700" onclick="rowAction('已打开《锦绣谋》的发布记录')" type="button">记录</button>
+</div>
+</td>
+</tr>
+<tr class="task-row transition hover:bg-slate-50/60" data-author="陈默" data-genre="都市悬疑" data-status="异常" data-title="夜行列车 陈默 NOV-20261029-044">
+<td class="px-4 py-4"><input class="row-check h-3.5 w-3.5 rounded border-slate-300 accent-teal-600" onchange="updateBulk()" type="checkbox"/></td>
+<td class="px-3 py-4">
+<div class="flex items-center gap-3">
+<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-rose-50 text-[12px] font-semibold text-rose-700">夜</span>
+<div class="min-w-0"><p class="font-semibold text-slate-800">《夜行列车》</p><p class="mt-0.5 font-mono text-[8px] text-slate-400">NOV-20261029-044</p></div>
+</div>
+</td>
+<td class="px-3 py-4"><p class="text-slate-600">都市悬疑</p><p class="mt-0.5 text-[9px] text-slate-400">陈默</p></td>
+<td class="px-3 py-4">
+<div class="flex items-center justify-between text-[9px]"><span class="text-slate-500">31 / 56 章</span><span class="tabular-nums text-rose-600">55%</span></div>
+<div class="mt-1.5 h-1.5 w-28 overflow-hidden rounded-full bg-slate-100"><div class="h-full w-[55%] rounded-full bg-rose-400"></div></div>
+<p class="mt-1 text-[8px] text-rose-500">模型调用超时 · 待重试</p>
+</td>
+<td class="px-3 py-4"><span class="font-semibold tabular-nums text-slate-800">82.7</span><p class="mt-0.5 text-[8px] text-rose-500">低于阈值</p></td>
+<td class="px-3 py-4"><span class="inline-flex items-center gap-1.5 rounded-md bg-rose-50 px-2 py-1 text-[9px] font-medium text-rose-700"><span class="h-1.5 w-1.5 rounded-full bg-rose-500"></span>异常</span></td>
+<td class="px-3 py-4 text-[9px] text-slate-500">08:54<br/><span class="text-rose-500">中断 1 小时</span></td>
+<td class="px-4 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="text-[10px] font-medium text-rose-600 hover:text-rose-700" onclick="rowAction('已重试《夜行列车》第 31 章，任务恢复排队')" type="button">重试</button>
+<button class="text-[10px] text-slate-400 hover:text-slate-700" onclick="rowAction('已转交技术同学排查模型调用问题')" type="button">求助</button>
+</div>
+</td>
+</tr>
+<tr class="task-row transition hover:bg-slate-50/60" data-author="苏棠" data-genre="古言权谋" data-status="已完成" data-title="长安旧梦 苏棠 NOV-20261019-011">
+<td class="px-4 py-4"><input class="row-check h-3.5 w-3.5 rounded border-slate-300 accent-teal-600" onchange="updateBulk()" type="checkbox"/></td>
+<td class="px-3 py-4">
+<div class="flex items-center gap-3">
+<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-[12px] font-semibold text-amber-700">长</span>
+<div class="min-w-0"><p class="font-semibold text-slate-800">《长安旧梦》</p><p class="mt-0.5 font-mono text-[8px] text-slate-400">NOV-20261019-011</p></div>
+</div>
+</td>
+<td class="px-3 py-4"><p class="text-slate-600">古言权谋</p><p class="mt-0.5 text-[9px] text-slate-400">苏棠</p></td>
+<td class="px-3 py-4">
+<div class="flex items-center justify-between text-[9px]"><span class="text-slate-500">52 / 52 章</span><span class="tabular-nums text-slate-500">100%</span></div>
+<div class="mt-1.5 h-1.5 w-28 overflow-hidden rounded-full bg-slate-100"><div class="h-full w-full rounded-full bg-slate-400"></div></div>
+<p class="mt-1 text-[8px] text-slate-400">12.8 万字 · 需人工复核</p>
+</td>
+<td class="px-3 py-4"><span class="font-semibold tabular-nums text-slate-800">86.2</span><p class="mt-0.5 text-[8px] text-amber-600">质量关注</p></td>
+<td class="px-3 py-4"><span class="inline-flex items-center gap-1.5 rounded-md bg-emerald-50 px-2 py-1 text-[9px] font-medium text-emerald-700"><iconify-icon class="text-[11px]" icon="lucide:check-circle-2"></iconify-icon>已完成</span></td>
+<td class="px-3 py-4 text-[9px] text-slate-500">10-27 11:26<br/><span class="text-slate-400">苏棠</span></td>
+<td class="px-4 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="text-[10px] font-medium text-teal-600 hover:text-teal-700" onclick="rowAction('已打开《长安旧梦》的质检记录')" type="button">复核</button>
+<button class="text-[10px] text-slate-400 hover:text-slate-700" onclick="rowAction('《长安旧梦》终稿已导出')" type="button">导出</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="hidden flex-col items-center justify-center px-6 py-16" id="emptyState">
+<span class="flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-slate-400"><iconify-icon class="text-[22px]" icon="lucide:search-x"></iconify-icon></span>
+<p class="mt-3 text-[12px] font-medium text-slate-700">没有匹配的创作任务</p>
+<p class="mt-1 text-[10px] text-slate-400">试试更换关键词或重置筛选条件</p>
+<button class="mt-4 rounded-lg border border-slate-200 px-3.5 py-2 text-[10px] font-medium text-slate-600 hover:bg-slate-50" onclick="resetFilters()" type="button">重置筛选</button>
+</div>
+<div class="flex flex-col items-center justify-between gap-3 border-t border-slate-100 px-5 py-3.5 sm:flex-row">
+<span class="text-[10px] text-slate-400">显示第 1—9 条，共 <span id="totalCount">86</span> 条任务</span>
+<div class="flex items-center gap-1">
+<button class="flex h-7 w-7 items-center justify-center rounded-md border border-slate-200 text-slate-300" disabled="" type="button"><iconify-icon class="text-[13px]" icon="lucide:chevron-left"></iconify-icon></button>
+<button class="flex h-7 w-7 items-center justify-center rounded-md bg-slate-900 text-[10px] font-medium text-white" type="button">1</button>
+<button class="flex h-7 w-7 items-center justify-center rounded-md text-[10px] text-slate-500 hover:bg-slate-100" type="button">2</button>
+<button class="flex h-7 w-7 items-center justify-center rounded-md text-[10px] text-slate-500 hover:bg-slate-100" type="button">3</button>
+<span class="px-1 text-[10px] text-slate-400">…</span>
+<button class="flex h-7 w-7 items-center justify-center rounded-md text-[10px] text-slate-500 hover:bg-slate-100" type="button">10</button>
+<button class="flex h-7 w-7 items-center justify-center rounded-md border border-slate-200 text-slate-500 hover:bg-slate-50" type="button"><iconify-icon class="text-[13px]" icon="lucide:chevron-right"></iconify-icon></button>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+</div>
+<div class="pointer-events-none fixed bottom-7 right-7 z-50 hidden items-center gap-2.5 rounded-lg bg-slate-900 px-4 py-3 text-[11px] text-white shadow-xl" id="toast">
+<iconify-icon class="text-[16px] text-teal-400" icon="lucide:check-circle-2"></iconify-icon>
+<span id="toastText">操作成功</span>
+</div>
+<script>
+    let activeStatus = '全部';
+    let toastTimer = null;
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2400);
+    }
+
+    function selectStatusTab(status, button) {
+      activeStatus = status;
+      document.getElementById('statusFilter').value = status;
+      document.querySelectorAll('.status-tab').forEach(function (tab) {
+        tab.className = 'status-tab shrink-0 border-b-2 border-transparent px-3.5 pb-3 text-[11px] text-slate-500 transition hover:text-slate-800';
+      });
+      button.className = 'status-tab shrink-0 border-b-2 border-teal-600 px-3.5 pb-3 text-[11px] font-semibold text-teal-700';
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
+      const genre = document.getElementById('genreFilter').value;
+      const author = document.getElementById('authorFilter').value;
+      const selected = document.getElementById('statusFilter').value;
+      activeStatus = selected;
+      let visible = 0;
+
+      document.querySelectorAll('.task-row').forEach(function (row) {
+        const matchesKeyword = row.getAttribute('data-title').toLowerCase().indexOf(keyword) > -1;
+        const matchesGenre = genre === '全部' || row.getAttribute('data-genre') === genre;
+        const matchesAuthor = author === '全部' || row.getAttribute('data-author') === author;
+        const matchesStatus = selected === '全部' || row.getAttribute('data-status') === selected;
+        if (matchesKeyword && matchesGenre && matchesAuthor && matchesStatus) {
+          row.classList.remove('hidden');
+          visible += 1;
+        } else {
+          row.classList.add('hidden');
+        }
+      });
+
+      document.getElementById('filterCount').textContent = visible;
+      const empty = document.getElementById('emptyState');
+      if (visible === 0) {
+        empty.classList.remove('hidden');
+        empty.classList.add('flex');
+      } else {
+        empty.classList.add('hidden');
+        empty.classList.remove('flex');
+      }
+
+      document.querySelectorAll('.status-tab').forEach(function (tab) {
+        if (tab.getAttribute('data-status') === selected) {
+          tab.className = 'status-tab shrink-0 border-b-2 border-teal-600 px-3.5 pb-3 text-[11px] font-semibold text-teal-700';
+        } else {
+          tab.className = 'status-tab shrink-0 border-b-2 border-transparent px-3.5 pb-3 text-[11px] text-slate-500 transition hover:text-slate-800';
+        }
+      });
+      updateBulk();
+    }
+
+    function resetFilters() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('genreFilter').value = '全部';
+      document.getElementById('authorFilter').value = '全部';
+      document.getElementById('statusFilter').value = '全部';
+      activeStatus = '全部';
+      document.querySelectorAll('.status-tab').forEach(function (tab) {
+        if (tab.getAttribute('data-status') === '全部') {
+          tab.className = 'status-tab shrink-0 border-b-2 border-teal-600 px-3.5 pb-3 text-[11px] font-semibold text-teal-700';
+        } else {
+          tab.className = 'status-tab shrink-0 border-b-2 border-transparent px-3.5 pb-3 text-[11px] text-slate-500 transition hover:text-slate-800';
+        }
+      });
+      applyFilters();
+      showToast('筛选条件已重置');
+    }
+
+    function toggleAll(box) {
+      document.querySelectorAll('.task-row').forEach(function (row) {
+        if (!row.classList.contains('hidden')) {
+          row.querySelector('.row-check').checked = box.checked;
+        }
+      });
+      updateBulk();
+    }
+
+    function updateBulk() {
+      const checked = document.querySelectorAll('.row-check:checked');
+      const visibleChecks = document.querySelectorAll('.task-row:not(.hidden) .row-check');
+      document.getElementById('selectedCount').textContent = checked.length;
+      const bar = document.getElementById('bulkBar');
+      if (checked.length > 0) {
+        bar.classList.remove('hidden');
+        bar.classList.add('flex');
+      } else {
+        bar.classList.add('hidden');
+        bar.classList.remove('flex');
+      }
+      let allChecked = visibleChecks.length > 0;
+      visibleChecks.forEach(function (box) {
+        if (!box.checked) allChecked = false;
+      });
+      document.getElementById('selectAll').checked = allChecked;
+    }
+
+    function clearSelection() {
+      document.querySelectorAll('.row-check').forEach(function (box) { box.checked = false; });
+      document.getElementById('selectAll').checked = false;
+      updateBulk();
+    }
+
+    function batchAction(type) {
+      const count = document.querySelectorAll('.row-check:checked').length;
+      if (type === '暂停') {
+        showToast('已批量暂停 ' + count + ' 个任务，进度已保留');
+      } else {
+        showToast('已导出所选 ' + count + ' 个任务的数据');
+      }
+      clearSelection();
+    }
+
+    function rowAction(message) {
+      showToast(message);
+    }
+  </script>
+</body>
+</html>

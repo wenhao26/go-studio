@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>穿梭框组件 · Layui 2.13.9 组件文档与中台模板</title>
+  <link rel="stylesheet" href="assets/vendor/layui/css/layui.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <link rel="stylesheet" href="assets/css/docs.css">
+</head>
+<body class="ad-app" data-page="transfer">
+  <div class="layui-layout layui-layout-admin">
+    <div class="layui-body">
+      <main class="ad-main">
+        <div class="ad-container">
+          <div class="ad-docs-layout">
+            <div class="ad-docs-main">
+          <header class="ad-page-head">
+            <div>
+              <h1>穿梭框组件</h1>
+              <p class="ad-page-desc">Layui 原生 transfer 穿梭框：左右列表勾选与双击穿梭、关键词搜索、禁用项、自定义标题与尺寸，以及 onchange / getData 回读；统一使用 Cobalt Console 主题皮肤。</p>
+            </div>
+            <div class="ad-page-actions">
+              <a class="layui-btn layui-btn-primary" href="layer.html">上一节：弹层与反馈</a>
+              <a class="layui-btn" href="admin-management.html">下一节：管理员管理</a>
+            </div>
+          </header>
+
+          <section class="ad-doc-section" id="transfer-basic-sec">
+            <div class="ad-doc-section-head">
+              <h2>基础穿梭框（transfer.render）</h2>
+              <p class="ad-doc-section-desc">通过 data 提供候选项、value 指定初始位于右侧的值，勾选后点击中间箭头或双击列表项即可穿梭；onchange 回调实时回显当前已选项。</p>
+            </div>
+
+            <div class="ad-demo" data-demo="transfer-basic" data-title="基础穿梭框 + onchange 实时回显" data-tags="transfer,基础,onchange">
+              <div class="ad-demo-stage-muted">
+                <article class="ad-card">
+                  <div class="ad-card-head">
+                    <div>
+                      <h3 class="ad-card-title">内容字段穿梭</h3>
+                      <p class="ad-card-desc">初始已选 3 项；点击列表复选框后使用中间按钮穿梭，双击列表项也可快速移动。</p>
+                    </div>
+                    <span class="ad-tag ad-tag-primary">transfer.render</span>
+                  </div>
+                  <div class="ad-transfer-scroll">
+                    <div id="docTransferBasic"></div>
+                  </div>
+                  <p class="ad-field-hint ad-transfer-status" id="docTransferBasicStatus" role="status" aria-live="polite"></p>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section class="ad-doc-section" id="transfer-search-sec">
+            <div class="ad-doc-section-head">
+              <h2>搜索过滤、禁用项与自定义标题尺寸</h2>
+              <p class="ad-doc-section-desc">showSearch 开启关键词过滤，data[].disabled 禁止条目穿梭，title 配置左右栏标题，width / height 控制单栏尺寸。</p>
+            </div>
+
+            <div class="ad-demo" data-demo="transfer-search" data-title="搜索过滤 + 禁用项 + 自定义标题/尺寸" data-tags="transfer,showSearch,disabled">
+              <div class="ad-demo-stage-muted">
+                <article class="ad-card">
+                  <div class="ad-card-head">
+                    <div>
+                      <h3 class="ad-card-title">角色授权穿梭</h3>
+                      <p class="ad-card-desc">输入关键词即时过滤左右列表；“超级管理员”为内置禁用项，不可勾选或双击移动。</p>
+                    </div>
+                    <span class="ad-tag ad-tag-neutral">showSearch · disabled</span>
+                  </div>
+                  <div class="ad-transfer-scroll">
+                    <div id="docTransferSearch"></div>
+                  </div>
+                  <p class="ad-field-hint ad-transfer-status" id="docTransferSearchStatus" role="status" aria-live="polite"></p>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section class="ad-doc-section" id="transfer-api-sec">
+            <div class="ad-doc-section-head">
+              <h2>transfer 2.13.9 配置与实例方法速查</h2>
+              <p class="ad-doc-section-desc">常用配置、事件与回读方法；完整默认值为 width 200、height 360、showSearch false、title ['列表一', '列表二']。</p>
+            </div>
+            <div class="ad-api-wrap">
+              <table class="ad-api-table">
+                <thead>
+                  <tr><th>配置 / 方法</th><th>类型</th><th>说明</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>elem</code></td>
+                    <td>string / DOM</td>
+                    <td>渲染容器选择器，例如 <code>#docTransferBasic</code>。</td>
+                  </tr>
+                  <tr>
+                    <td><code>id</code></td>
+                    <td>string</td>
+                    <td>实例标识，供 <code>transfer.getData(id)</code> 回读右侧已选数据。</td>
+                  </tr>
+                  <tr>
+                    <td><code>data</code></td>
+                    <td><code>Array&lt;{ value, title, disabled? }&gt;</code></td>
+                    <td>左右列表共用的候选项；<code>disabled: true</code> 的条目不可穿梭。</td>
+                  </tr>
+                  <tr>
+                    <td><code>value</code></td>
+                    <td>string[]</td>
+                    <td>初始位于右侧的值数组，对应 <code>data</code> 项的 <code>value</code>。</td>
+                  </tr>
+                  <tr>
+                    <td><code>title</code></td>
+                    <td>string[]</td>
+                    <td>左右两栏标题，默认 <code>['列表一', '列表二']</code>。</td>
+                  </tr>
+                  <tr>
+                    <td><code>showSearch / width / height</code></td>
+                    <td>boolean / number</td>
+                    <td>是否显示搜索框与单栏宽高（像素）；默认关闭搜索、200 × 360。</td>
+                  </tr>
+                  <tr>
+                    <td><code>onchange(data, index)</code></td>
+                    <td>function</td>
+                    <td>穿梭完成后触发；<code>data</code> 为本次穿梭项，<code>index</code> 为来源栏（0 左 / 1 右），可配合 <code>transfer.getData(id)</code> 获取全部已选。</td>
+                  </tr>
+                  <tr>
+                    <td><code>dblclick(obj)</code></td>
+                    <td>function</td>
+                    <td>双击列表项时触发；<code>obj</code> 含 <code>elem</code>、<code>data</code>、<code>index</code>，返回 <code>false</code> 可阻止默认穿梭。</td>
+                  </tr>
+                  <tr>
+                    <td><code>transfer.getData(id)</code></td>
+                    <td>function</td>
+                    <td>返回指定实例右侧已选中的项对象数组，适合提交表单前收集结果。</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="ad-callout">
+              <i class="layui-icon layui-icon-tips" aria-hidden="true"></i>
+              <div><code>admin.css</code> 的 <code>.ad-app .layui-transfer</code> 覆盖了边框、圆角、主色按钮、勾选态与空态；搜索框、禁用按钮与列表高度均由 Layui 原生结构渲染，无需额外脚本。</div>
+            </div>
+          </section>
+
+          <footer class="ad-footer" id="pageFooter"></footer>
+            </div>
+
+            <aside class="ad-docs-toc" aria-label="本页目录">
+              <div class="ad-docs-toc-card">
+                <div class="ad-docs-toc-title">本页目录</div>
+                <a href="#transfer-basic-sec">基础穿梭框</a>
+                <a href="#transfer-search-sec">搜索与禁用项</a>
+                <a href="#transfer-api-sec">配置与 API 速查</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/layui/layui.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/docs-kit.js"></script>
+  <script src="assets/js/pages/transfer.js"></script>
+</body>
+</html>

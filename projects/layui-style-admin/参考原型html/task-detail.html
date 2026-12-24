@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>任务详情 · 长夜万灯 · 墨衡 AI 小说创作中台</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.js"></script>
+</head>
+<body class="h-screen overflow-hidden bg-[#f4f6f8] font-sans text-slate-800 antialiased">
+<div class="flex h-full w-full">
+<aside class="flex h-full w-[244px] shrink-0 flex-col bg-[#0b1220] text-slate-400">
+<a class="flex h-[68px] shrink-0 items-center gap-3 border-b border-white/[0.06] px-5" href="home.html">
+<span class="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-400 text-slate-950 shadow-lg shadow-teal-500/10">
+<iconify-icon class="text-[20px]" icon="lucide:feather"></iconify-icon>
+</span>
+<span class="min-w-0">
+<span class="block text-[15px] font-semibold tracking-wide text-white">墨衡 AI</span>
+<span class="mt-0.5 block text-[9px] font-medium tracking-[0.18em] text-slate-500">NOVEL OPERATIONS</span>
+</span>
+</a>
+<div class="mx-4 mt-5 flex items-center gap-3 rounded-xl border border-white/[0.06] bg-white/[0.04] px-3 py-3">
+<span class="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-400/10 text-[13px] font-semibold text-teal-300">星</span>
+<div class="min-w-0 flex-1">
+<p class="truncate text-[12px] font-medium text-slate-200">星野文学 · 运营中心</p>
+<p class="mt-0.5 text-[10px] text-slate-500">企业版 / 内容运营组</p>
+</div>
+<iconify-icon class="text-[14px] text-slate-500" icon="lucide:chevrons-up-down"></iconify-icon>
+</div>
+<nav class="mt-5 flex-1 overflow-y-auto px-3 pb-5 [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+<p class="px-3 pb-2 text-[10px] font-medium tracking-[0.14em] text-slate-600">总览</p>
+<a class="mb-1 flex items-center gap-3 rounded-lg px-3 py-2.5 text-[13px] transition hover:bg-white/[0.05] hover:text-slate-200" href="home.html">
+<iconify-icon class="text-[18px]" icon="lucide:layout-dashboard"></iconify-icon>
+<span>运营工作台</span>
+</a>
+<p class="px-3 pb-2 pt-5 text-[10px] font-medium tracking-[0.14em] text-slate-600">创作任务</p>
+<a class="mb-1 flex items-center gap-3 rounded-lg px-3 py-2.5 text-[13px] transition hover:bg-white/[0.05] hover:text-slate-200" href="create-task.html">
+<iconify-icon class="text-[18px]" icon="lucide:circle-plus"></iconify-icon>
+<span>创建创作任务</span>
+</a>
+<a class="mb-1 flex items-center gap-3 rounded-lg border border-teal-400/20 bg-teal-400/10 px-3 py-2.5 text-[13px] font-medium text-teal-200" href="task-detail.html">
+<iconify-icon class="text-[18px]" icon="lucide:activity"></iconify-icon>
+<span>运行中任务</span>
+<span class="ml-auto flex items-center gap-1 text-[10px] text-teal-300"><span class="h-1.5 w-1.5 animate-pulse rounded-full bg-teal-400"></span>3</span>
+</a>
+<a class="mb-1 flex items-center gap-3 rounded-lg px-3 py-2.5 text-[13px] transition hover:bg-white/[0.05] hover:text-slate-200" href="tasks.html">
+<iconify-icon class="text-[18px]" icon="lucide:list-filter"></iconify-icon>
+<span>任务管理</span>
+</a>
+<p class="px-3 pb-2 pt-5 text-[10px] font-medium tracking-[0.14em] text-slate-600">内容与质量</p>
+<a class="mb-1 flex items-center gap-3 rounded-lg px-3 py-2.5 text-[13px] transition hover:bg-white/[0.05] hover:text-slate-200" href="outline.html">
+<iconify-icon class="text-[18px]" icon="lucide:git-branch"></iconify-icon>
+<span>大纲审阅</span>
+<span class="ml-auto rounded-md bg-amber-400/10 px-1.5 py-0.5 text-[9px] font-medium text-amber-300">4 待审</span>
+</a>
+<a class="mb-1 flex items-center gap-3 rounded-lg px-3 py-2.5 text-[13px] transition hover:bg-white/[0.05] hover:text-slate-200" href="reports.html">
+<iconify-icon class="text-[18px]" icon="lucide:chart-no-axes-combined"></iconify-icon>
+<span>创作报表</span>
+</a>
+</nav>
+<div class="shrink-0 px-4 pb-4">
+<div class="rounded-xl border border-white/[0.06] bg-white/[0.03] p-3.5">
+<div class="flex items-center justify-between">
+<span class="text-[11px] text-slate-400">本月算力额度</span>
+<span class="text-[10px] text-teal-300">68%</span>
+</div>
+<div class="mt-2.5 h-1.5 overflow-hidden rounded-full bg-white/[0.08]"><div class="h-full w-[68%] rounded-full bg-teal-400"></div></div>
+<p class="mt-2 text-[10px] leading-4 text-slate-500">已消耗 1,280 万 token，剩余约 602 万</p>
+</div>
+<div class="mt-3 flex items-center gap-3 rounded-lg px-1 py-2">
+<span class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-700 text-[12px] font-medium text-white">许</span>
+<div class="min-w-0 flex-1"><p class="text-[12px] font-medium text-slate-200">许澄</p><p class="text-[10px] text-slate-500">内容运营管理员</p></div>
+<iconify-icon class="text-[15px] text-slate-500" icon="lucide:settings-2"></iconify-icon>
+</div>
+</div>
+</aside>
+<div class="flex min-w-0 flex-1 flex-col">
+<header class="flex h-[68px] shrink-0 items-center justify-between border-b border-slate-200/80 bg-white px-7">
+<div class="flex items-center gap-2 text-[12px] text-slate-400">
+<a class="transition hover:text-slate-700" href="tasks.html">任务管理</a>
+<iconify-icon class="text-[13px]" icon="lucide:chevron-right"></iconify-icon>
+<span class="font-medium text-slate-700">《长夜万灯》</span>
+<span class="ml-1 rounded bg-slate-100 px-1.5 py-0.5 text-[9px] font-mono text-slate-500">NOV-20261029-041</span>
+</div>
+<div class="flex items-center gap-2">
+<a class="hidden items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-[11px] font-medium text-slate-600 transition hover:bg-slate-50 md:flex" href="outline.html">
+<iconify-icon class="text-[14px]" icon="lucide:list-tree"></iconify-icon>
+            大纲审阅
+          </a>
+<button aria-label="通知" class="relative flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-800">
+<iconify-icon class="text-[18px]" icon="lucide:bell"></iconify-icon>
+<span class="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-rose-500 ring-2 ring-white"></span>
+</button>
+<div class="mx-1 h-5 w-px bg-slate-200"></div>
+<span class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-900 text-[12px] font-medium text-white">许</span>
+</div>
+</header>
+<main class="flex-1 overflow-y-auto overflow-x-hidden [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+<div class="mx-auto max-w-[1480px] px-7 py-6">
+<!-- 任务标题 -->
+<div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-start">
+<div class="flex items-start gap-4">
+<div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#0f172a] text-[20px] font-semibold text-amber-200 shadow-sm">长</div>
+<div>
+<div class="flex flex-wrap items-center gap-2.5">
+<h1 class="text-[23px] font-semibold tracking-tight text-slate-900">《长夜万灯》</h1>
+<span class="flex items-center gap-1.5 rounded-md bg-teal-50 px-2 py-1 text-[10px] font-medium text-teal-700" id="taskStatus">
+<span class="h-1.5 w-1.5 animate-pulse rounded-full bg-teal-500"></span>
+                    正在生成
+                  </span>
+<span class="rounded-md border border-slate-200 px-2 py-1 text-[9px] text-slate-500">重点作品</span>
+</div>
+<div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-slate-500">
+<span class="flex items-center gap-1.5"><iconify-icon class="text-[13px]" icon="lucide:pen-line"></iconify-icon>沈砚</span>
+<span class="flex items-center gap-1.5"><iconify-icon class="text-[13px]" icon="lucide:tags"></iconify-icon>都市悬疑 · 民俗异闻</span>
+<span class="flex items-center gap-1.5"><iconify-icon class="text-[13px]" icon="lucide:layers-2"></iconify-icon>60 章 / 13.8 万字</span>
+<span class="flex items-center gap-1.5"><iconify-icon class="text-[13px]" icon="lucide:clock-3"></iconify-icon>已运行 1 小时 34 分</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2.5">
+<button class="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-[11px] font-medium text-slate-600 transition hover:bg-slate-50" id="pauseButton" onclick="togglePause()" type="button">
+<iconify-icon class="text-[14px]" icon="lucide:pause" id="pauseIcon"></iconify-icon>
+<span id="pauseText">暂停生成</span>
+</button>
+<button class="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-[11px] font-medium text-slate-600 transition hover:bg-slate-50" onclick="showToast('任务配置已另存为模板「都市悬疑 · 双线叙事」')" type="button">
+<iconify-icon class="text-[14px]" icon="lucide:copy-plus"></iconify-icon>
+                另存模板
+              </button>
+<a class="flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2.5 text-[11px] font-semibold text-white transition hover:bg-slate-800" href="tasks.html">
+                返回列表
+                <iconify-icon class="text-[13px]" icon="lucide:arrow-right"></iconify-icon>
+</a>
+</div>
+</div>
+<!-- 实时进度 -->
+<section class="mt-5 rounded-xl border border-slate-200/80 bg-white p-6">
+<div class="flex flex-col gap-6 xl:flex-row xl:items-center">
+<div class="shrink-0 xl:w-[285px]">
+<div class="flex items-end gap-3">
+<span class="text-[36px] font-semibold leading-none tracking-tight tabular-nums text-slate-900">47<span class="text-[18px] text-slate-400">%</span></span>
+<div class="mb-1.5">
+<p class="text-[11px] font-medium text-slate-700">整本生成进度</p>
+<p class="mt-0.5 text-[10px] text-slate-400">已完成 27 章，正在写第 28 章</p>
+</div>
+</div>
+<div class="mt-4 h-2.5 overflow-hidden rounded-full bg-slate-100">
+<div class="h-full w-[47%] rounded-full bg-gradient-to-r from-teal-600 to-teal-400 transition-all duration-500" id="progressBar">
+</div>
+</div>
+<div class="mt-2.5 flex items-center justify-between text-[9px] tabular-nums text-slate-400">
+<span>61,840 / 132,000 字</span>
+<span>剩余 32 章</span>
+</div>
+</div>
+<div class="grid flex-1 grid-cols-2 gap-4 border-t border-slate-100 pt-5 sm:grid-cols-4 xl:border-l xl:border-t-0 xl:pl-7 xl:pt-0">
+<div>
+<p class="text-[10px] text-slate-400">当前章节</p>
+<p class="mt-1.5 text-[15px] font-semibold text-slate-900">第 28 章</p>
+<p class="mt-1 text-[10px] text-slate-500">灯下无影</p>
+</div>
+<div>
+<p class="text-[10px] text-slate-400">本章进度</p>
+<p class="mt-1.5 text-[15px] font-semibold tabular-nums text-slate-900">1,248 <span class="text-[10px] font-normal text-slate-400">/ 2,300 字</span></p>
+<p class="mt-1 text-[10px] text-teal-600">写作中 · 约 2 分钟</p>
+</div>
+<div>
+<p class="text-[10px] text-slate-400">预计完成</p>
+<p class="mt-1.5 text-[15px] font-semibold text-slate-900">今日 11:52</p>
+<p class="mt-1 text-[10px] text-slate-500">剩余约 1 小时 08 分</p>
+</div>
+<div>
+<p class="text-[10px] text-slate-400">当前质量分</p>
+<p class="mt-1.5 text-[15px] font-semibold tabular-nums text-slate-900">91.4 <span class="text-[10px] font-normal text-slate-400">/ 100</span></p>
+<p class="mt-1 flex items-center gap-1 text-[10px] text-emerald-600"><iconify-icon class="text-[12px]" icon="lucide:shield-check"></iconify-icon>高于阈值 6.4 分</p>
+</div>
+</div>
+</div>
+<div class="mt-6 grid grid-cols-2 gap-3 border-t border-slate-100 pt-5 md:grid-cols-4">
+<div class="flex items-center gap-3">
+<span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600"><iconify-icon class="text-[15px]" icon="lucide:check"></iconify-icon></span>
+<div><p class="text-[10px] font-medium text-slate-700">设定解析</p><p class="mt-0.5 text-[9px] text-slate-400">已完成 · 00:18</p></div>
+</div>
+<div class="flex items-center gap-3">
+<span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600"><iconify-icon class="text-[15px]" icon="lucide:check"></iconify-icon></span>
+<div><p class="text-[10px] font-medium text-slate-700">大纲生成</p><p class="mt-0.5 text-[9px] text-slate-400">已完成 · 3 卷 60 章</p></div>
+</div>
+<div class="flex items-center gap-3">
+<span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-teal-500 text-white ring-4 ring-teal-50"><iconify-icon class="animate-spin text-[15px]" icon="lucide:loader-circle"></iconify-icon></span>
+<div><p class="text-[10px] font-medium text-slate-700">章节正文生成</p><p class="mt-0.5 text-[9px] text-teal-600">进行中 · 28 / 60</p></div>
+</div>
+<div class="flex items-center gap-3">
+<span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-400"><iconify-icon class="text-[15px]" icon="lucide:scan-text"></iconify-icon></span>
+<div><p class="text-[10px] font-medium text-slate-500">终稿质检</p><p class="mt-0.5 text-[9px] text-slate-400">等待章节生成完成</p></div>
+</div>
+</div>
+</section>
+<div class="mt-5 grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,1fr)_350px]">
+<!-- 章节预览 -->
+<section class="overflow-hidden rounded-xl border border-slate-200/80 bg-white">
+<div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-4">
+<div class="flex items-center gap-2">
+<h2 class="text-[14px] font-semibold text-slate-900">章节正文预览</h2>
+<span class="rounded bg-slate-100 px-1.5 py-0.5 text-[9px] text-slate-500">可编辑</span>
+</div>
+<div class="flex items-center gap-2">
+<button aria-label="专注模式" class="flex h-7 w-7 items-center justify-center rounded-md text-slate-400 transition hover:bg-slate-100 hover:text-slate-700" onclick="showToast('已开启专注编辑模式，修改将自动保存')" type="button">
+<iconify-icon class="text-[14px]" icon="lucide:maximize-2"></iconify-icon>
+</button>
+<button class="flex items-center gap-1 rounded-md border border-slate-200 px-2.5 py-1.5 text-[10px] text-slate-600 transition hover:bg-slate-50" onclick="showToast('已下载第 28 章草稿')" type="button">
+<iconify-icon class="text-[12px]" icon="lucide:download"></iconify-icon>导出草稿
+                  </button>
+</div>
+</div>
+<div class="flex items-center gap-1 overflow-x-auto border-b border-slate-100 bg-slate-50/40 px-4 py-2 [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+<button class="chapter-tab shrink-0 rounded-md px-3 py-1.5 text-[10px] text-slate-500 transition hover:bg-white hover:text-slate-800" data-chapter="25" onclick="selectChapter(25, this)" type="button">第 25 章</button>
+<button class="chapter-tab shrink-0 rounded-md px-3 py-1.5 text-[10px] text-slate-500 transition hover:bg-white hover:text-slate-800" data-chapter="26" onclick="selectChapter(26, this)" type="button">第 26 章</button>
+<button class="chapter-tab shrink-0 rounded-md px-3 py-1.5 text-[10px] text-slate-500 transition hover:bg-white hover:text-slate-800" data-chapter="27" onclick="selectChapter(27, this)" type="button">第 27 章</button>
+<button class="chapter-tab current shrink-0 rounded-md bg-white px-3 py-1.5 text-[10px] font-medium text-teal-700 shadow-sm ring-1 ring-slate-200" data-chapter="28" onclick="selectChapter(28, this)" type="button">第 28 章 · 生成中</button>
+<button class="shrink-0 rounded-md px-3 py-1.5 text-[10px] text-slate-300" type="button">第 29 章</button>
+<button class="shrink-0 rounded-md px-3 py-1.5 text-[10px] text-slate-300" type="button">第 30 章</button>
+</div>
+<div class="px-6 py-5">
+<div class="flex flex-wrap items-start justify-between gap-3">
+<div>
+<p class="text-[9px] font-medium tracking-[0.16em] text-slate-400">第二卷 · 影楼迷局</p>
+<h3 class="mt-1.5 text-[20px] font-semibold tracking-tight text-slate-900" id="chapterTitle">第 28 章　灯下无影</h3>
+</div>
+<span class="flex items-center gap-1.5 rounded-md bg-teal-50 px-2.5 py-1 text-[9px] font-medium text-teal-700" id="chapterStatus">
+<span class="h-1.5 w-1.5 animate-pulse rounded-full bg-teal-500"></span>
+                    正在生成
+                  </span>
+</div>
+<div class="mt-5 max-h-[455px] space-y-4 overflow-y-auto pr-2 text-[13px] leading-[2.05] text-slate-700 outline-none [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden" contenteditable="true" id="chapterBody">
+<p>雨落在长夜城的青石板上，像无数根细针。顾砚秋提着那盏没有火的灯，站在旧戏楼的后门前，听见门内有人在唱一支早就失传的曲子。</p>
+<p>唱词断断续续，被雨声切得很碎。他抬手叩门，三长两短，是灯匠之间才懂的暗号。门没有开，门缝底下却慢慢渗出一线暖黄的光，像有人把一盏灯放在了地上。</p>
+<p>“顾师傅来晚了。”门里传来沈白的声音，听着懒散，尾音却绷得很紧，“第七盏灯已经亮了。”</p>
+<p>顾砚秋垂眼看向手中的灯。灯芯没有点，灯罩里却浮起了一道极淡的影子。那影子背对着他，梳着旧式发髻，肩头落满纸灰，和十二年前姐姐失踪那夜一模一样。</p>
+<p>他忽然听见身后有人踩过积水。回头时，长街空空，只有一排白纸扎的小人立在檐下，每张脸上都用朱砂点了一双笑眼。最末那个纸人的手里，捧着一盏刚刚熄掉的灯。</p>
+</div>
+<div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
+<div class="flex items-center gap-4 text-[9px] text-slate-400">
+<span>字数 <span class="font-medium tabular-nums text-slate-600" id="chapterWords">1,248 / 2,300</span></span>
+<span>耗时 1 分 42 秒</span>
+<span class="flex items-center gap-1 text-emerald-600"><iconify-icon class="text-[11px]" icon="lucide:shield-check"></iconify-icon>一致性 97</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-[10px] font-medium text-slate-600 transition hover:bg-slate-50" onclick="regenerate()" type="button">
+<iconify-icon class="text-[12px]" icon="lucide:refresh-cw"></iconify-icon>重新生成本章
+                    </button>
+<button class="flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-[10px] font-semibold text-white transition hover:bg-slate-800" onclick="saveChapter()" type="button">
+<iconify-icon class="text-[12px]" icon="lucide:save"></iconify-icon>保存修改
+                    </button>
+</div>
+</div>
+</div>
+</section>
+<!-- 右侧依据 -->
+<aside class="space-y-4">
+<div class="rounded-xl border border-slate-200/80 bg-white">
+<div class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+<h2 class="text-[13px] font-semibold text-slate-900">任务信息</h2>
+<span class="flex items-center gap-1 text-[9px] text-slate-400"><iconify-icon class="text-[10px]" icon="lucide:refresh-cw"></iconify-icon>10:44 同步</span>
+</div>
+<div class="space-y-3 px-5 py-4 text-[10px]">
+<div class="flex items-center justify-between"><span class="text-slate-400">任务编号</span><span class="font-mono text-slate-700">NOV-20261029-041</span></div>
+<div class="flex items-center justify-between"><span class="text-slate-400">创建人</span><span class="text-slate-700">许澄</span></div>
+<div class="flex items-center justify-between"><span class="text-slate-400">创作模型</span><span class="text-slate-700">墨衡 Pro 3.2</span></div>
+<div class="flex items-center justify-between"><span class="text-slate-400">质量阈值</span><span class="text-slate-700">85 分 / 自动修订</span></div>
+<div class="flex items-center justify-between"><span class="text-slate-400">已消耗 token</span><span class="tabular-nums text-slate-700">184.6 万</span></div>
+<div class="flex items-center justify-between"><span class="text-slate-400">当前费用</span><span class="font-medium tabular-nums text-slate-900">¥ 38.72</span></div>
+</div>
+</div>
+<div class="rounded-xl border border-slate-200/80 bg-white">
+<div class="flex border-b border-slate-100 px-4">
+<button class="border-b-2 border-teal-600 px-3 py-3.5 text-[11px] font-semibold text-teal-700" id="tabSetting" onclick="switchInfo('setting')" type="button">创作设定</button>
+<button class="border-b-2 border-transparent px-3 py-3.5 text-[11px] text-slate-500 transition hover:text-slate-800" id="tabOutline" onclick="switchInfo('outline')" type="button">章节大纲</button>
+</div>
+<div class="px-5 py-4" id="panelSetting">
+<div class="flex items-center gap-2">
+<span class="rounded bg-teal-50 px-2 py-1 text-[9px] font-medium text-teal-700">都市悬疑</span>
+<span class="rounded bg-slate-100 px-2 py-1 text-[9px] text-slate-500">全年龄</span>
+<span class="rounded bg-slate-100 px-2 py-1 text-[9px] text-slate-500">双线叙事</span>
+</div>
+<div class="mt-4">
+<p class="text-[9px] font-medium tracking-wide text-slate-400">核心梗概</p>
+<p class="mt-1.5 text-[10px] leading-5 text-slate-600">民国旧城，能看见灯影中亡者执念的灯匠顾砚秋，被迫卷入一场以整座城为灯阵的连环献祭。</p>
+</div>
+<div class="mt-4">
+<p class="text-[9px] font-medium tracking-wide text-slate-400">世界观规则</p>
+<p class="mt-1.5 text-[10px] leading-5 text-slate-600">长夜城以灯为界，活人点灯，亡者循影。万灯会期间，全城灯火构成引魂阵，灯匠世家守阵眼。</p>
+</div>
+<div class="mt-4">
+<p class="text-[9px] font-medium tracking-wide text-slate-400">主要人物</p>
+<div class="mt-2 space-y-2">
+<div class="flex items-center gap-2.5 rounded-lg bg-slate-50 px-3 py-2">
+<span class="flex h-7 w-7 items-center justify-center rounded-full bg-amber-100 text-[10px] font-semibold text-amber-700">顾</span>
+<div><p class="text-[10px] font-medium text-slate-700">顾砚秋 · 主角</p><p class="text-[9px] text-slate-400">灯匠，能见亡者执念</p></div>
+</div>
+<div class="flex items-center gap-2.5 rounded-lg bg-slate-50 px-3 py-2">
+<span class="flex h-7 w-7 items-center justify-center rounded-full bg-sky-100 text-[10px] font-semibold text-sky-700">沈</span>
+<div><p class="text-[10px] font-medium text-slate-700">沈白 · 第二主角</p><p class="text-[9px] text-slate-400">巡捕房顾问，背负旧案</p></div>
+</div>
+</div>
+</div>
+<button class="mt-4 flex w-full items-center justify-center gap-1 rounded-lg border border-slate-200 py-2 text-[10px] text-slate-600 transition hover:bg-slate-50" onclick="showToast('已打开创作设定详情，可在新任务中复用')" type="button">
+<iconify-icon class="text-[12px]" icon="lucide:external-link"></iconify-icon>查看完整设定
+                  </button>
+</div>
+<div class="hidden px-5 py-4" id="panelOutline">
+<p class="text-[9px] leading-4 text-slate-400">大纲共 3 卷 60 章，当前生成至第二卷。点击可前往大纲审阅页。</p>
+<div class="mt-3 space-y-3">
+<a class="block rounded-lg border border-slate-100 p-3 transition hover:border-teal-200 hover:bg-teal-50/30" href="outline.html">
+<div class="flex items-center justify-between"><p class="text-[10px] font-medium text-slate-700">第一卷 · 灯市初现</p><span class="text-[9px] text-emerald-600">已完成</span></div>
+<p class="mt-1 text-[9px] text-slate-400">第 1—20 章 · 主线：万灯会重启</p>
+<div class="mt-2 h-1 overflow-hidden rounded-full bg-slate-100"><div class="h-full w-full rounded-full bg-emerald-400"></div></div>
+</a>
+<a class="block rounded-lg border border-teal-200 bg-teal-50/30 p-3" href="outline.html">
+<div class="flex items-center justify-between"><p class="text-[10px] font-medium text-slate-800">第二卷 · 影楼迷局</p><span class="text-[9px] text-teal-700">8 / 20 章</span></div>
+<p class="mt-1 text-[9px] text-slate-500">第 21—40 章 · 主线：纸人替身案</p>
+<div class="mt-2 h-1 overflow-hidden rounded-full bg-teal-100"><div class="h-full w-[40%] rounded-full bg-teal-500"></div></div>
+</a>
+<div class="rounded-lg border border-slate-100 p-3">
+<div class="flex items-center justify-between"><p class="text-[10px] font-medium text-slate-600">第三卷 · 长夜将明</p><span class="text-[9px] text-slate-400">待生成</span></div>
+<p class="mt-1 text-[9px] text-slate-400">第 41—60 章 · 主线：以城为灯</p>
+<div class="mt-2 h-1 overflow-hidden rounded-full bg-slate-100"><div class="h-full w-0 rounded-full bg-slate-300"></div></div>
+</div>
+</div>
+<a class="mt-4 flex w-full items-center justify-center gap-1 rounded-lg border border-slate-200 py-2 text-[10px] text-slate-600 transition hover:bg-slate-50" href="outline.html">
+<iconify-icon class="text-[12px]" icon="lucide:git-branch"></iconify-icon>进入大纲审阅
+                  </a>
+</div>
+</div>
+<div class="flex items-start gap-2.5 rounded-xl border border-amber-200/70 bg-amber-50/60 px-4 py-3">
+<iconify-icon class="mt-0.5 shrink-0 text-[14px] text-amber-600" icon="lucide:triangle-alert"></iconify-icon>
+<div>
+<p class="text-[10px] font-medium text-amber-900">1 条质量告警已自动修订</p>
+<p class="mt-1 text-[9px] leading-4 text-amber-700">第 23 章人物动机偏移，修订后质量分由 76 回升至 88。</p>
+<a class="mt-1.5 inline-flex items-center gap-1 text-[9px] font-medium text-amber-800 hover:text-amber-900" href="#exceptionSection">查看异常记录 <iconify-icon class="text-[10px]" icon="lucide:arrow-down"></iconify-icon></a>
+</div>
+</div>
+</aside>
+</div>
+<!-- 日志与异常 -->
+<section class="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-3" id="exceptionSection">
+<div class="rounded-xl border border-slate-200/80 bg-white xl:col-span-2">
+<div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-4">
+<div>
+<h2 class="text-[14px] font-semibold text-slate-900">生成日志</h2>
+<p class="mt-0.5 text-[10px] text-slate-400">记录关键节点、模型调用与质检结果</p>
+</div>
+<div class="flex items-center gap-1 rounded-lg bg-slate-100 p-1">
+<button class="log-filter rounded-md bg-white px-2.5 py-1.5 text-[9px] font-medium text-slate-700 shadow-sm" onclick="filterLogs('all', this)" type="button">全部日志</button>
+<button class="log-filter rounded-md px-2.5 py-1.5 text-[9px] text-slate-500 transition hover:text-slate-700" onclick="filterLogs('warn', this)" type="button">仅异常</button>
+</div>
+</div>
+<div class="max-h-[340px] overflow-y-auto px-5 py-4 [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+<div class="relative space-y-0 before:absolute before:bottom-3 before:left-[7px] before:top-2 before:w-px before:bg-slate-200">
+<div class="log-row relative flex gap-4 pb-4" data-level="info">
+<span class="relative z-10 mt-1 h-[15px] w-[15px] shrink-0 rounded-full border-4 border-white bg-teal-500 ring-1 ring-teal-100"></span>
+<div class="min-w-0 flex-1">
+<div class="flex items-center justify-between gap-3"><p class="text-[10px] font-medium text-slate-700">第 28 章正文生成中</p><span class="shrink-0 text-[9px] tabular-nums text-slate-400">10:44:18</span></div>
+<p class="mt-1 text-[9px] leading-4 text-slate-500">章节计划 2,300 字，已完成 1,248 字。人物一致性检查通过。</p>
+</div>
+</div>
+<div class="log-row relative flex gap-4 pb-4" data-level="info">
+<span class="relative z-10 mt-1 h-[15px] w-[15px] shrink-0 rounded-full border-4 border-white bg-slate-300 ring-1 ring-slate-100"></span>
+<div class="min-w-0 flex-1">
+<div class="flex items-center justify-between gap-3"><p class="text-[10px] font-medium text-slate-700">第 27 章「第七盏灯」质检通过</p><span class="shrink-0 text-[9px] tabular-nums text-slate-400">10:41:52</span></div>
+<p class="mt-1 text-[9px] leading-4 text-slate-500">综合质量 90 分，节奏 88、人物 94、伏笔 89；已并入章节目录。</p>
+</div>
+</div>
+<div class="log-row relative flex gap-4 pb-4" data-level="warn">
+<span class="relative z-10 mt-1 h-[15px] w-[15px] shrink-0 rounded-full border-4 border-white bg-amber-400 ring-1 ring-amber-100"></span>
+<div class="min-w-0 flex-1">
+<div class="flex items-center justify-between gap-3"><p class="text-[10px] font-medium text-slate-700">第 23 章一致性告警 · 已自动修订</p><span class="shrink-0 text-[9px] tabular-nums text-slate-400">10:38:06</span></div>
+<p class="mt-1 text-[9px] leading-4 text-slate-500">检测到顾砚秋对沈白的信任程度偏移。按设定重新约束后二次生成，质量分 76 → 88。</p>
+</div>
+</div>
+<div class="log-row relative flex gap-4 pb-4" data-level="info">
+<span class="relative z-10 mt-1 h-[15px] w-[15px] shrink-0 rounded-full border-4 border-white bg-slate-300 ring-1 ring-slate-100"></span>
+<div class="min-w-0 flex-1">
+<div class="flex items-center justify-between gap-3"><p class="text-[10px] font-medium text-slate-700">阶段质量快照生成</p><span class="shrink-0 text-[9px] tabular-nums text-slate-400">10:30:00</span></div>
+<p class="mt-1 text-[9px] leading-4 text-slate-500">已完成 27 章平均质量 91.4，设定一致性 96.2%，未发现时间线冲突。</p>
+</div>
+</div>
+<div class="log-row relative flex gap-4 pb-4" data-level="info">
+<span class="relative z-10 mt-1 h-[15px] w-[15px] shrink-0 rounded-full border-4 border-white bg-slate-300 ring-1 ring-slate-100"></span>
+<div class="min-w-0 flex-1">
+<div class="flex items-center justify-between gap-3"><p class="text-[10px] font-medium text-slate-700">第二卷进入批量生成</p><span class="shrink-0 text-[9px] tabular-nums text-slate-400">09:58:33</span></div>
+<p class="mt-1 text-[9px] leading-4 text-slate-500">卷纲已锁定，共 20 章计划，启用双线叙事与章末钩子约束。</p>
+</div>
+</div>
+<div class="log-row relative flex gap-4 pb-4" data-level="info">
+<span class="relative z-10 mt-1 h-[15px] w-[15px] shrink-0 rounded-full border-4 border-white bg-slate-300 ring-1 ring-slate-100"></span>
+<div class="min-w-0 flex-1">
+<div class="flex items-center justify-between gap-3"><p class="text-[10px] font-medium text-slate-700">大纲确认并开始生成正文</p><span class="shrink-0 text-[9px] tabular-nums text-slate-400">09:28:14</span></div>
+<p class="mt-1 text-[9px] leading-4 text-slate-500">运营许澄确认 3 卷 60 章大纲，平均每章 2,200 字，预计耗时 2 小时 15 分。</p>
+</div>
+</div>
+<div class="log-row relative flex gap-4" data-level="info">
+<span class="relative z-10 mt-1 h-[15px] w-[15px] shrink-0 rounded-full border-4 border-white bg-slate-300 ring-1 ring-slate-100"></span>
+<div class="min-w-0 flex-1">
+<div class="flex items-center justify-between gap-3"><p class="text-[10px] font-medium text-slate-700">设定解析完成，人物关系基线建立</p><span class="shrink-0 text-[9px] tabular-nums text-slate-400">09:16:45</span></div>
+<p class="mt-1 text-[9px] leading-4 text-slate-500">识别主要人物 6 名、关键场景 14 个、核心伏笔 9 条，已写入一致性约束。</p>
+</div>
+</div>
+<div class="log-row relative flex gap-4" data-level="error">
+<span class="relative z-10 mt-1 h-[15px] w-[15px] shrink-0 rounded-full border-4 border-white bg-rose-400 ring-1 ring-rose-100"></span>
+<div class="min-w-0 flex-1">
+<div class="flex items-center justify-between gap-3"><p class="text-[10px] font-medium text-slate-700">模型调用限流 · 已自动重试</p><span class="shrink-0 text-[9px] tabular-nums text-slate-400">09:14:02</span></div>
+<p class="mt-1 text-[9px] leading-4 text-slate-500">并发队列达到上限，等待 12 秒后恢复。任务延迟已计入预计完成时间。</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="rounded-xl border border-slate-200/80 bg-white">
+<div class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+<h2 class="text-[14px] font-semibold text-slate-900">异常与处理</h2>
+<span class="rounded-full bg-amber-50 px-2 py-0.5 text-[9px] font-medium text-amber-700">1 已恢复</span>
+</div>
+<div class="px-5 py-4">
+<div class="rounded-lg border border-amber-200 bg-amber-50/50 p-3.5">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="flex h-6 w-6 items-center justify-center rounded-full bg-amber-100 text-amber-600"><iconify-icon class="text-[13px]" icon="lucide:triangle-alert"></iconify-icon></span>
+<p class="text-[10px] font-semibold text-amber-900">人物动机偏移</p>
+</div>
+<span class="rounded bg-emerald-50 px-1.5 py-0.5 text-[8px] font-medium text-emerald-700">已修订</span>
+</div>
+<p class="mt-2 text-[9px] leading-4 text-amber-800">第 23 章：顾砚秋未经试探便向沈白透露姐姐失踪线索，与人物设定不符。</p>
+<div class="mt-2 flex items-center justify-between border-t border-amber-200/70 pt-2 text-[9px]">
+<span class="text-amber-700">质量分 76 → 88</span>
+<button class="font-medium text-amber-800 underline decoration-amber-300 underline-offset-2 hover:text-amber-900" onclick="retryCheck(this)" type="button">重新质检</button>
+</div>
+</div>
+<div class="mt-3 rounded-lg border border-slate-100 p-3.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="flex h-6 w-6 items-center justify-center rounded-full bg-slate-100 text-slate-500"><iconify-icon class="text-[13px]" icon="lucide:wifi-off"></iconify-icon></span>
+<p class="text-[10px] font-medium text-slate-700">并发队列限流</p>
+</div>
+<span class="text-[8px] text-slate-400">09:14:02</span>
+</div>
+<p class="mt-2 text-[9px] leading-4 text-slate-500">模型请求达到池上限，自动重试 1 次后恢复，未影响章节内容。</p>
+</div>
+<div class="mt-4 rounded-lg bg-slate-50 px-3.5 py-3">
+<div class="flex items-center justify-between text-[9px]">
+<span class="text-slate-400">自动重试策略</span>
+<span class="text-slate-600">最多 2 次 / 间隔 10 秒</span>
+</div>
+<div class="mt-2 flex items-center justify-between text-[9px]">
+<span class="text-slate-400">连续失败转人工</span>
+<span class="text-slate-600">开启</span>
+</div>
+<div class="mt-2 flex items-center justify-between text-[9px]">
+<span class="text-slate-400">本次异常</span>
+<span class="text-emerald-600">0 个未处理</span>
+</div>
+</div>
+<button class="mt-4 flex w-full items-center justify-center gap-1.5 rounded-lg border border-slate-200 py-2.5 text-[10px] font-medium text-slate-600 transition hover:bg-slate-50" onclick="showToast('已导出完整运行日志，包含 18 条记录')" type="button">
+<iconify-icon class="text-[12px]" icon="lucide:download"></iconify-icon>导出完整日志
+                </button>
+</div>
+</div>
+</section>
+<p class="mt-5 pb-1 text-center text-[9px] text-slate-400">任务数据每 30 秒自动同步 · 最后更新 10:44:18</p>
+</div>
+</main>
+</div>
+</div>
+<div class="pointer-events-none fixed bottom-7 right-7 z-50 hidden items-center gap-2.5 rounded-lg bg-slate-900 px-4 py-3 text-[11px] text-white shadow-xl" id="toast">
+<iconify-icon class="text-[16px] text-teal-400" icon="lucide:check-circle-2"></iconify-icon>
+<span id="toastText">已更新</span>
+</div>
+<script>
+    let toastTimer = null;
+    let paused = false;
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2400);
+    }
+
+    function switchInfo(name) {
+      const settingTab = document.getElementById('tabSetting');
+      const outlineTab = document.getElementById('tabOutline');
+      const settingPanel = document.getElementById('panelSetting');
+      const outlinePanel = document.getElementById('panelOutline');
+      if (name === 'setting') {
+        settingTab.className = 'border-b-2 border-teal-600 px-3 py-3.5 text-[11px] font-semibold text-teal-700';
+        outlineTab.className = 'border-b-2 border-transparent px-3 py-3.5 text-[11px] text-slate-500 transition hover:text-slate-800';
+        settingPanel.classList.remove('hidden');
+        outlinePanel.classList.add('hidden');
+      } else {
+        outlineTab.className = 'border-b-2 border-teal-600 px-3 py-3.5 text-[11px] font-semibold text-teal-700';
+        settingTab.className = 'border-b-2 border-transparent px-3 py-3.5 text-[11px] text-slate-500 transition hover:text-slate-800';
+        outlinePanel.classList.remove('hidden');
+        settingPanel.classList.add('hidden');
+      }
+    }
+
+    const chapters = {
+      25: {
+        title: '第 25 章　纸人回眸',
+        status: '已完成',
+        words: '2,286 / 2,300',
+        paragraphs: [
+          '戏楼后台堆满了尚未上色的纸人，一排排靠在墙边，脸上空着。顾砚秋从它们中间走过，总觉得那些没有眼睛的脸在跟着自己转。',
+          '沈白蹲在地上查看一摊已经干涸的蜡泪，用手指捻了捻，忽然抬头：“这不是灯油，是尸蜡。”',
+          '屋里静了一瞬。顾砚秋手里的灯晃了一下，照出墙角最里面那个纸人的轮廓。那纸人比别的都旧，肩头落着薄薄一层灰，右手却干净得反常。',
+          '他走过去，掀开纸人的衣袖。里面藏着一截被红线缠紧的指骨，骨节上刻着一个极小的“顾”字。'
+        ]
+      },
+      26: {
+        title: '第 26 章　雨夜叩门',
+        status: '已完成',
+        words: '2,314 / 2,300',
+        paragraphs: [
+          '雨下到后半夜，巡捕房的门被敲响了三下。值夜的探员开门时，门外没有人，只有一盏放在积水里的白纸灯。',
+          '灯罩上写着一行小字：今夜子时，旧戏楼见。落款是十二年前已经结案的“灯市连环失踪案”第一名死者的名字。',
+          '沈白赶到时，顾砚秋已经站在屋檐下。他把那盏灯提起来，灯影落在墙上，竟是一个女人低头梳发的轮廓。',
+          '“有人比我们更清楚当年发生了什么。”顾砚秋说，“而且，他在请我们入局。”'
+        ]
+      },
+      27: {
+        title: '第 27 章　第七盏灯',
+        status: '已完成',
+        words: '2,242 / 2,300',
+        paragraphs: [
+          '旧戏楼的第七根横梁上，挂着一盏从未亮过的灯。顾砚秋仰头看了很久，直到脖子发酸，才确认灯罩内侧画着一座城的轮廓。',
+          '那是十二年前的长夜城。街道、河道、灯市的位置分毫不差，唯独城西多出一块空白，像被谁硬生生抹掉了。',
+          '沈白搬来梯子：“你姐姐最后出现的地方，就是城西。”',
+          '顾砚秋没有接话。他伸手碰到灯罩的一瞬间，整座戏楼的灯同时亮了，照亮梁上密密麻麻的名字。最中间那一个，是他自己的。'
+        ]
+      },
+      28: {
+        title: '第 28 章　灯下无影',
+        status: '正在生成',
+        words: '1,248 / 2,300',
+        paragraphs: [
+          '雨落在长夜城的青石板上，像无数根细针。顾砚秋提着那盏没有火的灯，站在旧戏楼的后门前，听见门内有人在唱一支早就失传的曲子。',
+          '唱词断断续续，被雨声切得很碎。他抬手叩门，三长两短，是灯匠之间才懂的暗号。门没有开，门缝底下却慢慢渗出一线暖黄的光，像有人把一盏灯放在了地上。',
+          '“顾师傅来晚了。”门里传来沈白的声音，听着懒散，尾音却绷得很紧，“第七盏灯已经亮了。”',
+          '顾砚秋垂眼看向手中的灯。灯芯没有点，灯罩里却浮起了一道极淡的影子。那影子背对着他，梳着旧式发髻，肩头落满纸灰，和十二年前姐姐失踪那夜一模一样。',
+          '他忽然听见身后有人踩过积水。回头时，长街空空，只有一排白纸扎的小人立在檐下，每张脸上都用朱砂点了一双笑眼。最末那个纸人的手里，捧着一盏刚刚熄掉的灯。'
+        ]
+      }
+    };
+
+    function selectChapter(number, button) {
+      const data = chapters[number];
+      if (!data) return;
+      document.querySelectorAll('.chapter-tab').forEach(function (tab) {
+        tab.className = 'chapter-tab shrink-0 rounded-md px-3 py-1.5 text-[10px] text-slate-500 transition hover:bg-white hover:text-slate-800';
+      });
+      button.className = 'chapter-tab current shrink-0 rounded-md bg-white px-3 py-1.5 text-[10px] font-medium text-teal-700 shadow-sm ring-1 ring-slate-200';
+      document.getElementById('chapterTitle').textContent = data.title;
+      document.getElementById('chapterWords').textContent = data.words;
+      const status = document.getElementById('chapterStatus');
+      if (data.status === '正在生成') {
+        status.className = 'flex items-center gap-1.5 rounded-md bg-teal-50 px-2.5 py-1 text-[9px] font-medium text-teal-700';
+        status.innerHTML = '<span class="h-1.5 w-1.5 animate-pulse rounded-full bg-teal-500"></span>正在生成';
+      } else {
+        status.className = 'flex items-center gap-1.5 rounded-md bg-emerald-50 px-2.5 py-1 text-[9px] font-medium text-emerald-700';
+        status.innerHTML = '<iconify-icon icon="lucide:check-circle-2" class="text-[12px]"></iconify-icon>已完成';
+      }
+      const body = document.getElementById('chapterBody');
+      body.innerHTML = '';
+      data.paragraphs.forEach(function (text) {
+        const p = document.createElement('p');
+        p.textContent = text;
+        body.appendChild(p);
+      });
+      showToast(data.title + ' 已载入预览');
+    }
+
+    function saveChapter() {
+      const body = document.getElementById('chapterBody');
+      const count = body.innerText.replace(/\s/g, '').length;
+      showToast('第 28 章修改已保存，当前 ' + count + ' 字');
+    }
+
+    function regenerate() {
+      showToast('已重新提交第 28 章生成，预计 2 分钟后刷新');
+    }
+
+    function togglePause() {
+      paused = !paused;
+      const status = document.getElementById('taskStatus');
+      const pauseText = document.getElementById('pauseText');
+      const pauseIcon = document.getElementById('pauseIcon');
+      if (paused) {
+        status.className = 'flex items-center gap-1.5 rounded-md bg-amber-50 px-2 py-1 text-[10px] font-medium text-amber-700';
+        status.innerHTML = '<span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>已暂停';
+        pauseText.textContent = '继续生成';
+        pauseIcon.setAttribute('icon', 'lucide:play');
+        showToast('任务已暂停，当前章节进度已保存');
+      } else {
+        status.className = 'flex items-center gap-1.5 rounded-md bg-teal-50 px-2 py-1 text-[10px] font-medium text-teal-700';
+        status.innerHTML = '<span class="h-1.5 w-1.5 animate-pulse rounded-full bg-teal-500"></span>正在生成';
+        pauseText.textContent = '暂停生成';
+        pauseIcon.setAttribute('icon', 'lucide:pause');
+        showToast('已恢复生成，预计完成时间顺延');
+      }
+    }
+
+    function filterLogs(level, button) {
+      const buttons = document.querySelectorAll('.log-filter');
+      buttons.forEach(function (item) {
+        item.className = 'log-filter rounded-md px-2.5 py-1.5 text-[9px] text-slate-500 transition hover:text-slate-700';
+      });
+      button.className = 'log-filter rounded-md bg-white px-2.5 py-1.5 text-[9px] font-medium text-slate-700 shadow-sm';
+      document.querySelectorAll('.log-row').forEach(function (row) {
+        const rowLevel = row.getAttribute('data-level');
+        if (level === 'all' || rowLevel === 'warn' || rowLevel === 'error') {
+          row.classList.remove('hidden');
+        } else {
+          row.classList.add('hidden');
+        }
+      });
+    }
+
+    function retryCheck(button) {
+      button.textContent = '质检中…';
+      button.disabled = true;
+      setTimeout(function () {
+        button.textContent = '已通过';
+        button.className = 'font-medium text-emerald-700';
+        showToast('第 23 章重新质检完成，当前质量分 89');
+      }, 900);
+    }
+  </script>
+</body>
+</html>

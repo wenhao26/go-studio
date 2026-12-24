@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>权限分配管理 · Layui 2.13.9 组件文档与中台模板</title>
+  <link rel="stylesheet" href="assets/vendor/layui/css/layui.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <link rel="stylesheet" href="assets/css/docs.css">
+  <style>
+    /* 本页专属样式：随页面内联，复用 admin.css 的 --ad-* token 与组件类。 */
+    .pm-kpi-grid{margin-bottom:16px}
+    .pm-kpi-grid .ad-kpi{padding:14px 16px}
+    .pm-kpi-grid .ad-kpi-value{font-size:24px}
+    .pm-layout{display:grid;grid-template-columns:264px minmax(0,1fr);gap:16px;align-items:start}
+    .pm-side{min-width:0}
+    .pm-role-panel{border:1px solid var(--ad-border);border-radius:var(--ad-radius-lg);background:var(--ad-surface);overflow:hidden}
+    .pm-role-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid var(--ad-divider)}
+    .pm-role-head .ad-crud-title{font-size:15px}
+    .pm-role-search{padding:10px 12px;border-bottom:1px solid var(--ad-divider);background:var(--ad-surface-muted)}
+    .pm-role-search .layui-input{width:100%;height:32px;padding:0 10px;border-color:var(--ad-divider);border-radius:var(--ad-radius-md);background:var(--ad-surface);font-size:12px}
+    .pm-role-list{display:flex;flex-direction:column;gap:4px;max-height:620px;overflow-y:auto;padding:8px}
+    .pm-role-item{display:flex;align-items:flex-start;gap:8px;min-width:0;padding:10px;border:1px solid transparent;border-radius:var(--ad-radius-md);background:transparent;cursor:pointer;transition:background .15s,border-color .15s}
+    .pm-role-item:hover{background:var(--ad-surface-hover)}
+    .pm-role-item:focus-visible{outline:2px solid var(--ad-primary-soft-border);outline-offset:1px}
+    .pm-role-item.is-active{border-color:var(--ad-primary-soft-border);background:var(--ad-primary-soft)}
+    .pm-role-main{min-width:0;flex:1 1 auto}
+    .pm-role-name-row{display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0}
+    .pm-role-name{overflow:hidden;color:var(--ad-text);font-size:13px;font-weight:600;text-overflow:ellipsis;white-space:nowrap}
+    .pm-role-code{display:block;margin-top:2px;overflow:hidden;color:var(--ad-text-3);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;text-overflow:ellipsis;white-space:nowrap}
+    .pm-role-meta{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:6px;color:var(--ad-text-3);font-size:11px}
+    .pm-role-item.is-active .pm-role-meta{color:var(--ad-primary-soft-text)}
+    .pm-role-dirty{color:var(--ad-warning-fg);font-size:11px;white-space:nowrap}
+    .pm-role-del{display:inline-grid;place-items:center;flex:0 0 26px;width:26px;height:26px;padding:0;border:1px solid var(--ad-border);border-radius:var(--ad-radius-md);background:var(--ad-surface);color:var(--ad-text-3);cursor:pointer}
+    .pm-role-del:hover{border-color:var(--ad-danger-border);background:var(--ad-danger-bg);color:var(--ad-danger-fg)}
+    .pm-role-empty{padding:22px 12px;color:var(--ad-text-3);font-size:12px;text-align:center}
+
+    .pm-main{display:flex;flex-direction:column;gap:16px;min-width:0}
+    .pm-panel{border:1px solid var(--ad-border);border-radius:var(--ad-radius-lg);background:var(--ad-surface);overflow:hidden}
+    .pm-panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid var(--ad-divider)}
+    .pm-panel-title-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+    .pm-panel-title{margin:0;color:var(--ad-text);font-size:16px;font-weight:600;line-height:1.4}
+    .pm-panel-code{color:var(--ad-text-3);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px}
+    .pm-panel-desc{margin:4px 0 0;color:var(--ad-text-3);font-size:12px;line-height:1.55}
+    .pm-panel-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+    .pm-tree-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--ad-divider);background:var(--ad-surface-muted)}
+    .pm-tree-count{color:var(--ad-text-2);font-size:12px}
+    .pm-tree-count strong{color:var(--ad-primary);font-size:13px;font-variant-numeric:tabular-nums}
+    .pm-tree-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+    .pm-tree-wrap{max-height:430px;overflow-y:auto;padding:10px 16px 12px}
+    .pm-tree-wrap .layui-tree{font-size:13px}
+    .pm-tree-wrap .layui-tree-entry{height:30px;padding:2px 4px;border-radius:var(--ad-radius-sm)}
+    .pm-tree-wrap .layui-tree-entry:hover{background:var(--ad-surface-hover)}
+    .pm-tree-wrap .layui-tree-txt{color:var(--ad-text-2);font-size:13px;text-decoration:none}
+    .pm-tree-wrap .layui-tree-line .layui-tree-entry:hover .layui-tree-txt{color:var(--ad-primary);text-decoration:none}
+    .pm-tree-wrap .layui-tree-line .layui-tree-set::before{border-left-color:var(--ad-divider)}
+    .pm-tree-wrap .layui-tree-line .layui-tree-set .layui-tree-set::after{border-top-color:var(--ad-divider)}
+    .pm-tree-wrap .layui-tree-iconClick{color:var(--ad-border-strong);margin:0 8px 0 2px}
+    .pm-tree-wrap .layui-tree-icon{border-color:var(--ad-border-strong)}
+    .pm-tree-wrap .layui-tree-icon .layui-icon{color:var(--ad-text-2)}
+    .pm-tree-wrap .layui-form-checkbox[lay-skin="primary"]>i{border-color:var(--ad-border-strong);border-radius:4px}
+    .pm-tree-wrap .layui-form-checked[lay-skin="primary"]>i{border-color:var(--ad-primary);background:var(--ad-primary)}
+    .pm-tree-wrap .layui-tree-pack{padding-left:22px}
+    .pm-node-module{color:var(--ad-text);font-weight:600}
+    .pm-node-page{color:var(--ad-text-2);font-weight:500}
+    .pm-node-leaf{color:var(--ad-text-2)}
+    .pm-node-code{margin-left:6px;color:var(--ad-text-disabled);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px}
+    .pm-panel-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--ad-divider);background:var(--ad-surface)}
+    .pm-foot-state{display:flex;align-items:center;gap:7px;color:var(--ad-text-3);font-size:12px}
+    .pm-foot-state .ad-dot{background:var(--ad-success-fg)}
+    .pm-foot-state.is-dirty{color:var(--ad-warning-fg)}
+    .pm-foot-state.is-dirty .ad-dot{background:var(--ad-warning-fg)}
+    .pm-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .ad-app .layui-btn-disabled{opacity:.55;cursor:not-allowed;pointer-events:none}
+
+    .pm-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+    .pm-card{padding:14px 16px;border:1px solid var(--ad-border);border-radius:var(--ad-radius-lg);background:var(--ad-surface);min-width:0}
+    .pm-card-title{margin:0;color:var(--ad-text);font-size:14px;font-weight:600}
+    .pm-card-desc{margin:4px 0 12px;color:var(--ad-text-3);font-size:12px;line-height:1.55}
+    .pm-scope-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .pm-scope-option{width:100%;position:relative}
+    .ad-choice-block input[type="radio"]:focus-visible + .ad-choice-title{text-decoration:underline}
+    .pm-dept-pick{margin-top:12px;padding-top:12px;border-top:1px solid var(--ad-divider)}
+    .pm-dept-pick .ad-label{margin-bottom:8px}
+    .pm-dept-pick.is-error .ad-label{color:var(--ad-danger-fg)}
+    .pm-dept-list{display:flex;flex-wrap:wrap;gap:8px 16px}
+    .pm-dept-list label{display:inline-flex;align-items:center;gap:6px;color:var(--ad-text-2);font-size:12px;line-height:1.5;cursor:pointer}
+    .pm-dept-list input{width:14px;height:14px;margin:0;accent-color:var(--ad-primary)}
+    .pm-dept-list.is-error label{color:var(--ad-danger-fg)}
+    .pm-member-list{display:flex;flex-direction:column;gap:8px}
+    .pm-member{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--ad-border);border-radius:var(--ad-radius-md);background:var(--ad-surface-muted)}
+    .pm-member-main{min-width:0;flex:1 1 auto}
+    .pm-member-main strong{display:block;color:var(--ad-text-2);font-size:12px;font-weight:600}
+    .pm-member-main span{display:block;margin-top:1px;color:var(--ad-text-3);font-size:11px}
+    .pm-member-empty{padding:20px 12px;border:1px dashed var(--ad-border-strong);border-radius:var(--ad-radius-md);color:var(--ad-text-3);font-size:12px;line-height:1.6;text-align:center}
+    .pm-member-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:12px 0 0;color:var(--ad-text-3);font-size:12px}
+
+    .pm-modal-form .ad-form-grid{gap:14px 16px}
+    .pm-modal-form .ad-form-errors{margin-bottom:14px}
+    .pm-modal-form .ad-field.is-error .layui-input,
+    .pm-modal-form .ad-field.is-error .layui-textarea,
+    .pm-modal-form .ad-field.is-error .layui-form-select .layui-input{border-color:var(--ad-danger-fg)}
+    .pm-modal-form .ad-field-error{display:block}
+    .pm-modal-form .ad-field-error[hidden]{display:none}
+    .ad-app .pm-modal-layer .layui-layer-content{max-height:calc(100vh - 190px);overflow-y:auto}
+    .pm-modal-hint{margin:12px 0 0;color:var(--ad-text-3);font-size:12px;line-height:1.55}
+    .pm-check-line{display:flex;align-items:flex-start;gap:8px;margin-top:12px;color:var(--ad-text-2);font-size:13px;line-height:1.55;cursor:pointer}
+    .pm-check-line input{flex-shrink:0;width:15px;height:15px;margin:2px 0 0;accent-color:var(--ad-primary)}
+
+    @media (max-width:991px){
+      .pm-layout{grid-template-columns:minmax(0,1fr)}
+      .pm-role-list{flex-direction:row;max-height:none;overflow-x:auto;padding:8px;scrollbar-width:thin}
+      .pm-role-item{flex:0 0 230px}
+    }
+    @media (max-width:767px){
+      .pm-kpi-grid{gap:10px;margin-bottom:12px}
+      .pm-kpi-grid .ad-kpi{padding:12px}
+      .pm-kpi-grid .ad-kpi-value{font-size:21px}
+      .pm-grid-2{grid-template-columns:1fr}
+      .pm-panel-head,.pm-tree-toolbar,.pm-panel-foot{padding-right:12px;padding-left:12px}
+      .pm-tree-wrap{padding:8px 10px 10px}
+      .pm-node-code{display:none}
+    }
+    @media (max-width:575px){
+      .pm-scope-grid{grid-template-columns:1fr}
+      .pm-role-item{flex-basis:206px}
+    }
+  </style>
+</head>
+<body class="ad-app" data-page="permission-allocation">
+  <div class="layui-layout layui-layout-admin">
+    <div class="layui-body">
+      <main class="ad-main">
+        <div class="ad-container">
+          <div class="ad-docs-layout">
+            <div class="ad-docs-main">
+              <header class="ad-page-head">
+                <div>
+                  <h1>权限分配管理</h1>
+                  <p class="ad-page-desc">角色权限分配实战页：左侧角色列表切换角色，中间使用 Layui tree 渲染三级别菜单与操作权限树，支持新增权限点、全选/清空、展开收起、数据范围联动、自定义部门校验、未保存更改拦截、新增与删除角色。</p>
+                </div>
+                <div class="ad-page-actions">
+                  <a class="layui-btn layui-btn-primary" href="admin-management.html">上一节：管理员管理</a>
+                  <a class="layui-btn" href="menu-management.html">下一节：菜单管理</a>
+                </div>
+              </header>
+
+              <section class="ad-doc-section" id="pm-practice-sec">
+                <div class="ad-doc-section-head">
+                  <h2>角色权限分配完整范式</h2>
+                  <p class="ad-doc-section-desc">演示数据存于浏览器内存：试试切换角色查看权限回显、勾选/取消权限树节点、点击「新增权限」扩展权限点；切换数据范围到「自定义部门」并保存；修改后切换角色会提示未保存更改，点击「新增角色」可复制已有角色权限后继续调整。</p>
+                </div>
+
+                <div class="ad-demo" data-demo="permission-allocation" data-title="权限分配管理：角色列表 + Layui 权限树 + 新增权限点 + 数据范围联动 + 未保存拦截 + 新增角色" data-tags="tree,form,layer,权限,角色">
+                  <div class="ad-demo-stage-muted">
+                    <div class="ad-kpi-grid pm-kpi-grid" aria-label="权限配置指标汇总">
+                      <article class="ad-kpi">
+                        <div class="ad-kpi-top">
+                          <span class="ad-kpi-label">角色总数</span>
+                          <span class="ad-kpi-icon"><i class="layui-icon layui-icon-group" aria-hidden="true"></i></span>
+                        </div>
+                        <div class="ad-kpi-value"><span id="pmKpiRoles">0</span><span class="ad-kpi-unit">个</span></div>
+                        <p class="ad-kpi-foot">内置角色与自定义角色合计</p>
+                      </article>
+                      <article class="ad-kpi">
+                        <div class="ad-kpi-top">
+                          <span class="ad-kpi-label">权限点总数</span>
+                          <span class="ad-kpi-icon"><i class="layui-icon layui-icon-auz" aria-hidden="true"></i></span>
+                        </div>
+                        <div class="ad-kpi-value"><span id="pmKpiPerms">0</span><span class="ad-kpi-unit">项</span></div>
+                        <p class="ad-kpi-foot">菜单页面与操作权限的叶子节点数量</p>
+                      </article>
+                      <article class="ad-kpi">
+                        <div class="ad-kpi-top">
+                          <span class="ad-kpi-label">当前角色已授权</span>
+                          <span class="ad-kpi-icon"><i class="layui-icon layui-icon-ok-circle" aria-hidden="true"></i></span>
+                        </div>
+                        <div class="ad-kpi-value"><span id="pmKpiChecked">0</span><span class="ad-kpi-unit">项</span></div>
+                        <p class="ad-kpi-foot">随权限树勾选实时变化，保存后写入角色</p>
+                      </article>
+                      <article class="ad-kpi">
+                        <div class="ad-kpi-top">
+                          <span class="ad-kpi-label">当前角色成员</span>
+                          <span class="ad-kpi-icon"><i class="layui-icon layui-icon-username" aria-hidden="true"></i></span>
+                        </div>
+                        <div class="ad-kpi-value"><span id="pmKpiMembers">0</span><span class="ad-kpi-unit">位</span></div>
+                        <p class="ad-kpi-foot">已绑定该角色的管理员账号数量</p>
+                      </article>
+                    </div>
+
+                    <div class="pm-layout">
+                      <aside class="pm-side" aria-label="角色列表">
+                        <section class="pm-role-panel">
+                          <div class="pm-role-head">
+                            <h3 class="ad-crud-title">角色列表</h3>
+                            <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" id="pmAddRoleBtn"><i class="layui-icon layui-icon-addition" aria-hidden="true"></i> 新增角色</button>
+                          </div>
+                          <div class="pm-role-search">
+                            <input type="text" id="pmRoleSearch" class="layui-input" maxlength="20" placeholder="搜索角色名称 / 编码" aria-label="搜索角色" autocomplete="off">
+                          </div>
+                          <div id="pmRoleList" class="pm-role-list" role="tablist" aria-label="角色列表"></div>
+                        </section>
+                      </aside>
+
+                      <div class="pm-main">
+                        <section class="pm-panel" aria-label="权限配置">
+                          <div class="pm-panel-head">
+                            <div>
+                              <div class="pm-panel-title-row">
+                                <h3 class="pm-panel-title" id="pmRoleTitle">—</h3>
+                                <span class="pm-panel-code" id="pmRoleCode"></span>
+                                <span class="ad-tag ad-tag-violet" id="pmRoleBuiltinTag">内置角色</span>
+                                <span class="ad-tag ad-tag-warning" id="pmDirtyTag" hidden>未保存</span>
+                              </div>
+                              <p class="pm-panel-desc" id="pmRoleDesc"></p>
+                            </div>
+                            <div class="pm-panel-tools">
+                              <button type="button" class="layui-btn layui-btn-sm" id="pmAddPermBtn"><i class="layui-icon layui-icon-addition" aria-hidden="true"></i> 新增权限</button>
+                              <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" id="pmExpandAll">展开全部</button>
+                              <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" id="pmCollapseAll">收起全部</button>
+                            </div>
+                          </div>
+                          <div class="pm-tree-toolbar">
+                            <span class="pm-tree-count">已选权限 <strong id="pmTreeCount">0</strong> / <span id="pmTreeTotal">0</span> 项</span>
+                            <div class="pm-tree-actions">
+                              <button type="button" class="layui-btn layui-btn-primary layui-btn-xs" id="pmCheckAll">全选</button>
+                              <button type="button" class="layui-btn layui-btn-primary layui-btn-xs" id="pmClearAll">清空</button>
+                            </div>
+                          </div>
+                          <div class="pm-tree-wrap">
+                            <div id="pmTree" aria-label="权限树"></div>
+                          </div>
+                          <div class="pm-panel-foot">
+                            <div class="pm-foot-state" id="pmFootState">
+                              <span class="ad-dot" aria-hidden="true"></span>
+                              <span id="pmSaveState">已保存</span>
+                            </div>
+                            <div class="pm-actions">
+                              <button type="button" class="layui-btn layui-btn-primary" id="pmResetBtn">重置更改</button>
+                              <button type="button" class="layui-btn" id="pmSaveBtn"><i class="layui-icon layui-icon-ok" aria-hidden="true"></i> 保存权限分配</button>
+                            </div>
+                          </div>
+                        </section>
+
+                        <div class="pm-grid-2">
+                          <section class="pm-card" aria-label="数据范围">
+                            <h3 class="pm-card-title">数据范围</h3>
+                            <p class="pm-card-desc">控制该角色成员可以访问哪些部门或本人的业务数据；选择「自定义部门」时至少勾选 1 个部门后才能保存。</p>
+                            <div class="pm-scope-grid" role="radiogroup" aria-label="数据范围" id="pmScopeGrid"></div>
+                            <div class="pm-dept-pick" id="pmDeptPick" hidden>
+                              <p class="ad-label">可访问部门 <span class="ad-required">*</span></p>
+                              <div class="pm-dept-list" id="pmDeptList"></div>
+                            </div>
+                            <p class="ad-field-error" id="pmScopeError" hidden></p>
+                          </section>
+
+                          <section class="pm-card" aria-label="角色成员">
+                            <h3 class="pm-card-title">角色成员</h3>
+                            <p class="pm-card-desc">已绑定该角色的管理员账号（演示数据，与「管理员管理」示例保持同名，实际绑定关系由接口返回）。</p>
+                            <div class="pm-member-list" id="pmMemberList"></div>
+                            <p class="pm-member-foot">
+                              <span>成员绑定关系在管理员管理中维护</span>
+                              <a class="ad-link" href="admin-management.html">去管理员管理 →</a>
+                            </p>
+                          </section>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="ad-doc-section" id="pm-api-sec">
+                <div class="ad-doc-section-head">
+                  <h2>实战要点与 API 速查</h2>
+                  <p class="ad-doc-section-desc">页面专属 CSS / JS 均写在本 HTML 内；权限树使用 Layui 2.13.9 原生 <code>tree</code> 模块，角色与权限数据保存在内存中，接入真实项目时改为接口读写即可。</p>
+                </div>
+                <div class="ad-api-wrap">
+                  <table class="ad-api-table">
+                    <thead>
+                      <tr><th>能力</th><th>关键调用</th><th>说明</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>角色列表与未保存拦截</td>
+                        <td>角色快照对比 + <code>layer.confirm</code></td>
+                        <td>草稿 <code>draft</code> 与角色已保存字段比较得出 dirty 状态；有未保存更改时切换角色会先确认，重置按钮可还原为上次保存的配置。</td>
+                      </tr>
+                      <tr>
+                        <td>权限树渲染与回显</td>
+                        <td><code>tree.render({ elem: '#pmTree', id: 'pmTree', showCheckbox: true, data })</code></td>
+                        <td>递归复制权限模板，只给叶子节点标记 <code>checked</code>，由 Layui tree 反推父级勾选状态；切换角色时重新渲染以清空上一次勾选。</td>
+                      </tr>
+                      <tr>
+                        <td>父子级联与叶子权限</td>
+                        <td><code>oncheck</code> + <code>tree.getChecked('pmTree')</code></td>
+                        <td>勾选/取消节点后递归收集已勾选的叶子权限 ID；父级节点只用于分组展示与批量勾选，不写入权限集合。</td>
+                      </tr>
+                      <tr>
+                        <td>全选、清空与展开收起</td>
+                        <td>更新草稿后重新渲染 + <code>.layui-tree-spread</code></td>
+                        <td>展开/收起直接切换 Layui tree 的展开类与子容器显示，重新渲染前会记录展开状态，避免全选或切换角色后丢失展开层级。</td>
+                      </tr>
+                      <tr>
+                        <td>数据范围联动</td>
+                        <td><code>input[name="pmScope"]</code> change + 自定义部门复选</td>
+                        <td>四个范围选项控制部门和本人的数据可见性；选择「自定义部门」时展示部门勾选区，未勾选任何部门时阻止保存并聚焦提示。</td>
+                      </tr>
+                      <tr>
+                        <td>新增权限点</td>
+                        <td><code>PERM_TREE.push()</code> / <code>children.push()</code> + <code>rebuildLeafIndex()</code></td>
+                        <td>「新增权限」弹层按上级节点自动判定新增层级（一级模块 / 页面 / 操作权限），校验编码格式与全局唯一；新增后重建叶子索引、展开上级路径，并可勾选同时授予当前角色。</td>
+                      </tr>
+                      <tr>
+                        <td>新增 / 删除角色</td>
+                        <td><code>layer.open</code> + <code>form.render(null, 'pmRoleForm')</code></td>
+                        <td>角色名称与编码做格式、唯一性校验；可复制已有角色的权限与数据范围。内置角色不显示删除按钮，自定义角色删除前需确认。</td>
+                      </tr>
+                      <tr>
+                        <td>SPA 壳层跳转</td>
+                        <td>普通站内链接 + <code>app.js</code> 拦截</td>
+                        <td>「去管理员管理」在直接打开时正常跳转；在 <code>?embed=1</code> 的 SPA iframe 内由壳层捕获并发送 <code>ad:navigate</code> 消息，实现无刷新切换。</td>
+                      </tr>
+                      <tr>
+                        <td>响应式布局</td>
+                        <td><code>@media (max-width: 991px / 767px / 575px)</code></td>
+                        <td>窄屏时角色列表转为横向滚动卡片，权限面板与数据范围/成员卡片依次堆叠为单列，保证 375px 视口无横向溢出。</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="ad-callout">
+                  <i class="layui-icon layui-icon-tips" aria-hidden="true"></i>
+                  <div>真实系统中权限分配必须由服务端校验操作者权限与数据范围，并同步到接口鉴权、菜单动态渲染与审计日志；这里仅用内存数据演示前端交互闭环，刷新页面即可恢复初始状态。</div>
+                </div>
+              </section>
+
+              <footer class="ad-footer" id="pageFooter"></footer>
+            </div>
+
+            <aside class="ad-docs-toc" aria-label="本页目录">
+              <div class="ad-docs-toc-card">
+                <div class="ad-docs-toc-title">本页目录</div>
+                <a href="#pm-practice-sec">角色权限分配完整范式</a>
+                <a href="#pm-api-sec">实战要点与 API 速查</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/layui/layui.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/docs-kit.js"></script>
+  <script>
+(function () {
+  'use strict';
+
+  if (window.DocsKit) {
+    var permissionJs = [
+      "layui.use(['tree', 'form', 'layer'], function () {",
+      "  var $ = layui.$, tree = layui.tree, layer = layui.layer;",
+      "  var roles = loadRoles();",
+      "  var currentRole = null;",
+      "  var draft = { perms: [], scope: 'all', depts: [] };",
+      "",
+      "  // 1. 切换角色：有未保存更改时先用 layer.confirm 拦截",
+      "  function loadRole(role) {",
+      "    if (currentRole && isDirty() && role.id !== currentRole.id) {",
+      "      layer.confirm('当前角色有未保存的权限变更，切换后将放弃这些更改。', {",
+      "        title: '放弃未保存更改', icon: 3",
+      "      }, function (index) { layer.close(index); applyRole(role); });",
+      "      return;",
+      "    }",
+      "    applyRole(role);",
+      "  }",
+      "  function applyRole(role) {",
+      "    currentRole = role;",
+      "    draft = { perms: role.perms.slice(), scope: role.scope, depts: role.depts.slice() };",
+      "    renderTree(); renderScope(); updateDirtyState();",
+      "  }",
+      "",
+      "  // 2. 递归复制权限模板，仅给叶子节点标记 checked",
+      "  function cloneTree(nodes, perms) {",
+      "    return nodes.map(function (node) {",
+      "      var copy = { id: node.id, title: node.title };",
+      "      if (node.children && node.children.length) {",
+      "        copy.spread = !!node.spread;",
+      "        copy.children = cloneTree(node.children, perms);",
+      "      } else if (perms.indexOf(node.id) >= 0) {",
+      "        copy.checked = true;",
+      "      }",
+      "      return copy;",
+      "    });",
+      "  }",
+      "  function renderTree() {",
+      "    tree.render({",
+      "      elem: '#pmTree', id: 'pmTree', showCheckbox: true, showLine: true,",
+      "      data: cloneTree(PERM_TREE, draft.perms),",
+      "      oncheck: function () {",
+      "        var checked = tree.getChecked('pmTree');",
+      "        draft.perms = collectLeafIds(checked);",
+      "        updateDirtyState();",
+      "      }",
+      "    });",
+      "  }",
+      "",
+      "  // 3. 数据范围与保存：dirty 对比、自定义部门校验",
+      "  function saveRole() {",
+      "    if (draft.scope === 'custom' && !draft.depts.length) {",
+      "      $('#pmScopeError').text('请至少勾选 1 个可访问部门').prop('hidden', false);",
+      "      return;",
+      "    }",
+      "    currentRole.perms = draft.perms.slice();",
+      "    currentRole.scope = draft.scope;",
+      "    currentRole.depts = draft.scope === 'custom' ? draft.depts.slice() : [];",
+      "    renderRoleList(); updateDirtyState();",
+      "    layer.msg('角色「' + currentRole.name + '」权限已保存');",
+      "  }",
+      "});"
+    ].join('\n');
+    window.DocsKit.registerJs({ 'permission-allocation': permissionJs });
+  }
+
+  layui.use(['tree', 'form', 'layer'], function () {
+    var $ = layui.$, tree = layui.tree, form = layui.form, layer = layui.layer;
+
+    function esc(value) {
+      return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+    function pad2(n) { return n < 10 ? '0' + n : String(n); }
+    function todayStr() {
+      var d = new Date();
+      return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+    }
+    function nowTimeStr() {
+      var d = new Date();
+      return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+    }
+    function moduleTitle(label) { return '<span class="pm-node-module">' + esc(label) + '</span>'; }
+    function pageTitle(label) { return '<span class="pm-node-page">' + esc(label) + '</span>'; }
+    function leafTitle(label, code) {
+      return '<span class="pm-node-leaf">' + esc(label) + '<span class="pm-node-code">' + esc(code) + '</span></span>';
+    }
+
+    var PERM_TREE = [
+      {
+        id: 'dashboard', title: moduleTitle('工作台'), spread: true, children: [
+          { id: 'dashboard:view', title: leafTitle('数据概览 · 查看', 'dashboard:view') },
+          { id: 'dashboard:todo', title: leafTitle('待办中心 · 查看', 'dashboard:todo') }
+        ]
+      },
+      {
+        id: 'content', title: moduleTitle('内容管理'), spread: true, children: [
+          {
+            id: 'content:work', title: pageTitle('作品管理'), spread: true, children: [
+              { id: 'content:work:view', title: leafTitle('查看作品', 'content:work:view') },
+              { id: 'content:work:create', title: leafTitle('新建作品', 'content:work:create') },
+              { id: 'content:work:edit', title: leafTitle('编辑作品', 'content:work:edit') },
+              { id: 'content:work:delete', title: leafTitle('删除作品', 'content:work:delete') },
+              { id: 'content:work:export', title: leafTitle('导出作品', 'content:work:export') }
+            ]
+          },
+          {
+            id: 'content:review', title: pageTitle('章节审核'), spread: true, children: [
+              { id: 'content:review:view', title: leafTitle('查看章节', 'content:review:view') },
+              { id: 'content:review:audit', title: leafTitle('审核通过', 'content:review:audit') },
+              { id: 'content:review:reject', title: leafTitle('驳回修改', 'content:review:reject') }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'order', title: moduleTitle('订单管理'), children: [
+          {
+            id: 'order:list', title: pageTitle('订单列表'), spread: true, children: [
+              { id: 'order:list:view', title: leafTitle('查看订单', 'order:list:view') },
+              { id: 'order:list:create', title: leafTitle('新建订单', 'order:list:create') },
+              { id: 'order:list:edit', title: leafTitle('编辑订单', 'order:list:edit') },
+              { id: 'order:list:ship', title: leafTitle('订单发货', 'order:list:ship') },
+              { id: 'order:list:export', title: leafTitle('导出订单', 'order:list:export') }
+            ]
+          },
+          {
+            id: 'order:after', title: pageTitle('售后处理'), spread: true, children: [
+              { id: 'order:after:view', title: leafTitle('查看售后', 'order:after:view') },
+              { id: 'order:after:handle', title: leafTitle('处理售后', 'order:after:handle') },
+              { id: 'order:after:close', title: leafTitle('关闭售后', 'order:after:close') }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'user', title: moduleTitle('用户与权限'), children: [
+          {
+            id: 'user:admin', title: pageTitle('管理员管理'), spread: true, children: [
+              { id: 'user:admin:view', title: leafTitle('查看管理员', 'user:admin:view') },
+              { id: 'user:admin:create', title: leafTitle('新增管理员', 'user:admin:create') },
+              { id: 'user:admin:edit', title: leafTitle('编辑管理员', 'user:admin:edit') },
+              { id: 'user:admin:disable', title: leafTitle('停用管理员', 'user:admin:disable') },
+              { id: 'user:admin:assign', title: leafTitle('分配角色', 'user:admin:assign') }
+            ]
+          },
+          {
+            id: 'user:role', title: pageTitle('角色权限'), spread: true, children: [
+              { id: 'user:role:view', title: leafTitle('查看角色权限', 'user:role:view') },
+              { id: 'user:role:edit', title: leafTitle('分配权限', 'user:role:edit') },
+              { id: 'user:role:create', title: leafTitle('新增角色', 'user:role:create') }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'data', title: moduleTitle('数据报表'), children: [
+          {
+            id: 'data:biz', title: pageTitle('经营报表'), spread: true, children: [
+              { id: 'data:biz:view', title: leafTitle('查看报表', 'data:biz:view') },
+              { id: 'data:biz:export', title: leafTitle('导出报表', 'data:biz:export') }
+            ]
+          },
+          {
+            id: 'data:analysis', title: pageTitle('内容分析'), spread: true, children: [
+              { id: 'data:analysis:view', title: leafTitle('查看分析', 'data:analysis:view') },
+              { id: 'data:analysis:export', title: leafTitle('导出分析', 'data:analysis:export') }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'system', title: moduleTitle('系统设置'), children: [
+          {
+            id: 'system:base', title: pageTitle('基础配置'), spread: true, children: [
+              { id: 'system:base:view', title: leafTitle('查看配置', 'system:base:view') },
+              { id: 'system:base:edit', title: leafTitle('修改配置', 'system:base:edit') }
+            ]
+          },
+          {
+            id: 'system:log', title: pageTitle('操作日志'), spread: true, children: [
+              { id: 'system:log:view', title: leafTitle('查看日志', 'system:log:view') },
+              { id: 'system:log:export', title: leafTitle('导出日志', 'system:log:export') }
+            ]
+          }
+        ]
+      }
+    ];
+
+    var ALL_LEAF_IDS = [];
+    var LEAF_SET = {};
+    function rebuildLeafIndex() {
+      ALL_LEAF_IDS = [];
+      LEAF_SET = {};
+      (function collectLeaves(nodes) {
+        (nodes || []).forEach(function (node) {
+          if (node.children && node.children.length) collectLeaves(node.children);
+          else {
+            ALL_LEAF_IDS.push(node.id);
+            LEAF_SET[node.id] = true;
+          }
+        });
+      })(PERM_TREE);
+    }
+    rebuildLeafIndex();
+
+    var DEPARTMENTS = ['内容运营部', '平台技术部', '市场增长部', '客户成功部', '数据策略部'];
+    var SCOPE_LIST = ['all', 'dept_tree', 'self', 'custom'];
+    var SCOPE_META = {
+      all: { title: '全部数据', desc: '可查看与操作全部部门的数据' },
+      dept_tree: { title: '本部门及以下', desc: '按管理员所属部门向下授权' },
+      self: { title: '仅本人', desc: '仅能访问本人创建或负责的数据' },
+      custom: { title: '自定义部门', desc: '手动勾选允许访问的部门' }
+    };
+
+    var ROLE_SEED = [
+      {
+        id: 'super', name: '超级管理员', code: 'super_admin', builtin: true,
+        desc: '内置角色，默认拥有全部菜单与操作权限，用于管理账号、角色与系统配置。',
+        perms: null, scope: 'all', depts: [], members: [{ name: '许澄', dept: '平台技术部' }]
+      },
+      {
+        id: 'ops', name: '运营管理员', code: 'ops_manager', builtin: true,
+        desc: '负责内容运营、订单履约与数据报表查看，可管理作品并处理售后。',
+        perms: [
+          'dashboard:view', 'dashboard:todo',
+          'content:work:view', 'content:work:create', 'content:work:edit', 'content:work:export',
+          'content:review:view', 'content:review:audit', 'content:review:reject',
+          'order:list:view', 'order:list:create', 'order:list:edit', 'order:list:ship', 'order:list:export',
+          'order:after:view', 'order:after:handle',
+          'data:biz:view', 'data:biz:export', 'data:analysis:view'
+        ],
+        scope: 'dept_tree', depts: [],
+        members: [{ name: '沈砚', dept: '内容运营部' }, { name: '周既白', dept: '市场增长部' }, { name: '温如许', dept: '市场增长部' }]
+      },
+      {
+        id: 'editor', name: '内容编辑', code: 'content_editor', builtin: true,
+        desc: '负责作品与章节内容的创建与维护，不能处理订单、售后与系统设置。',
+        perms: ['dashboard:view', 'dashboard:todo', 'content:work:view', 'content:work:create', 'content:work:edit', 'content:review:view', 'data:analysis:view'],
+        scope: 'self', depts: [],
+        members: [{ name: '顾砚秋', dept: '内容运营部' }, { name: '林深', dept: '内容运营部' }, { name: '江屿川', dept: '内容运营部' }]
+      },
+      {
+        id: 'analyst', name: '数据分析', code: 'data_analyst', builtin: true,
+        desc: '查看经营报表与内容分析并导出数据，不具备内容与订单写权限。',
+        perms: ['dashboard:view', 'dashboard:todo', 'content:work:view', 'data:biz:view', 'data:biz:export', 'data:analysis:view', 'data:analysis:export'],
+        scope: 'all', depts: [],
+        members: [{ name: '苏晚晴', dept: '数据策略部' }, { name: '白露生', dept: '数据策略部' }]
+      },
+      {
+        id: 'support', name: '客服专员', code: 'support_agent', builtin: true,
+        desc: '查看订单并处理售后工单，仅可访问客户成功部数据。',
+        perms: ['dashboard:view', 'dashboard:todo', 'order:list:view', 'order:after:view', 'order:after:handle', 'order:after:close'],
+        scope: 'custom', depts: ['客户成功部'],
+        members: [{ name: '陆时雨', dept: '客户成功部' }, { name: '唐知夏', dept: '客户成功部' }, { name: '叶知秋', dept: '客户成功部' }]
+      }
+    ];
+
+    function makeRoles() {
+      return ROLE_SEED.map(function (row) {
+        return {
+          id: row.id, name: row.name, code: row.code, desc: row.desc, builtin: row.builtin,
+          perms: row.perms ? row.perms.slice() : ALL_LEAF_IDS.slice(),
+          scope: row.scope, depts: row.depts.slice(),
+          members: row.members.map(function (m) { return { name: m.name, dept: m.dept }; })
+        };
+      });
+    }
+
+    var roles = makeRoles();
+    var currentRoleId = '';
+    var currentRole = null;
+    var draft = { perms: [], scope: 'all', depts: [] };
+    var expandedMap = null;
+    var addRoleLayerIndex = null;
+    var addRoleLayero = null;
+    var addPermLayerIndex = null;
+    var seq = 0;
+
+    function findRole(id) {
+      for (var i = 0; i < roles.length; i++) {
+        if (roles[i].id === id) return roles[i];
+      }
+      return null;
+    }
+    function savedKey(role) {
+      return JSON.stringify({
+        perms: role.perms.slice().sort(),
+        scope: role.scope,
+        depts: role.scope === 'custom' ? role.depts.slice().sort() : []
+      });
+    }
+    function draftKey() {
+      return JSON.stringify({
+        perms: draft.perms.slice().sort(),
+        scope: draft.scope,
+        depts: draft.scope === 'custom' ? draft.depts.slice().sort() : []
+      });
+    }
+    function isDirty() {
+      return !!currentRole && draftKey() !== savedKey(currentRole);
+    }
+    function setBtnState($btn, disabled) {
+      $btn.prop('disabled', disabled).toggleClass('layui-btn-disabled', disabled);
+    }
+
+    function cloneTree(nodes, perms) {
+      return nodes.map(function (node) {
+        var copy = { id: node.id, title: node.title };
+        if (node.children && node.children.length) {
+          copy.spread = expandedMap ? !!expandedMap[node.id] : !!node.spread;
+          copy.children = cloneTree(node.children, perms);
+        } else if (perms.indexOf(node.id) >= 0) {
+          copy.checked = true;
+        }
+        return copy;
+      });
+    }
+    function captureExpanded() {
+      if (!$('#pmTree .layui-tree-set').length) return;
+      var map = {};
+      $('#pmTree .layui-tree-set.layui-tree-spread').each(function () {
+        map[String($(this).attr('data-id'))] = true;
+      });
+      expandedMap = map;
+    }
+    function renderTree(skipCapture) {
+      if (!skipCapture) captureExpanded();
+      tree.render({
+        elem: '#pmTree', id: 'pmTree', showCheckbox: true, showLine: true,
+        data: cloneTree(PERM_TREE, draft.perms),
+        oncheck: function () {
+          syncDraftFromTree();
+          syncCounters();
+          updateDirtyState();
+        }
+      });
+    }
+    function plainTitle(html) {
+      var div = document.createElement('div');
+      div.innerHTML = html;
+      return div.textContent || '';
+    }
+    function findPermNode(targetId) {
+      var found = null;
+      function walk(nodes, depth, path) {
+        for (var i = 0; i < nodes.length; i++) {
+          var node = nodes[i];
+          var nextPath = path.concat(node.id);
+          if (node.id === targetId) {
+            found = { node: node, depth: depth, path: nextPath };
+            return true;
+          }
+          if (node.children && node.children.length && walk(node.children, depth + 1, nextPath)) return true;
+        }
+        return false;
+      }
+      walk(PERM_TREE, 1, []);
+      return found;
+    }
+    function buildParentOptionsHtml() {
+      var html = '<option value="root">顶级分组（新增一级权限）</option>';
+      function walk(nodes, depth) {
+        (nodes || []).forEach(function (node) {
+          if (depth <= 2) {
+            var label = plainTitle(node.title);
+            html += '<option value="' + esc(node.id) + '">' + esc((depth === 2 ? '　└ ' : '') + label) + '</option>';
+          }
+          if (depth < 2 && node.children && node.children.length) walk(node.children, depth + 1);
+        });
+      }
+      walk(PERM_TREE, 1);
+      return html;
+    }
+    function sanitizeAllPerms() {
+      roles.forEach(function (role) {
+        role.perms = role.perms.filter(function (id) { return !!LEAF_SET[id]; });
+      });
+      draft.perms = draft.perms.filter(function (id) { return !!LEAF_SET[id]; });
+    }
+    function makePermTitle(depth, name, code) {
+      if (depth <= 1) return moduleTitle(name);
+      if (depth === 2) return pageTitle(name);
+      return leafTitle(name, code);
+    }
+    function syncDraftFromTree() {
+      var checked = tree.getChecked('pmTree');
+      var ids = [];
+      (function walk(nodes) {
+        (nodes || []).forEach(function (node) {
+          if (LEAF_SET[node.id]) ids.push(node.id);
+          if (node.children && node.children.length) walk(node.children);
+        });
+      })(checked);
+      draft.perms = ids;
+    }
+    function setTreeExpanded(open) {
+      $('#pmTree .layui-tree-set').each(function () {
+        var $set = $(this);
+        var $pack = $set.children('.layui-tree-pack');
+        if (!$pack.length) return;
+        var $icon = $set.children('.layui-tree-entry').find('.layui-tree-iconClick .layui-icon');
+        if (open) {
+          $set.addClass('layui-tree-spread');
+          $pack.show();
+          $icon.removeClass('layui-icon-addition').addClass('layui-icon-subtraction');
+        } else {
+          $set.removeClass('layui-tree-spread');
+          $pack.hide();
+          $icon.removeClass('layui-icon-subtraction').addClass('layui-icon-addition');
+        }
+      });
+    }
+
+    function syncCounters() {
+      $('#pmKpiRoles').text(roles.length);
+      $('#pmKpiPerms').text(ALL_LEAF_IDS.length);
+      $('#pmKpiChecked').text(draft.perms.length);
+      $('#pmKpiMembers').text(currentRole ? currentRole.members.length : 0);
+      $('#pmTreeCount').text(draft.perms.length);
+      $('#pmTreeTotal').text(ALL_LEAF_IDS.length);
+    }
+    function updateDirtyState() {
+      var dirty = isDirty();
+      $('#pmDirtyTag').prop('hidden', !dirty);
+      $('#pmFootState').toggleClass('is-dirty', dirty);
+      $('#pmSaveState').text(dirty ? '有未保存的权限变更' : '已保存，共 ' + draft.perms.length + ' 项权限');
+      setBtnState($('#pmSaveBtn'), !dirty);
+      setBtnState($('#pmResetBtn'), !dirty);
+      $('#pmRoleList .pm-role-item.is-active .pm-role-dirty').prop('hidden', !dirty);
+    }
+    function renderRoleHeader() {
+      if (!currentRole) return;
+      $('#pmRoleTitle').text(currentRole.name);
+      $('#pmRoleCode').text(currentRole.code);
+      $('#pmRoleDesc').text(currentRole.desc || '暂无角色描述');
+      $('#pmRoleBuiltinTag')
+        .text(currentRole.builtin ? '内置角色' : '自定义角色')
+        .attr('class', 'ad-tag ' + (currentRole.builtin ? 'ad-tag-violet' : 'ad-tag-neutral'));
+    }
+    function renderRoleList() {
+      var keyword = String($('#pmRoleSearch').val() || '').trim().toLowerCase();
+      var html = '';
+      roles.forEach(function (role) {
+        if (keyword && role.name.toLowerCase().indexOf(keyword) < 0 && role.code.toLowerCase().indexOf(keyword) < 0) return;
+        var active = role.id === currentRoleId;
+        var dirty = active && isDirty();
+        html += '<div class="pm-role-item' + (active ? ' is-active' : '') + '" role="tab" tabindex="0" aria-selected="' + (active ? 'true' : 'false') + '" data-role-id="' + esc(role.id) + '">' +
+          '<div class="pm-role-main">' +
+            '<div class="pm-role-name-row">' +
+              '<span class="pm-role-name">' + esc(role.name) + '</span>' +
+              '<span class="ad-tag ad-tag-' + (role.builtin ? 'neutral' : 'primary') + '">' + (role.builtin ? '内置' : '自定义') + '</span>' +
+              '<span class="pm-role-dirty"' + (dirty ? '' : ' hidden') + '>未保存</span>' +
+            '</div>' +
+            '<span class="pm-role-code">' + esc(role.code) + '</span>' +
+            '<div class="pm-role-meta"><span>权限 ' + role.perms.length + '/' + ALL_LEAF_IDS.length + '</span><span>成员 ' + role.members.length + '</span></div>' +
+          '</div>' +
+          (role.builtin ? '' : '<button type="button" class="pm-role-del" aria-label="删除角色 ' + esc(role.name) + '" title="删除自定义角色"><i class="layui-icon layui-icon-delete" aria-hidden="true"></i></button>') +
+        '</div>';
+      });
+      if (!html) html = '<p class="pm-role-empty">没有匹配的角色</p>';
+      $('#pmRoleList').html(html);
+    }
+    function renderMembers() {
+      if (!currentRole || !currentRole.members.length) {
+        $('#pmMemberList').html('<div class="pm-member-empty">暂无绑定管理员，可在「管理员管理」中为该角色分配成员。</div>');
+        return;
+      }
+      var html = '';
+      currentRole.members.forEach(function (member) {
+        html += '<div class="pm-member">' +
+          '<span class="ad-avatar ad-avatar-sm ad-avatar-primary">' + esc(String(member.name).slice(0, 1)) + '</span>' +
+          '<div class="pm-member-main"><strong>' + esc(member.name) + '</strong><span>' + esc(member.dept || '未填写部门') + '</span></div>' +
+        '</div>';
+      });
+      $('#pmMemberList').html(html);
+    }
+    function renderScope() {
+      var html = '';
+      SCOPE_LIST.forEach(function (key) {
+        var meta = SCOPE_META[key];
+        var active = draft.scope === key;
+        html += '<label class="ad-choice ad-choice-block pm-scope-option' + (active ? ' is-checked' : '') + '">' +
+          '<input type="radio" name="pmScope" lay-ignore value="' + key + '"' + (active ? ' checked' : '') + '>' +
+          '<span class="ad-choice-title">' + esc(meta.title) + '</span>' +
+          '<span class="ad-choice-desc">' + esc(meta.desc) + '</span>' +
+        '</label>';
+      });
+      $('#pmScopeGrid').html(html);
+      renderDeptPick();
+    }
+    function renderDeptPick() {
+      var custom = draft.scope === 'custom';
+      $('#pmDeptPick').prop('hidden', !custom);
+      if (!custom) {
+        $('#pmDeptList').empty();
+        return;
+      }
+      var html = DEPARTMENTS.map(function (dept) {
+        var checked = draft.depts.indexOf(dept) >= 0;
+        return '<label><input type="checkbox" value="' + esc(dept) + '"' + (checked ? ' checked' : '') + '>' + esc(dept) + '</label>';
+      }).join('');
+      $('#pmDeptList').html(html);
+    }
+    function loadRole(roleId, force) {
+      var role = findRole(roleId);
+      if (!role) return;
+      if (!force && currentRole && isDirty() && roleId !== currentRole.id) {
+        layer.confirm('当前角色「' + esc(currentRole.name) + '」有未保存的权限变更，切换后将放弃这些更改。', { title: '放弃未保存更改', icon: 3 }, function (index) {
+          layer.close(index);
+          loadRole(roleId, true);
+        });
+        return;
+      }
+      currentRoleId = role.id;
+      currentRole = role;
+      draft = { perms: role.perms.slice(), scope: role.scope, depts: role.depts.slice() };
+      $('#pmScopeError').prop('hidden', true).text('');
+      $('#pmDeptPick').removeClass('is-error');
+      $('#pmDeptList').removeClass('is-error');
+      renderRoleList();
+      renderRoleHeader();
+      renderMembers();
+      renderTree();
+      renderScope();
+      syncCounters();
+      updateDirtyState();
+    }
+    function requestRoleSwitch(roleId) {
+      if (!roleId || roleId === currentRoleId || !findRole(roleId)) return;
+      loadRole(roleId, false);
+    }
+    function saveCurrentRole() {
+      if (!currentRole) return;
+      if (draft.scope === 'custom' && !draft.depts.length) {
+        $('#pmScopeError').text('请至少勾选 1 个可访问部门').prop('hidden', false);
+        $('#pmDeptPick').addClass('is-error');
+        $('#pmDeptList').addClass('is-error');
+        $('#pmDeptList input').first().trigger('focus');
+        return;
+      }
+      var changed = isDirty();
+      currentRole.perms = draft.perms.slice();
+      currentRole.scope = draft.scope;
+      currentRole.depts = draft.scope === 'custom' ? draft.depts.slice() : [];
+      draft.depts = currentRole.depts.slice();
+      syncCounters();
+      renderRoleHeader();
+      renderRoleList();
+      updateDirtyState();
+      if (changed) layer.msg('角色「' + currentRole.name + '」权限已保存');
+    }
+    function resetDraft() {
+      if (!currentRole || !isDirty()) return;
+      draft = { perms: currentRole.perms.slice(), scope: currentRole.scope, depts: currentRole.depts.slice() };
+      $('#pmScopeError').prop('hidden', true).text('');
+      $('#pmDeptPick').removeClass('is-error');
+      $('#pmDeptList').removeClass('is-error');
+      renderTree();
+      renderScope();
+      syncCounters();
+      updateDirtyState();
+      layer.msg('已还原为上次保存的权限配置');
+    }
+    function deleteRole(roleId) {
+      var role = findRole(roleId);
+      if (!role || role.builtin) return;
+      layer.confirm('确定删除自定义角色「' + esc(role.name) + '」？删除后需要重新为成员分配角色。', { title: '删除角色', icon: 3 }, function (index) {
+        layer.close(index);
+        roles = roles.filter(function (item) { return item.id !== roleId; });
+        if (currentRoleId === roleId) {
+          var next = roles.length ? roles[0] : null;
+          currentRole = null;
+          currentRoleId = '';
+          if (next) loadRole(next.id, true);
+        } else {
+          renderRoleList();
+          syncCounters();
+        }
+        layer.msg('角色「' + role.name + '」已删除');
+      });
+    }
+
+    function pmField(name, label, required, control) {
+      return '<div class="ad-field" data-field="' + name + '">' +
+        '<label class="ad-label" for="' + name + '">' + label + (required ? ' <span class="ad-required">*</span>' : '') + '</label>' +
+        control +
+        '<span class="ad-field-error" id="err-' + name + '" hidden></span>' +
+      '</div>';
+    }
+    function addRoleFormHtml() {
+      var templates = roles.map(function (role) {
+        return '<option value="' + esc(role.id) + '">' + esc(role.name) + '（' + role.perms.length + ' 项权限）</option>';
+      }).join('');
+      return '<form class="layui-form pm-modal-form" id="pmRoleForm" lay-filter="pmRoleForm" autocomplete="off" novalidate>' +
+        '<div class="ad-form-errors" id="pmModalErrors" role="alert" tabindex="-1" hidden></div>' +
+        '<div class="ad-form-grid">' +
+          pmField('pmNewName', '角色名称', true, '<input type="text" id="pmNewName" class="layui-input" maxlength="12" placeholder="2–12 个字符，例如：审核专员">') +
+          pmField('pmNewCode', '角色编码', true, '<input type="text" id="pmNewCode" class="layui-input" maxlength="20" placeholder="小写字母开头，如 audit_viewer">') +
+          pmField('pmNewTemplate', '复制权限自', false, '<select id="pmNewTemplate" lay-filter="pmNewTemplate"><option value="">不复制（空白权限）</option>' + templates + '</select>') +
+          pmField('pmNewDesc', '角色描述', false, '<input type="text" id="pmNewDesc" class="layui-input" maxlength="40" placeholder="选填：说明该角色的职责范围">') +
+        '</div>' +
+        '<p class="pm-modal-hint">新角色默认数据范围为「仅本人」，可从已有角色复制权限与数据范围；创建后可在权限树中继续调整并保存。</p>' +
+      '</form>';
+    }
+    function clearAddRoleField(id, layero) {
+      if (!id || !layero) return;
+      var $field = $(layero).find('[data-field="' + id + '"]');
+      if (!$field.length || !$field.hasClass('is-error')) return;
+      $field.removeClass('is-error');
+      $field.find('.ad-field-error').text('').prop('hidden', true);
+      $field.find('#' + id).removeAttr('aria-invalid');
+    }
+    function validateAddRole(layero) {
+      var $form = $(layero).find('#pmRoleForm');
+      var errors = [];
+      $form.find('.ad-field').removeClass('is-error');
+      $form.find('.ad-field-error').text('').prop('hidden', true);
+      $form.find('[aria-invalid]').removeAttr('aria-invalid');
+      $form.find('#pmModalErrors').prop('hidden', true).empty();
+      function fail(name, label, message) {
+        errors.push({ label: label, message: message });
+        var $field = $form.find('[data-field="' + name + '"]');
+        $field.addClass('is-error');
+        $field.find('#err-' + name).text(message).prop('hidden', false);
+        $field.find('#' + name).attr('aria-invalid', 'true');
+      }
+      var name = $.trim($form.find('#pmNewName').val() || '');
+      if (!name) fail('pmNewName', '角色名称', '请输入角色名称');
+      else if (name.length < 2 || name.length > 12) fail('pmNewName', '角色名称', '角色名称长度需为 2–12 个字符');
+      else if (roles.some(function (role) { return role.name === name; })) fail('pmNewName', '角色名称', '该角色名称已存在');
+      var code = $.trim($form.find('#pmNewCode').val() || '');
+      if (!code) fail('pmNewCode', '角色编码', '请输入角色编码');
+      else if (!/^[a-z][a-z0-9_]{2,19}$/.test(code)) fail('pmNewCode', '角色编码', '需以小写字母开头，由 3–20 位小写字母、数字或下划线组成');
+      else if (roles.some(function (role) { return role.code.toLowerCase() === code.toLowerCase(); })) fail('pmNewCode', '角色编码', '该角色编码已存在');
+      var desc = $.trim($form.find('#pmNewDesc').val() || '');
+      if (desc.length > 40) fail('pmNewDesc', '角色描述', '角色描述不能超过 40 个字符');
+      if (!errors.length) return true;
+      var html = '<p class="ad-form-errors-title">请修正以下 ' + errors.length + ' 项后再创建</p><ul>';
+      errors.forEach(function (item) {
+        html += '<li>' + esc(item.label) + '：' + esc(item.message) + '</li>';
+      });
+      $form.find('#pmModalErrors').html(html + '</ul>').prop('hidden', false).trigger('focus');
+      return false;
+    }
+    function makeRoleId() {
+      var id = '';
+      do {
+        id = 'role_' + String(Date.now()).slice(-6) + '_' + (seq++);
+      } while (findRole(id));
+      return id;
+    }
+    function openAddRoleModal() {
+      if (addRoleLayerIndex != null) return;
+      addRoleLayerIndex = layer.open({
+        type: 1, title: '新增角色', skin: 'pm-modal-layer',
+        area: [Math.max(260, Math.min(560, window.innerWidth - 24)) + 'px', 'auto'],
+        shade: 0.35, shadeClose: false, content: addRoleFormHtml(),
+        btn: ['创建角色', '取消'],
+        success: function (layero) {
+          addRoleLayero = layero;
+          form.render(null, 'pmRoleForm');
+          var $form = $(layero).find('#pmRoleForm');
+          $form.on('input', 'input, textarea', function () { clearAddRoleField(this.id, layero); });
+        },
+        yes: function (index, layero) {
+          if (!validateAddRole(layero)) return false;
+          var $form = $(layero).find('#pmRoleForm');
+          var values = {
+            name: $.trim($form.find('#pmNewName').val() || ''),
+            code: $.trim($form.find('#pmNewCode').val() || ''),
+            template: $form.find('#pmNewTemplate').val() || '',
+            desc: $.trim($form.find('#pmNewDesc').val() || '')
+          };
+          var template = values.template ? findRole(values.template) : null;
+          var role = {
+            id: makeRoleId(), name: values.name, code: values.code,
+            desc: values.desc || '自定义角色，可在权限树与数据范围中继续配置。',
+            builtin: false,
+            perms: template ? template.perms.slice() : [],
+            scope: template ? template.scope : 'self',
+            depts: template ? template.depts.slice() : [],
+            members: []
+          };
+          roles.push(role);
+          layer.close(index);
+          renderRoleList();
+          layer.msg('角色「' + role.name + '」已创建');
+          requestRoleSwitch(role.id);
+        },
+        btn2: function (index) { layer.close(index); return false; },
+        end: function () {
+          addRoleLayerIndex = null;
+          addRoleLayero = null;
+        }
+      });
+    }
+
+    function addPermFormHtml() {
+      return '<form class="layui-form pm-modal-form" id="pmPermForm" lay-filter="pmPermForm" autocomplete="off" novalidate>' +
+        '<div class="ad-form-errors" id="pmPermErrors" role="alert" tabindex="-1" hidden></div>' +
+        '<div class="ad-form-grid">' +
+          pmField('pmPermParent', '所属上级', true, '<select id="pmPermParent" lay-filter="pmPermParentSelect">' + buildParentOptionsHtml() + '</select>') +
+          pmField('pmPermName', '权限名称', true, '<input type="text" id="pmPermName" class="layui-input" maxlength="12" placeholder="2–12 个字符，例如：导出对账单">') +
+          pmField('pmPermCode', '权限编码', true, '<input type="text" id="pmPermCode" class="layui-input" maxlength="40" placeholder="如 order:list:export"><span class="ad-field-hint">小写字母开头，可含数字、下划线与英文冒号，全局唯一。</span>') +
+        '</div>' +
+        '<label class="pm-check-line"><input type="checkbox" id="pmPermGrant" checked><span>同时授予当前角色（勾选后需点击「保存权限分配」持久化）</span></label>' +
+        '<p class="pm-modal-hint">按上级节点自动判定层级：顶级分组新增一级模块，一级模块下新增页面，页面下新增操作权限；新增后可继续在权限树中勾选分配。</p>' +
+      '</form>';
+    }
+    function clearAddPermField(id, layero) {
+      if (!id || !layero) return;
+      var $field = $(layero).find('[data-field="' + id + '"]');
+      if (!$field.length || !$field.hasClass('is-error')) return;
+      $field.removeClass('is-error');
+      $field.find('.ad-field-error').text('').prop('hidden', true);
+      $field.find('#' + id).removeAttr('aria-invalid');
+    }
+    function validateAddPerm(layero) {
+      var $form = $(layero).find('#pmPermForm');
+      var errors = [];
+      $form.find('.ad-field').removeClass('is-error');
+      $form.find('.ad-field-error').text('').prop('hidden', true);
+      $form.find('[aria-invalid]').removeAttr('aria-invalid');
+      $form.find('#pmPermErrors').prop('hidden', true).empty();
+      function fail(name, label, message) {
+        errors.push({ label: label, message: message });
+        var $field = $form.find('[data-field="' + name + '"]');
+        $field.addClass('is-error');
+        $field.find('#err-' + name).text(message).prop('hidden', false);
+        $field.find('#' + name).attr('aria-invalid', 'true');
+      }
+      var name = $.trim($form.find('#pmPermName').val() || '');
+      if (!name) fail('pmPermName', '权限名称', '请输入权限名称');
+      else if (name.length < 2 || name.length > 12) fail('pmPermName', '权限名称', '权限名称长度需为 2–12 个字符');
+      var code = $.trim($form.find('#pmPermCode').val() || '');
+      if (!code) fail('pmPermCode', '权限编码', '请输入权限编码');
+      else if (!/^[a-z][a-z0-9_]*(\:[a-z][a-z0-9_]*){0,3}$/.test(code)) fail('pmPermCode', '权限编码', '格式不正确：需以小写字母开头，可含数字、下划线与英文冒号，最多 4 段');
+      else if (findPermNode(code)) fail('pmPermCode', '权限编码', '该权限编码已存在');
+      var parentId = $form.find('#pmPermParent').val() || 'root';
+      if (parentId !== 'root') {
+        var info = findPermNode(parentId);
+        if (!info) fail('pmPermParent', '所属上级', '所选上级节点已不存在，请重新选择');
+        else if (info.depth >= 3) fail('pmPermParent', '所属上级', '只能在模块或页面下新增权限');
+      }
+      if (!errors.length) return true;
+      var html = '<p class="ad-form-errors-title">请修正以下 ' + errors.length + ' 项后再新增</p><ul>';
+      errors.forEach(function (item) {
+        html += '<li>' + esc(item.label) + '：' + esc(item.message) + '</li>';
+      });
+      $form.find('#pmPermErrors').html(html + '</ul>').prop('hidden', false).trigger('focus');
+      return false;
+    }
+    function openAddPermModal() {
+      if (addPermLayerIndex != null) return;
+      addPermLayerIndex = layer.open({
+        type: 1, title: '新增权限', skin: 'pm-modal-layer',
+        area: [Math.max(260, Math.min(560, window.innerWidth - 24)) + 'px', 'auto'],
+        shade: 0.35, shadeClose: false, content: addPermFormHtml(),
+        btn: ['新增权限', '取消'],
+        success: function (layero) {
+          form.render(null, 'pmPermForm');
+          var $form = $(layero).find('#pmPermForm');
+          $form.on('input', 'input', function () { clearAddPermField(this.id, layero); });
+        },
+        yes: function (index, layero) {
+          if (!validateAddPerm(layero)) return false;
+          var $form = $(layero).find('#pmPermForm');
+          var name = $.trim($form.find('#pmPermName').val() || '');
+          var code = $.trim($form.find('#pmPermCode').val() || '');
+          var parentId = $form.find('#pmPermParent').val() || 'root';
+          var grant = $form.find('#pmPermGrant').prop('checked');
+          var parentInfo = parentId === 'root' ? null : findPermNode(parentId);
+          if (parentInfo && parentInfo.depth >= 3) return false;
+          var depth = parentInfo ? parentInfo.depth + 1 : 1;
+          var node = { id: code, title: makePermTitle(depth, name, code) };
+          captureExpanded();
+          if (!expandedMap) expandedMap = {};
+          if (parentInfo) {
+            if (!parentInfo.node.children) parentInfo.node.children = [];
+            parentInfo.node.children.push(node);
+            parentInfo.path.forEach(function (id) { expandedMap[id] = true; });
+          } else {
+            PERM_TREE.push(node);
+            var added = findPermNode(code);
+            if (added) added.path.forEach(function (id) { expandedMap[id] = true; });
+          }
+          rebuildLeafIndex();
+          sanitizeAllPerms();
+          var granted = false;
+          if (grant && LEAF_SET[code]) {
+            if (draft.perms.indexOf(code) < 0) draft.perms.push(code);
+            granted = true;
+          }
+          layer.close(index);
+          renderRoleList();
+          renderRoleHeader();
+          renderTree(true);
+          syncCounters();
+          updateDirtyState();
+          layer.msg('权限「' + name + '」已新增' + (granted ? '，已勾选给当前角色' : ''));
+        },
+        btn2: function (index) { layer.close(index); return false; },
+        end: function () { addPermLayerIndex = null; }
+      });
+    }
+
+    $('#pmRoleList').on('click', '.pm-role-item', function (e) {
+      if ($(e.target).closest('.pm-role-del').length) return;
+      requestRoleSwitch(this.getAttribute('data-role-id'));
+    }).on('keydown', '.pm-role-item', function (e) {
+      if (e.target !== this) return;
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        requestRoleSwitch(this.getAttribute('data-role-id'));
+      }
+    }).on('click', '.pm-role-del', function (e) {
+      e.stopPropagation();
+      deleteRole($(this).closest('.pm-role-item').attr('data-role-id'));
+    });
+    $('#pmRoleSearch').on('input', renderRoleList);
+    $('#pmScopeGrid').on('change', 'input[name="pmScope"]', function () {
+      draft.scope = this.value;
+      $('#pmScopeGrid .pm-scope-option').removeClass('is-checked');
+      $(this).closest('.pm-scope-option').addClass('is-checked');
+      $('#pmScopeError').prop('hidden', true).text('');
+      $('#pmDeptPick').removeClass('is-error');
+      $('#pmDeptList').removeClass('is-error');
+      renderDeptPick();
+      updateDirtyState();
+    });
+    $('#pmDeptList').on('change', 'input[type="checkbox"]', function () {
+      draft.depts = $('#pmDeptList input:checked').map(function () { return this.value; }).get();
+      $('#pmScopeError').prop('hidden', true).text('');
+      $('#pmDeptPick').removeClass('is-error');
+      $('#pmDeptList').removeClass('is-error');
+      updateDirtyState();
+    });
+    $('#pmExpandAll').on('click', function () { setTreeExpanded(true); });
+    $('#pmCollapseAll').on('click', function () { setTreeExpanded(false); });
+    $('#pmCheckAll').on('click', function () {
+      draft.perms = ALL_LEAF_IDS.slice();
+      renderTree();
+      syncCounters();
+      updateDirtyState();
+    });
+    $('#pmClearAll').on('click', function () {
+      draft.perms = [];
+      renderTree();
+      syncCounters();
+      updateDirtyState();
+    });
+    $('#pmSaveBtn').on('click', saveCurrentRole);
+    $('#pmResetBtn').on('click', resetDraft);
+    $('#pmAddRoleBtn').on('click', openAddRoleModal);
+    $('#pmAddPermBtn').on('click', openAddPermModal);
+
+    $('#pmTreeTotal').text(ALL_LEAF_IDS.length);
+    loadRole(roles[0].id, true);
+  });
+})();
+  </script>
+</body>
+</html>

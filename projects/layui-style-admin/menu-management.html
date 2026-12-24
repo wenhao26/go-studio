@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>菜单管理 · Layui 2.13.9 组件文档与中台模板</title>
+  <link rel="stylesheet" href="assets/vendor/layui/css/layui.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <link rel="stylesheet" href="assets/css/docs.css">
+  <style>
+    /* 本页专属样式：随页面内联，复用 admin.css 的 --ad-* token 与 .ad-crud-* 组件。 */
+    .mm-kpi-grid{margin-bottom:16px}
+    .mm-kpi-grid .ad-kpi{padding:14px 16px}
+    .mm-kpi-grid .ad-kpi-value{font-size:24px}
+    .mm-kpi-grid .ad-kpi-note{margin-top:6px}
+
+    .mm-toolbar-hint{color:var(--ad-text-3);font-size:12px;line-height:1.5}
+    .mm-table-wrap{padding:14px 20px 16px}
+    .mm-table{border:1px solid var(--ad-divider);border-radius:var(--ad-radius-md);overflow:hidden}
+    .mm-row{display:grid;grid-template-columns:minmax(180px,2fr) 56px minmax(130px,1.25fr) 44px 38px 58px 144px;align-items:center;column-gap:8px;padding:0 12px}
+    .mm-head{min-height:38px;background:var(--ad-surface-muted);color:var(--ad-text-3);font-size:12px;font-weight:500}
+    .mm-node-row{min-height:48px;border-top:1px solid var(--ad-divider);background:var(--ad-surface);color:var(--ad-text-2);font-size:12px;transition:background .15s}
+    .mm-node-row:hover{background:var(--ad-surface-hover)}
+    .mm-cell{min-width:0;padding:6px 0}
+
+    .mm-name-main{display:flex;align-items:center;gap:6px;min-width:0}
+    .mm-indent{display:inline-block;flex:0 0 16px;width:16px;height:1px}
+    .mm-toggle{display:inline-grid;place-items:center;flex:0 0 20px;width:20px;height:20px;padding:0;border:0;border-radius:var(--ad-radius-sm);background:transparent;color:var(--ad-text-3);cursor:pointer}
+    .mm-toggle:hover{background:var(--ad-surface-muted);color:var(--ad-text)}
+    .mm-toggle:focus-visible{outline:2px solid var(--ad-primary-soft-border);outline-offset:1px}
+    .mm-toggle .layui-icon{font-size:12px}
+    .mm-toggle-placeholder{flex:0 0 20px;width:20px}
+    .mm-node-icon{display:inline-grid;place-items:center;flex:0 0 24px;width:24px;height:24px;border-radius:var(--ad-radius-sm);background:var(--ad-primary-soft);color:var(--ad-primary-soft-text);font-size:13px}
+    .mm-node-row.is-disabled .mm-node-icon{background:var(--ad-surface-muted);color:var(--ad-text-disabled)}
+    .mm-name-text{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1 1 auto}
+    .mm-name-line{display:flex;align-items:center;gap:5px;min-width:0}
+    .mm-node-name{overflow:hidden;color:var(--ad-text);font-size:12px;font-weight:600;line-height:1.45;text-overflow:ellipsis;white-space:nowrap}
+    .mm-node-row.is-disabled .mm-node-name{color:var(--ad-text-3);font-weight:500}
+    .mm-node-sub{display:none;margin-top:1px;overflow:hidden;color:var(--ad-text-3);font-size:11px;line-height:1.45;text-overflow:ellipsis;white-space:nowrap}
+    .mm-mobile-tags{display:none;align-items:center;gap:4px;flex-wrap:wrap;margin-top:4px}
+    .mm-hidden-tag{flex-shrink:0;padding:0 5px;font-size:11px;line-height:16px}
+
+    .mm-code-list{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+    .mm-code{display:inline-block;max-width:100%;padding:1px 6px;overflow:hidden;border:1px solid var(--ad-border);border-radius:var(--ad-radius-sm);background:var(--ad-surface-muted);color:var(--ad-text-2);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;line-height:18px;text-overflow:ellipsis;white-space:nowrap}
+    .mm-code.is-perm{border-color:var(--ad-primary-soft-border);background:var(--ad-primary-soft);color:var(--ad-primary-soft-text)}
+    .mm-code-empty{color:var(--ad-text-disabled);font-size:12px}
+    .mm-icon-preview{display:inline-grid;place-items:center;width:26px;height:26px;border:1px solid var(--ad-border);border-radius:var(--ad-radius-sm);background:var(--ad-surface);color:var(--ad-text-2);font-size:14px}
+    .mm-sort-num{color:var(--ad-text-2);font-variant-numeric:tabular-nums}
+    .mm-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .mm-col-actions{min-width:0}
+    .ad-app .mm-action{font-size:12px;white-space:nowrap}
+    .ad-app .mm-action.mm-link-danger{color:var(--ad-danger-fg)}
+    .ad-app .mm-action.mm-link-danger:hover{color:var(--ad-danger-fg)}
+
+    .mm-empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:34px 16px;color:var(--ad-text-3);font-size:13px;text-align:center}
+    .mm-empty .layui-icon{color:var(--ad-text-disabled);font-size:28px}
+    .mm-empty strong{color:var(--ad-text-2);font-size:14px}
+    .mm-empty p{margin:0;font-size:12px;line-height:1.55}
+    .mm-empty .layui-btn{margin-top:4px}
+
+    .mm-modal-form .ad-form-grid{gap:14px 16px}
+    .mm-modal-form .ad-form-errors{margin-bottom:14px}
+    .mm-modal-form .ad-field.is-error .layui-input,
+    .mm-modal-form .ad-field.is-error .layui-textarea,
+    .mm-modal-form .ad-field.is-error .layui-form-select .layui-input{border-color:var(--ad-danger-fg)}
+    .mm-modal-form .ad-field-error{display:block}
+    .mm-modal-form .ad-field-error[hidden]{display:none}
+    .ad-app .mm-modal-layer .layui-layer-content{max-height:calc(100vh - 190px);overflow-y:auto}
+    .mm-modal-hint{margin:12px 0 0;color:var(--ad-text-3);font-size:12px;line-height:1.55}
+    .mm-icon-control{display:flex;align-items:center;gap:8px;min-width:0}
+    .mm-icon-control .layui-form-select{flex:1 1 auto;min-width:0}
+    .mm-icon-live{display:inline-grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border:1px solid var(--ad-border);border-radius:var(--ad-radius-md);background:var(--ad-surface-muted);color:var(--ad-primary-soft-text);font-size:16px}
+    .mm-switch-pair{display:flex;align-items:center;gap:16px;flex-wrap:wrap;min-height:36px}
+    .mm-switch-item{display:inline-flex;align-items:center;gap:6px;color:var(--ad-text-2);font-size:12px;white-space:nowrap}
+    .mm-switch-item .layui-form-switch{margin-top:0}
+
+    @media (max-width:1379px){
+      .mm-row{grid-template-columns:minmax(170px,1.8fr) 56px minmax(136px,1.3fr) 58px 144px}
+      .mm-col-icon,.mm-col-sort{display:none}
+    }
+    @media (max-width:1120px){
+      .mm-row{grid-template-columns:minmax(0,1fr) 56px 58px 144px}
+      .mm-col-code{display:none}
+      .mm-node-sub{display:block}
+    }
+    @media (max-width:767px){
+      .mm-kpi-grid{gap:10px;margin-bottom:12px}
+      .mm-kpi-grid .ad-kpi{padding:12px}
+      .mm-kpi-grid .ad-kpi-value{font-size:21px}
+      .mm-table-wrap{padding:12px 16px 14px}
+    }
+    @media (max-width:680px){
+      .mm-row{grid-template-columns:minmax(0,1fr) 124px}
+      .mm-col-type,.mm-col-status{display:none}
+      .mm-mobile-tags{display:inline-flex}
+      .mm-actions{gap:8px}
+      .mm-node-row{column-gap:8px}
+    }
+    @media (max-width:480px){
+      .mm-head{display:none}
+      .mm-row{grid-template-columns:minmax(0,1fr);row-gap:8px;padding:10px}
+      .mm-indent{flex-basis:10px;width:10px}
+      .mm-col-name{padding-bottom:0}
+      .mm-col-actions{padding-top:8px;border-top:1px dashed var(--ad-divider)}
+      .mm-node-sub{word-break:break-all;white-space:normal}
+    }
+  </style>
+</head>
+<body class="ad-app" data-page="menu-management">
+  <div class="layui-layout layui-layout-admin">
+    <div class="layui-body">
+      <main class="ad-main">
+        <div class="ad-container">
+          <div class="ad-docs-layout">
+            <div class="ad-docs-main">
+              <header class="ad-page-head">
+                <div>
+                  <h1>菜单管理</h1>
+                  <p class="ad-page-desc">菜单与权限点管理实战页：以树形列表展示目录、页面与按钮权限，支持关键词/类型/状态筛选、展开收起、新增子菜单、编辑校验、启停、显隐与递归删除，所有变更实时联动 KPI 与筛选结果。</p>
+                </div>
+                <div class="ad-page-actions">
+                  <a class="layui-btn layui-btn-primary" href="permission-allocation.html">上一节：权限分配管理</a>
+                  <a class="layui-btn" href="index.html">返回快速开始</a>
+                </div>
+              </header>
+
+              <section class="ad-doc-section" id="mm-practice-sec">
+                <div class="ad-doc-section-head">
+                  <h2>菜单管理完整范式</h2>
+                  <p class="ad-doc-section-desc">演示数据存于浏览器内存：试试按关键词/类型/状态筛选菜单、展开或收起层级；点击「新增菜单」或在目录/页面行内点击「子项」添加页面与按钮权限；编辑菜单可调整上级、图标、路由、权限标识、排序与显示状态，删除目录或页面会提示将级联删除的子节点数量。</p>
+                </div>
+
+                <div class="ad-demo" data-demo="menu-management" data-title="菜单管理：树形列表 + 筛选联动 + 新增子菜单 + 编辑校验 + 启停显隐 + 递归删除" data-tags="tree,form,layer,菜单,权限">
+                  <div class="ad-demo-stage-muted">
+                    <div class="ad-kpi-grid mm-kpi-grid" aria-label="菜单管理指标汇总">
+                      <article class="ad-kpi">
+                        <div class="ad-kpi-top">
+                          <span class="ad-kpi-label">菜单节点总数</span>
+                          <span class="ad-kpi-icon"><i class="layui-icon layui-icon-list" aria-hidden="true"></i></span>
+                        </div>
+                        <div class="ad-kpi-value"><span id="mmKpiTotal">0</span><span class="ad-kpi-unit">个</span></div>
+                        <p class="ad-kpi-foot">目录、页面与按钮权限合计</p>
+                      </article>
+                      <article class="ad-kpi">
+                        <div class="ad-kpi-top">
+                          <span class="ad-kpi-label">目录 / 页面</span>
+                          <span class="ad-kpi-icon"><i class="layui-icon layui-icon-template-1" aria-hidden="true"></i></span>
+                        </div>
+                        <div class="ad-kpi-value"><span id="mmKpiPages">0</span><span class="ad-kpi-unit">个</span></div>
+                        <p class="ad-kpi-foot" id="mmKpiPagesFoot">目录 0 · 页面 0</p>
+                      </article>
+                      <article class="ad-kpi">
+                        <div class="ad-kpi-top">
+                          <span class="ad-kpi-label">按钮权限</span>
+                          <span class="ad-kpi-icon"><i class="layui-icon layui-icon-auz" aria-hidden="true"></i></span>
+                        </div>
+                        <div class="ad-kpi-value"><span id="mmKpiButtons">0</span><span class="ad-kpi-unit">项</span></div>
+                        <p class="ad-kpi-foot">挂载在页面下的操作权限点</p>
+                      </article>
+                      <article class="ad-kpi">
+                        <div class="ad-kpi-top">
+                          <span class="ad-kpi-label">已启用</span>
+                          <span class="ad-kpi-icon"><i class="layui-icon layui-icon-ok-circle" aria-hidden="true"></i></span>
+                        </div>
+                        <div class="ad-kpi-value"><span id="mmKpiEnabled">0</span><span class="ad-kpi-unit">个</span></div>
+                        <p class="ad-kpi-foot" id="mmKpiEnabledFoot">停用 0 · 隐藏 0</p>
+                      </article>
+                    </div>
+
+                    <section class="ad-crud-card" aria-label="菜单树列表">
+                      <div class="ad-crud-head">
+                        <div>
+                          <h3 class="ad-crud-title">菜单树列表</h3>
+                          <p class="ad-crud-sub" id="mmDataSub">演示数据存于浏览器内存；按钮类型作为页面下的操作权限点展示</p>
+                        </div>
+                        <div class="ad-crud-actions">
+                          <button type="button" class="layui-btn layui-btn-primary" id="mmExpandAll">展开全部</button>
+                          <button type="button" class="layui-btn layui-btn-primary" id="mmCollapseAll">收起全部</button>
+                          <button type="button" class="layui-btn" id="mmCreateBtn"><i class="layui-icon layui-icon-addition" aria-hidden="true"></i> 新增菜单</button>
+                        </div>
+                      </div>
+
+                      <div class="ad-crud-filter">
+                        <form class="layui-form ad-crud-form" id="mmFilterForm" lay-filter="mmFilterForm" autocomplete="off" aria-label="菜单筛选">
+                          <div class="ad-crud-field">
+                            <label for="mmKeyword">关键词</label>
+                            <input type="text" id="mmKeyword" class="layui-input" maxlength="30" placeholder="菜单名称 / 路由 / 权限标识">
+                          </div>
+                          <div class="ad-crud-field">
+                            <label for="mmType">类型</label>
+                            <select id="mmType" lay-filter="mmType" aria-label="菜单类型">
+                              <option value="">全部类型</option>
+                              <option value="dir">目录</option>
+                              <option value="page">页面</option>
+                              <option value="button">按钮</option>
+                            </select>
+                          </div>
+                          <div class="ad-crud-field">
+                            <label for="mmStatus">状态</label>
+                            <select id="mmStatus" lay-filter="mmStatus" aria-label="菜单状态">
+                              <option value="">全部状态</option>
+                              <option value="on">已启用</option>
+                              <option value="off">已停用</option>
+                              <option value="hidden">已隐藏</option>
+                            </select>
+                          </div>
+                        </form>
+                        <div class="ad-crud-filter-actions">
+                          <button type="button" class="layui-btn" id="mmSearch"><i class="layui-icon layui-icon-search" aria-hidden="true"></i> 查询</button>
+                          <button type="button" class="layui-btn layui-btn-primary" id="mmReset"><i class="layui-icon layui-icon-refresh" aria-hidden="true"></i> 重置</button>
+                        </div>
+                      </div>
+
+                      <div class="ad-crud-bar">
+                        <span class="ad-crud-result" id="mmResultText">共 0 个菜单节点</span>
+                        <span class="mm-toolbar-hint">点击目录/页面左侧箭头展开或收起子节点</span>
+                      </div>
+
+                      <div class="mm-table-wrap">
+                        <div class="mm-table">
+                          <div class="mm-row mm-head" aria-hidden="true">
+                            <div class="mm-cell mm-col-name">菜单名称</div>
+                            <div class="mm-cell mm-col-type">类型</div>
+                            <div class="mm-cell mm-col-code">路由 / 权限标识</div>
+                            <div class="mm-cell mm-col-icon">图标</div>
+                            <div class="mm-cell mm-col-sort">排序</div>
+                            <div class="mm-cell mm-col-status">状态</div>
+                            <div class="mm-cell mm-col-actions">操作</div>
+                          </div>
+                          <div id="mmTreeBody" role="tree" aria-label="菜单树列表"></div>
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </div>
+              </section>
+
+              <section class="ad-doc-section" id="mm-api-sec">
+                <div class="ad-doc-section-head">
+                  <h2>实战要点与 API 速查</h2>
+                  <p class="ad-doc-section-desc">页面专属 CSS / JS 均写在本 HTML 内，复用 <code>admin.css</code> 的 token 与 <code>.ad-crud-*</code> 组件；接入真实项目时把内存菜单树替换为接口返回即可。</p>
+                </div>
+                <div class="ad-api-wrap">
+                  <table class="ad-api-table">
+                    <thead>
+                      <tr><th>能力</th><th>关键调用</th><th>说明</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>树形列表展示</td>
+                        <td><code>flatten(entries, depth)</code> + 递归渲染</td>
+                        <td>目录 / 页面 / 按钮三级节点按层级缩进展示；排序值决定同级顺序，未包含子节点的行显示占位符保持对齐。</td>
+                      </tr>
+                      <tr>
+                        <td>展开与收起</td>
+                        <td><code>expandedMap</code> + 行内 <code>[data-action="toggle"]</code></td>
+                        <td>点击箭头只更新当前节点的展开状态后重绘列表；「展开全部 / 收起全部」遍历整棵菜单树设置展开状态。</td>
+                      </tr>
+                      <tr>
+                        <td>关键词 / 类型 / 状态筛选</td>
+                        <td><code>filterEntries()</code> + <code>matchNode()</code></td>
+                        <td>筛选时保留命中节点的父级路径并自动展开；支持按名称、路由、权限标识模糊匹配，以及启用、停用、隐藏状态筛选。</td>
+                      </tr>
+                      <tr>
+                        <td>新增 / 编辑弹层</td>
+                        <td><code>layer.open</code> + <code>form.render(null, 'mmMenuForm')</code></td>
+                        <td>按菜单类型动态重建上级菜单选项：目录/页面只能挂在顶级或目录下，按钮只能挂在页面下；编辑时排除自身及其子节点，避免形成循环层级。</td>
+                      </tr>
+                      <tr>
+                        <td>唯一性与格式校验</td>
+                        <td>路由正则 + 权限标识正则 + 同级重名校验</td>
+                        <td>路由地址以 <code>/</code> 开头且在目录/页面中唯一；权限标识采用 <code>module:resource[:action]</code> 形式且全局唯一；错误统一汇总到顶部摘要并聚焦首个问题。</td>
+                      </tr>
+                      <tr>
+                        <td>启用 / 停用</td>
+                        <td><code>toggleStatus(id)</code> + 重算 KPI</td>
+                        <td>行内操作可在启用与停用之间切换，节点名称、图标与状态标签同步置灰；停用节点仍保留在列表中便于重新启用。</td>
+                      </tr>
+                      <tr>
+                        <td>递归删除</td>
+                        <td><code>collectSubtree(node)</code> + <code>layer.confirm</code></td>
+                        <td>删除前统计并提示将同时删除的子节点数量，确认后从父节点数组中移除该节点及其全部后代，并刷新统计与筛选结果。</td>
+                      </tr>
+                      <tr>
+                        <td>响应式布局与空态</td>
+                        <td>CSS Grid 列隐藏 + 媒体查询</td>
+                        <td>窄屏依次隐藏图标、排序、路由列并在菜单名称下方展示编码摘要；小屏将类型/状态标签内联到名称区，375px 下操作区换行展示，无横向溢出。</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="ad-callout">
+                  <i class="layui-icon layui-icon-tips" aria-hidden="true"></i>
+                  <div>真实系统中菜单的新增、编辑、停用、显隐与删除必须由服务端校验操作者权限与路由唯一性，并同步更新路由表、菜单缓存与审计日志；这里用内存菜单树演示前端交互闭环，刷新页面即可恢复初始状态。</div>
+                </div>
+              </section>
+
+              <footer class="ad-footer" id="pageFooter"></footer>
+            </div>
+
+            <aside class="ad-docs-toc" aria-label="本页目录">
+              <div class="ad-docs-toc-card">
+                <div class="ad-docs-toc-title">本页目录</div>
+                <a href="#mm-practice-sec">菜单管理完整范式</a>
+                <a href="#mm-api-sec">实战要点与 API 速查</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/layui/layui.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/docs-kit.js"></script>
+  <script>
+(function () {
+  'use strict';
+
+  if (window.DocsKit) {
+    var menuJs = [
+      "layui.use(['form', 'layer'], function () {",
+      "  var $ = layui.$, form = layui.form, layer = layui.layer;",
+      "  var menuTree = loadMenus();",
+      "  var expandedMap = { dashboard: true, content: true };",
+      "",
+      "  // 1. 递归展开：仅渲染命中筛选的节点及祖先路径",
+      "  function flatten(entries, depth, rows) {",
+      "    entries.forEach(function (entry) {",
+      "      rows.push({ node: entry.node, depth: depth, hasChildren: entry.children.length > 0 });",
+      "      if (entry.children.length && expandedMap[entry.node.id]) flatten(entry.children, depth + 1, rows);",
+      "    });",
+      "  }",
+      "",
+      "  // 2. 关键词 / 类型 / 状态筛选：命中子节点时保留父级路径",
+      "  function filterEntries(nodes, filters) {",
+      "    return nodes.reduce(function (acc, node) {",
+      "      var children = filterEntries(node.children || [], filters);",
+      "      if (matches(node, filters) || children.length) acc.push({ node: node, children: children });",
+      "      return acc;",
+      "    }, []);",
+      "  }",
+      "",
+      "  // 3. 新增 / 编辑弹层：校验唯一路由与权限标识，禁止选择自身或子节点作为上级",
+      "  layer.open({ type: 1, title: '新增菜单', content: formHtml(), btn: ['创建菜单', '取消'], success: function (layero) {",
+      "    form.render(null, 'mmMenuForm');",
+      "    form.on('select(mmMenuTypeSel)', function (data) { syncParentSelect(layero, data.value); });",
+      "  }, yes: function (index, layero) {",
+      "    if (!validateMenuForm(layero)) return false;",
+      "    saveMenu(layero); layer.close(index); render();",
+      "  } });",
+      "",
+      "  // 4. 递归删除：layer.confirm 提示将级联删除的子节点数量",
+      "  layer.confirm('将同时删除其下 ' + countDescendants(node) + ' 个子节点', { icon: 3 }, function (index) {",
+      "    removeNode(node.id); layer.close(index); render();",
+      "  });",
+      "});"
+    ].join('\n');
+    window.DocsKit.registerJs({ 'menu-management': menuJs });
+  }
+
+  layui.use(['form', 'layer'], function () {
+    var $ = layui.$, form = layui.form, layer = layui.layer;
+
+    function esc(value) {
+      return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+
+    var TYPE_META = {
+      dir: { label: '目录', tone: 'primary' },
+      page: { label: '页面', tone: 'success' },
+      button: { label: '按钮', tone: 'warning' }
+    };
+    var ICON_OPTIONS = [
+      { value: 'layui-icon-home', label: '首页 home' },
+      { value: 'layui-icon-app', label: '应用 app' },
+      { value: 'layui-icon-template-1', label: '模板 template-1' },
+      { value: 'layui-icon-form', label: '表单 form' },
+      { value: 'layui-icon-table', label: '表格 table' },
+      { value: 'layui-icon-chart', label: '图表 chart' },
+      { value: 'layui-icon-list', label: '列表 list' },
+      { value: 'layui-icon-menu-fill', label: '菜单 menu-fill' },
+      { value: 'layui-icon-username', label: '用户 username' },
+      { value: 'layui-icon-auz', label: '权限 auz' },
+      { value: 'layui-icon-set', label: '设置 set' },
+      { value: 'layui-icon-component', label: '组件 component' },
+      { value: 'layui-icon-layer', label: '弹层 layer' },
+      { value: 'layui-icon-transfer', label: '穿梭 transfer' },
+      { value: 'layui-icon-tabs', label: '标签 tabs' },
+      { value: 'layui-icon-tree', label: '树 tree' },
+      { value: 'layui-icon-edit', label: '编辑 edit' },
+      { value: 'layui-icon-addition', label: '新增 addition' },
+      { value: 'layui-icon-delete', label: '删除 delete' },
+      { value: 'layui-icon-search', label: '搜索 search' },
+      { value: 'layui-icon-release', label: '发布 release' },
+      { value: 'layui-icon-read', label: '阅读 read' },
+      { value: 'layui-icon-file', label: '文件 file' },
+      { value: 'layui-icon-time', label: '时间 time' }
+    ];
+    var ICON_MAP = {};
+    ICON_OPTIONS.forEach(function (item) { ICON_MAP[item.value] = item; });
+
+    function dirNode(id, name, icon, path, sort, children, extra) {
+      return $.extend({ id: id, name: name, type: 'dir', icon: icon, path: path, perm: '', sort: sort, status: true, visible: true, children: children || [] }, extra || {});
+    }
+    function pageNode(id, name, icon, path, perm, sort, children, extra) {
+      return $.extend({ id: id, name: name, type: 'page', icon: icon, path: path, perm: perm, sort: sort, status: true, visible: true, children: children || [] }, extra || {});
+    }
+    function buttonNode(id, name, icon, perm, sort, extra) {
+      return $.extend({ id: id, name: name, type: 'button', icon: icon, path: '', perm: perm, sort: sort, status: true, visible: true, children: [] }, extra || {});
+    }
+
+    var MENU_TREE = [
+      dirNode('dashboard', '工作台', 'layui-icon-home', '/dashboard', 10, [
+        pageNode('dashboard-overview', '工作台概览', 'layui-icon-home', '/dashboard/overview', 'dashboard:overview', 10, []),
+        pageNode('dashboard-todo', '待办中心', 'layui-icon-list', '/dashboard/todo', 'dashboard:todo', 20, [])
+      ]),
+      dirNode('content', '内容管理', 'layui-icon-template-1', '/content', 20, [
+        pageNode('content-works', '作品管理', 'layui-icon-form', '/content/works', 'content:works', 10, [
+          buttonNode('content-works-create', '新建作品', 'layui-icon-addition', 'content:works:create', 10),
+          buttonNode('content-works-edit', '编辑作品', 'layui-icon-edit', 'content:works:edit', 20),
+          buttonNode('content-works-offline', '下架作品', 'layui-icon-delete', 'content:works:offline', 30)
+        ]),
+        pageNode('content-review', '章节审核', 'layui-icon-auz', '/content/review', 'content:review', 20, [
+          buttonNode('content-review-approve', '通过审核', 'layui-icon-ok-circle', 'content:review:approve', 10),
+          buttonNode('content-review-reject', '驳回审核', 'layui-icon-delete', 'content:review:reject', 20)
+        ])
+      ]),
+      dirNode('order', '订单中心', 'layui-icon-table', '/order', 30, [
+        pageNode('order-list', '订单列表', 'layui-icon-table', '/order/list', 'order:list', 10, [
+          buttonNode('order-list-view', '查看订单', 'layui-icon-read', 'order:list:view', 10),
+          buttonNode('order-list-export', '导出订单', 'layui-icon-file', 'order:list:export', 20)
+        ]),
+        pageNode('order-refund', '售后退款', 'layui-icon-transfer', '/order/refund', 'order:refund', 20, [
+          buttonNode('order-refund-handle', '处理退款', 'layui-icon-edit', 'order:refund:handle', 10)
+        ], { status: false })
+      ]),
+      dirNode('data', '数据中心', 'layui-icon-chart', '/data', 40, [
+        pageNode('data-analysis', '经营分析', 'layui-icon-chart', '/data/analysis', 'data:analysis', 10, [
+          buttonNode('data-analysis-export', '导出报表', 'layui-icon-file', 'data:analysis:export', 10)
+        ]),
+        pageNode('data-finance', '财务报表', 'layui-icon-table', '/data/finance', 'data:finance', 20, [], { visible: false })
+      ]),
+      dirNode('system', '系统管理', 'layui-icon-set', '/system', 50, [
+        pageNode('system-admin', '管理员管理', 'layui-icon-username', '/system/admin', 'system:admin', 10, [
+          buttonNode('system-admin-create', '新增管理员', 'layui-icon-addition', 'system:admin:create', 10),
+          buttonNode('system-admin-assign', '分配角色', 'layui-icon-auz', 'system:admin:assign', 20)
+        ]),
+        pageNode('system-permission', '角色权限', 'layui-icon-auz', '/system/permission', 'system:permission', 20, [
+          buttonNode('system-permission-edit', '编辑权限', 'layui-icon-edit', 'system:permission:edit', 10)
+        ]),
+        pageNode('system-menu', '菜单管理', 'layui-icon-list', '/system/menu', 'system:menu', 30, [
+          buttonNode('system-menu-create', '新增菜单', 'layui-icon-addition', 'system:menu:create', 10),
+          buttonNode('system-menu-edit', '编辑菜单', 'layui-icon-edit', 'system:menu:edit', 20),
+          buttonNode('system-menu-delete', '删除菜单', 'layui-icon-delete', 'system:menu:delete', 30)
+        ])
+      ])
+    ];
+
+    var filters = { keyword: '', type: '', status: '' };
+    var expandedMap = {};
+    var lastFiltered = [];
+    var modalLayerIndex = null;
+    var editingId = null;
+    var seq = 0;
+
+    function eachNode(nodes, fn) {
+      (nodes || []).forEach(function (node) {
+        fn(node);
+        eachNode(node.children || [], fn);
+      });
+    }
+    function findNode(id) {
+      var found = null;
+      (function walk(nodes, parent, path) {
+        for (var i = 0; i < nodes.length; i++) {
+          var node = nodes[i];
+          var nextPath = path.concat(node.id);
+          if (node.id === id) {
+            found = { node: node, parent: parent || null, siblings: nodes, path: nextPath };
+            return true;
+          }
+          if (node.children && node.children.length && walk(node.children, node, nextPath)) return true;
+        }
+        return false;
+      })(MENU_TREE, null, []);
+      return found;
+    }
+    function collectSubtree(node) {
+      var list = [];
+      (function walk(current) {
+        list.push(current);
+        (current.children || []).forEach(walk);
+      })(node);
+      return list;
+    }
+    function countDescendants(node) {
+      return collectSubtree(node).length - 1;
+    }
+    function sortChildren(node) {
+      return (node.children || []).slice().sort(function (a, b) {
+        return Number(a.sort) - Number(b.sort);
+      });
+    }
+    function makeMenuId() {
+      var id = '';
+      do {
+        id = 'menu_' + String(Date.now()).slice(-6) + '_' + (seq++);
+      } while (findNode(id));
+      return id;
+    }
+
+    function setDefaultExpanded() {
+      expandedMap = {};
+      MENU_TREE.forEach(function (node) {
+        if (node.type === 'dir') expandedMap[node.id] = true;
+      });
+    }
+    function filterActive() {
+      return !!(filters.keyword || filters.type || filters.status);
+    }
+    function matchNode(node) {
+      if (filters.type && node.type !== filters.type) return false;
+      if (filters.status === 'on' && !node.status) return false;
+      if (filters.status === 'off' && node.status) return false;
+      if (filters.status === 'hidden' && (node.visible || node.type === 'button')) return false;
+      if (filters.keyword) {
+        var hay = (node.name + ' ' + (node.path || '') + ' ' + (node.perm || '') + ' ' + node.id).toLowerCase();
+        if (hay.indexOf(filters.keyword) < 0) return false;
+      }
+      return true;
+    }
+    function buildFiltered() {
+      function walk(nodes) {
+        var out = [];
+        sortChildren({ children: nodes }).forEach(function (node) {
+          var kids = walk(node.children || []);
+          if (!filterActive() || matchNode(node) || kids.length) {
+            out.push({ node: node, children: kids });
+          }
+        });
+        return out;
+      }
+      return walk(MENU_TREE);
+    }
+    function expandFiltered(entries) {
+      entries.forEach(function (entry) {
+        if (entry.children.length) {
+          expandedMap[entry.node.id] = true;
+          expandFiltered(entry.children);
+        }
+      });
+    }
+
+    function typeTag(type) {
+      var meta = TYPE_META[type] || TYPE_META.page;
+      return '<span class="ad-tag ad-tag-' + meta.tone + '">' + meta.label + '</span>';
+    }
+    function statusTag(node) {
+      return node.status
+        ? '<span class="ad-tag ad-tag-success">启用</span>'
+        : '<span class="ad-tag ad-tag-neutral">停用</span>';
+    }
+    function codeMarkup(node) {
+      var parts = [];
+      if (node.path) parts.push('<code class="mm-code" title="路由地址：' + esc(node.path) + '">' + esc(node.path) + '</code>');
+      if (node.perm) parts.push('<code class="mm-code is-perm" title="权限标识：' + esc(node.perm) + '">' + esc(node.perm) + '</code>');
+      if (!parts.length) parts.push('<span class="mm-code-empty">—</span>');
+      return '<div class="mm-code-list">' + parts.join('') + '</div>';
+    }
+    function subText(node) {
+      var bits = [];
+      if (node.path) bits.push(node.path);
+      if (node.perm) bits.push(node.perm);
+      return bits.length ? bits.join(' · ') : '无路由 / 权限标识';
+    }
+    function rowHtml(item) {
+      var node = item.node;
+      var hasKids = item.hasChildren;
+      var isOpen = hasKids && !!expandedMap[node.id];
+      var indent = '';
+      for (var i = 1; i < item.depth; i++) indent += '<span class="mm-indent" aria-hidden="true"></span>';
+      var toggle = hasKids
+        ? '<button type="button" class="mm-toggle" data-action="toggle" data-id="' + esc(node.id) + '" aria-label="' + (isOpen ? '收起 ' : '展开 ') + esc(node.name) + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '"><i class="layui-icon ' + (isOpen ? 'layui-icon-down' : 'layui-icon-right') + '" aria-hidden="true"></i></button>'
+        : '<span class="mm-toggle-placeholder" aria-hidden="true"></span>';
+      var hiddenTag = (!node.visible && node.type !== 'button')
+        ? '<span class="ad-tag ad-tag-warning mm-hidden-tag">隐藏</span>'
+        : '';
+      var addAction = node.type === 'button'
+        ? ''
+        : '<button type="button" class="ad-link mm-action" data-action="add" data-id="' + esc(node.id) + '">子项</button>';
+      var actions = addAction +
+        '<button type="button" class="ad-link mm-action" data-action="edit" data-id="' + esc(node.id) + '">编辑</button>' +
+        '<button type="button" class="ad-link mm-action" data-action="toggle-status" data-id="' + esc(node.id) + '">' + (node.status ? '停用' : '启用') + '</button>' +
+        '<button type="button" class="ad-link mm-action mm-link-danger" data-action="delete" data-id="' + esc(node.id) + '">删除</button>';
+      return '<div class="mm-row mm-node-row' + (node.status ? '' : ' is-disabled') + '" role="treeitem" aria-level="' + item.depth + '"' + (hasKids ? ' aria-expanded="' + (isOpen ? 'true' : 'false') + '"' : '') + ' data-id="' + esc(node.id) + '">' +
+        '<div class="mm-cell mm-col-name"><div class="mm-name-main">' + indent + toggle +
+          '<span class="mm-node-icon"><i class="layui-icon ' + esc(node.icon) + '" aria-hidden="true"></i></span>' +
+          '<span class="mm-name-text"><span class="mm-name-line"><span class="mm-node-name">' + esc(node.name) + '</span>' + hiddenTag + '</span>' +
+          '<span class="mm-node-sub">' + esc(TYPE_META[node.type].label) + ' · ' + esc(subText(node)) + '</span>' +
+          '<span class="mm-mobile-tags">' + typeTag(node.type) + statusTag(node) + '</span></span>' +
+        '</div></div>' +
+        '<div class="mm-cell mm-col-type">' + typeTag(node.type) + '</div>' +
+        '<div class="mm-cell mm-col-code">' + codeMarkup(node) + '</div>' +
+        '<div class="mm-cell mm-col-icon"><span class="mm-icon-preview" title="' + esc(node.icon) + '"><i class="layui-icon ' + esc(node.icon) + '" aria-hidden="true"></i></span></div>' +
+        '<div class="mm-cell mm-col-sort"><span class="mm-sort-num">' + esc(node.sort) + '</span></div>' +
+        '<div class="mm-cell mm-col-status">' + statusTag(node) + '</div>' +
+        '<div class="mm-cell mm-col-actions"><div class="mm-actions">' + actions + '</div></div>' +
+      '</div>';
+    }
+
+    function getStats() {
+      var stats = { total: 0, dir: 0, page: 0, button: 0, enabled: 0, disabled: 0, hidden: 0 };
+      eachNode(MENU_TREE, function (node) {
+        stats.total++;
+        if (node.type === 'dir') stats.dir++;
+        else if (node.type === 'page') stats.page++;
+        else stats.button++;
+        if (node.status) stats.enabled++;
+        else stats.disabled++;
+        if (!node.visible && node.type !== 'button') stats.hidden++;
+      });
+      return stats;
+    }
+    function updateStats() {
+      var stats = getStats();
+      $('#mmKpiTotal').text(stats.total);
+      $('#mmKpiPages').text(stats.dir + stats.page);
+      $('#mmKpiPagesFoot').text('目录 ' + stats.dir + ' · 页面 ' + stats.page);
+      $('#mmKpiButtons').text(stats.button);
+      $('#mmKpiEnabled').text(stats.enabled);
+      $('#mmKpiEnabledFoot').text('停用 ' + stats.disabled + ' · 隐藏 ' + stats.hidden);
+      $('#mmDataSub').text('演示数据共 ' + stats.total + ' 个菜单节点，存于浏览器内存；按钮类型作为页面下的操作权限点展示');
+    }
+
+    function render() {
+      var rows = [];
+      (function flatten(entries, depth) {
+        entries.forEach(function (entry) {
+          var hasChildren = entry.children.length > 0;
+          rows.push({ node: entry.node, depth: depth, hasChildren: hasChildren });
+          if (hasChildren && expandedMap[entry.node.id]) flatten(entry.children, depth + 1);
+        });
+      })(lastFiltered, 1);
+      var html = '';
+      rows.forEach(function (item) { html += rowHtml(item); });
+      if (!rows.length) {
+        html = '<div class="mm-empty"><i class="layui-icon layui-icon-search" aria-hidden="true"></i><strong>未找到匹配的菜单节点</strong><p>试试更换关键词，或清空类型 / 状态筛选条件。</p><button type="button" class="layui-btn layui-btn-primary layui-btn-sm" id="mmEmptyReset">清空筛选</button></div>';
+      }
+      $('#mmTreeBody').html(html);
+      updateStats();
+      if (filterActive()) {
+        var matches = 0;
+        (function count(entries) {
+          entries.forEach(function (entry) {
+            if (matchNode(entry.node)) matches++;
+            count(entry.children);
+          });
+        })(lastFiltered);
+        $('#mmResultText').text('筛选匹配 ' + matches + ' 个节点 · 当前显示 ' + rows.length + ' 行');
+      } else {
+        $('#mmResultText').text('共 ' + getStats().total + ' 个菜单节点 · 当前显示 ' + rows.length + ' 行');
+      }
+    }
+    function refreshDataView() {
+      lastFiltered = buildFiltered();
+      if (filterActive()) expandFiltered(lastFiltered);
+      render();
+    }
+    function applyFilters() {
+      filters.keyword = $.trim($('#mmKeyword').val() || '').toLowerCase();
+      filters.type = $('#mmType').val() || '';
+      filters.status = $('#mmStatus').val() || '';
+      lastFiltered = buildFiltered();
+      if (filterActive()) expandFiltered(lastFiltered);
+      render();
+    }
+    function resetFilters() {
+      filters = { keyword: '', type: '', status: '' };
+      $('#mmKeyword').val('');
+      $('#mmType').val('');
+      $('#mmStatus').val('');
+      form.render('select');
+      setDefaultExpanded();
+      lastFiltered = buildFiltered();
+      render();
+    }
+    function clearFilterUi() {
+      filters = { keyword: '', type: '', status: '' };
+      $('#mmKeyword').val('');
+      $('#mmType').val('');
+      $('#mmStatus').val('');
+      form.render('select');
+    }
+
+    function toggleStatus(id) {
+      var info = findNode(id);
+      if (!info) return;
+      info.node.status = !info.node.status;
+      refreshDataView();
+      layer.msg('已' + (info.node.status ? '启用' : '停用') + '菜单「' + info.node.name + '」');
+    }
+    function deleteMenu(id) {
+      var info = findNode(id);
+      if (!info) return;
+      var node = info.node;
+      var childCount = countDescendants(node);
+      var tip = '确定删除菜单「' + esc(node.name) + '」？' + (childCount ? '将同时删除其下 ' + childCount + ' 个子节点，' : '') + '删除后不可恢复。';
+      layer.confirm(tip, { title: '删除菜单', icon: 3 }, function (index) {
+        layer.close(index);
+        var siblings = info.siblings;
+        var pos = siblings.indexOf(node);
+        if (pos >= 0) siblings.splice(pos, 1);
+        collectSubtree(node).forEach(function (item) { delete expandedMap[item.id]; });
+        refreshDataView();
+        layer.msg('菜单「' + node.name + '」已删除');
+      });
+    }
+
+    function buildParentOptionsHtml(type, excludeId, selectedId) {
+      var entries = [];
+      var excluded = {};
+      if (excludeId) {
+        var exInfo = findNode(excludeId);
+        if (exInfo) collectSubtree(exInfo.node).forEach(function (n) { excluded[n.id] = true; });
+      }
+      if (type !== 'button') entries.push({ id: 'root', label: '顶级菜单（无上级）' });
+      (function walk(nodes, depth) {
+        (nodes || []).forEach(function (node) {
+          if (excluded[node.id]) return;
+          var allowed = type === 'button' ? node.type === 'page' : node.type === 'dir';
+          if (allowed) {
+            var prefix = '';
+            for (var i = 1; i < depth; i++) prefix += '　';
+            entries.push({ id: node.id, label: prefix + (depth > 1 ? '└ ' : '') + node.name });
+          }
+          walk(node.children || [], depth + 1);
+        });
+      })(MENU_TREE, 1);
+      var hasSelected = entries.some(function (entry) { return entry.id === selectedId; });
+      var chosen = hasSelected ? selectedId : (entries.length ? entries[0].id : '');
+      if (!entries.length) return '<option value="">暂无可选上级</option>';
+      return entries.map(function (entry) {
+        return '<option value="' + esc(entry.id) + '"' + (entry.id === chosen ? ' selected' : '') + '>' + esc(entry.label) + '</option>';
+      }).join('');
+    }
+    function iconOptionsHtml(selected) {
+      return ICON_OPTIONS.map(function (item) {
+        return '<option value="' + esc(item.value) + '"' + (item.value === selected ? ' selected' : '') + '>' + esc(item.label) + '</option>';
+      }).join('');
+    }
+    function mmField(name, label, required, control) {
+      var labelHtml = name === 'mmStatusField'
+        ? '<div class="ad-label">' + label + '</div>'
+        : '<label class="ad-label" for="' + name + '">' + label + (required ? ' <span class="ad-required">*</span>' : '') + '</label>';
+      return '<div class="ad-field" data-field="' + name + '">' + labelHtml + control +
+        '<span class="ad-field-error" id="err-' + name + '" hidden></span></div>';
+    }
+    function menuFormHtml(mode, info, opts) {
+      var isEdit = mode === 'edit';
+      var node = isEdit ? info.node : null;
+      var type = isEdit ? node.type : (opts.type || 'dir');
+      var parentId = isEdit ? (info.parent ? info.parent.id : 'root') : (opts.parentId || 'root');
+      var name = isEdit ? node.name : '';
+      var icon = isEdit ? node.icon : (type === 'button' ? 'layui-icon-edit' : 'layui-icon-app');
+      var path = isEdit ? node.path : '';
+      var perm = isEdit ? node.perm : '';
+      var sort = isEdit ? node.sort : '10';
+      var status = isEdit ? node.status : true;
+      var visible = isEdit ? node.visible : true;
+      var typeOptions = ['dir', 'page', 'button'].map(function (key) {
+        return '<option value="' + key + '"' + (key === type ? ' selected' : '') + '>' + TYPE_META[key].label + '</option>';
+      }).join('');
+      var parentOptions = buildParentOptionsHtml(type, isEdit ? node.id : null, parentId);
+      var iconOptions = iconOptionsHtml(icon);
+      var hint = isEdit
+        ? '菜单类型创建后不可修改；修改上级时不能选择自身或其子节点；排序值决定同级菜单展示顺序。'
+        : '目录可承载页面或子目录，页面可承载按钮权限；按钮不保存路由地址与显示状态；排序值越小越靠前。';
+      return '<form class="layui-form mm-modal-form" id="mmMenuForm" lay-filter="mmMenuForm" autocomplete="off" novalidate>' +
+        '<div class="ad-form-errors" id="mmModalErrors" role="alert" tabindex="-1" hidden></div>' +
+        '<div class="ad-form-grid">' +
+          mmField('mmMenuParent', '上级菜单', true, '<select id="mmMenuParent" lay-filter="mmMenuParent">' + parentOptions + '</select>') +
+          mmField('mmMenuType', '菜单类型', true, '<select id="mmMenuType" lay-filter="mmMenuTypeSel"' + (isEdit ? ' disabled' : '') + '>' + typeOptions + '</select>') +
+          mmField('mmMenuName', '菜单名称', true, '<input type="text" id="mmMenuName" class="layui-input" maxlength="14" placeholder="2–14 个字符，例如：菜单管理" value="' + esc(name) + '">') +
+          mmField('mmMenuIcon', '菜单图标', true, '<div class="mm-icon-control"><select id="mmMenuIcon" lay-filter="mmMenuIconSel">' + iconOptions + '</select><span class="mm-icon-live" aria-hidden="true"><i class="layui-icon ' + esc(icon) + '" id="mmIconPreview"></i></span></div>') +
+          mmField('mmMenuRoute', '路由地址', false, '<input type="text" id="mmMenuRoute" class="layui-input" maxlength="64" placeholder="/system/menu" value="' + esc(path) + '"><span class="ad-field-hint">目录与页面必填，以 / 开头；按钮无需填写。</span>') +
+          mmField('mmMenuPerm', '权限标识', false, '<input type="text" id="mmMenuPerm" class="layui-input" maxlength="60" placeholder="system:menu:edit" value="' + esc(perm) + '"><span class="ad-field-hint">页面 / 按钮必填，格式 module:resource[:action]，全局唯一。</span>') +
+          mmField('mmMenuSort', '排序值', true, '<input type="text" id="mmMenuSort" class="layui-input" inputmode="numeric" maxlength="3" placeholder="0–999，越小越靠前" value="' + esc(sort) + '">') +
+          mmField('mmStatusField', '状态与显示', false, '<div class="mm-switch-pair"><span class="mm-switch-item"><input type="checkbox" id="mmMenuStatus" lay-skin="switch" lay-text="ON|OFF" lay-filter="mmMenuStatusSel"' + (status ? ' checked' : '') + '><span>启用</span></span><span class="mm-switch-item"><input type="checkbox" id="mmMenuVisible" lay-skin="switch" lay-text="ON|OFF" lay-filter="mmMenuVisibleSel"' + (visible ? ' checked' : '') + '><span>显示</span></span></div>') +
+        '</div>' +
+        '<p class="mm-modal-hint">' + hint + '</p>' +
+      '</form>';
+    }
+    function updateIconPreview(layero, value) {
+      var $preview = $(layero).find('#mmIconPreview');
+      if ($preview.length) $preview.attr('class', 'layui-icon ' + (value || 'layui-icon-app'));
+    }
+    function clearFieldError(fieldId, layero) {
+      if (!fieldId || !layero) return;
+      var $form = $(layero).find('#mmMenuForm');
+      var $field = $form.find('[data-field="' + fieldId + '"]');
+      if (!$field.length) return;
+      if ($field.hasClass('is-error')) {
+        $field.removeClass('is-error');
+        $field.find('.ad-field-error').text('').prop('hidden', true);
+        $field.find('#' + fieldId).removeAttr('aria-invalid');
+      }
+      $form.find('#mmModalErrors').prop('hidden', true).empty();
+    }
+    function syncParentSelect(layero, type) {
+      var $form = $(layero).find('#mmMenuForm');
+      var $parent = $form.find('#mmMenuParent');
+      var current = $parent.val() || 'root';
+      $parent.html(buildParentOptionsHtml(type, editingId, current));
+      var nextVal = $parent.find('option:selected').val();
+      if (nextVal == null) nextVal = $parent.find('option').first().val() || '';
+      $parent.val(nextVal);
+      form.render('select', 'mmMenuForm');
+      updateIconPreview(layero, $form.find('#mmMenuIcon').val());
+    }
+
+    function openMenuModal(mode, options) {
+      if (modalLayerIndex != null) return;
+      var isEdit = mode === 'edit';
+      var info = null;
+      var opts = options || {};
+      if (isEdit) {
+        info = findNode(opts.id);
+        if (!info) return;
+        editingId = info.node.id;
+      } else {
+        editingId = null;
+        var parentInfo = opts.parentId ? findNode(opts.parentId) : null;
+        if (opts.parentId && !parentInfo) return;
+        var defaultType = opts.type || (parentInfo ? (parentInfo.node.type === 'page' ? 'button' : 'page') : 'dir');
+        opts = {
+          parentId: parentInfo ? parentInfo.node.id : 'root',
+          type: defaultType === 'button' && !parentInfo ? 'page' : defaultType
+        };
+      }
+      var editId = editingId;
+      var html = menuFormHtml(mode, info, opts);
+      modalLayerIndex = layer.open({
+        type: 1,
+        title: isEdit ? '编辑菜单' : '新增菜单',
+        skin: 'mm-modal-layer',
+        area: [Math.max(260, Math.min(600, window.innerWidth - 24)) + 'px', 'auto'],
+        shade: 0.35,
+        shadeClose: false,
+        content: html,
+        btn: [isEdit ? '保存' : '创建菜单', '取消'],
+        success: function (layero) {
+          form.render(null, 'mmMenuForm');
+          var $form = $(layero).find('#mmMenuForm');
+          updateIconPreview(layero, $form.find('#mmMenuIcon').val());
+          $form.on('input', 'input, textarea', function () { clearFieldError(this.id, layero); });
+        },
+        yes: function (index, layero) {
+          if (!validateMenuForm(layero, mode, editId)) return false;
+          var data = readMenuForm(layero);
+          layer.close(index);
+          commitMenu(data, mode, editId);
+        },
+        btn2: function (index) { layer.close(index); return false; },
+        end: function () {
+          modalLayerIndex = null;
+          editingId = null;
+        }
+      });
+    }
+    function readMenuForm(layero) {
+      var $form = $(layero).find('#mmMenuForm');
+      var type = $form.find('#mmMenuType').val() || 'dir';
+      var sortRaw = $.trim($form.find('#mmMenuSort').val() || '0');
+      return {
+        type: type,
+        parentId: $form.find('#mmMenuParent').val() || 'root',
+        name: $.trim($form.find('#mmMenuName').val() || ''),
+        icon: $form.find('#mmMenuIcon').val() || 'layui-icon-app',
+        route: type === 'button' ? '' : $.trim($form.find('#mmMenuRoute').val() || ''),
+        perm: type === 'dir' ? '' : $.trim($form.find('#mmMenuPerm').val() || ''),
+        sort: parseInt(sortRaw, 10) || 0,
+        status: $form.find('#mmMenuStatus').prop('checked'),
+        visible: type === 'button' ? true : $form.find('#mmMenuVisible').prop('checked')
+      };
+    }
+    function validateMenuForm(layero, mode, editId) {
+      var $form = $(layero).find('#mmMenuForm');
+      $form.find('.ad-field').removeClass('is-error');
+      $form.find('.ad-field-error').text('').prop('hidden', true);
+      $form.find('[aria-invalid]').removeAttr('aria-invalid');
+      $form.find('#mmModalErrors').prop('hidden', true).empty();
+      var errors = [];
+      function fail(name, label, message) {
+        errors.push({ label: label, message: message });
+        var $field = $form.find('[data-field="' + name + '"]');
+        $field.addClass('is-error');
+        $field.find('#err-' + name).text(message).prop('hidden', false);
+        $field.find('#' + name).attr('aria-invalid', 'true');
+      }
+      var type = $form.find('#mmMenuType').val() || '';
+      var parentVal = $form.find('#mmMenuParent').val() || '';
+      var name = $.trim($form.find('#mmMenuName').val() || '');
+      var icon = $form.find('#mmMenuIcon').val() || '';
+      var route = $.trim($form.find('#mmMenuRoute').val() || '');
+      var perm = $.trim($form.find('#mmMenuPerm').val() || '');
+      var sortRaw = $.trim($form.find('#mmMenuSort').val() || '');
+      if (!TYPE_META[type]) fail('mmMenuType', '菜单类型', '请选择菜单类型');
+      var parentNode = null;
+      if (!parentVal) {
+        fail('mmMenuParent', '上级菜单', type === 'button' ? '按钮权限必须挂在页面下' : '请选择上级菜单');
+      } else if (parentVal !== 'root') {
+        var parentInfo = findNode(parentVal);
+        if (!parentInfo) fail('mmMenuParent', '上级菜单', '所选上级菜单已不存在');
+        else {
+          parentNode = parentInfo.node;
+          if (type === 'button' && parentNode.type !== 'page') fail('mmMenuParent', '上级菜单', '按钮权限只能挂在页面类型下');
+          if ((type === 'dir' || type === 'page') && parentNode.type !== 'dir') fail('mmMenuParent', '上级菜单', '目录或页面只能挂在顶级或目录下');
+          if (editId) {
+            var exInfo = findNode(editId);
+            if (exInfo && collectSubtree(exInfo.node).some(function (item) { return item.id === parentVal; })) {
+              fail('mmMenuParent', '上级菜单', '不能选择自身或其子节点作为上级');
+            }
+          }
+        }
+      } else if (type === 'button') {
+        fail('mmMenuParent', '上级菜单', '按钮权限必须挂在页面下');
+      }
+      if (!name) fail('mmMenuName', '菜单名称', '请输入菜单名称');
+      else if (name.length < 2 || name.length > 14) fail('mmMenuName', '菜单名称', '菜单名称长度需为 2–14 个字符');
+      else {
+        var siblings = parentVal === 'root' ? MENU_TREE : (parentNode ? (parentNode.children || []) : []);
+        var dupName = siblings.some(function (item) { return item.id !== editId && item.name === name; });
+        if (dupName) fail('mmMenuName', '菜单名称', '同一上级下已存在同名菜单');
+      }
+      if (!ICON_MAP[icon]) fail('mmMenuIcon', '菜单图标', '请选择菜单图标');
+      if (type === 'dir' || type === 'page') {
+        if (!route) fail('mmMenuRoute', '路由地址', '目录与页面必须填写路由地址');
+        else if (route.length > 64 || !/^\/[a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_-]+)*$/.test(route)) fail('mmMenuRoute', '路由地址', '路由需以 / 开头，可包含字母、数字、下划线与短横线');
+        else {
+          var usedRoute = null;
+          eachNode(MENU_TREE, function (node) {
+            if (!usedRoute && node.id !== editId && node.type !== 'button' && node.path === route) usedRoute = node;
+          });
+          if (usedRoute) fail('mmMenuRoute', '路由地址', '该路由已被「' + usedRoute.name + '」使用');
+        }
+      }
+      if (type === 'page' || type === 'button') {
+        if (!perm) fail('mmMenuPerm', '权限标识', '页面与按钮必须填写权限标识');
+        else if (perm.length > 60 || !/^[a-z][a-z0-9_]*(?::[a-z][a-z0-9_]*){1,3}$/.test(perm)) fail('mmMenuPerm', '权限标识', '格式需为小写字母开头，可含数字、下划线，用英文冒号分隔 2–4 段');
+        else {
+          var usedPerm = null;
+          eachNode(MENU_TREE, function (node) {
+            if (!usedPerm && node.id !== editId && node.perm === perm) usedPerm = node;
+          });
+          if (usedPerm) fail('mmMenuPerm', '权限标识', '该权限标识已被「' + usedPerm.name + '」使用');
+        }
+      }
+      if (!/^\d{1,3}$/.test(sortRaw)) fail('mmMenuSort', '排序值', '请输入 0–999 的整数（越小越靠前）');
+      if (!errors.length) return true;
+      var html = '<p class="ad-form-errors-title">请修正以下 ' + errors.length + ' 项后再' + (mode === 'edit' ? '保存' : '创建') + '</p><ul>';
+      errors.forEach(function (item) {
+        html += '<li>' + esc(item.label) + '：' + esc(item.message) + '</li>';
+      });
+      $form.find('#mmModalErrors').html(html + '</ul>').prop('hidden', false).trigger('focus');
+      $form.closest('.layui-layer-content').scrollTop(0);
+      return false;
+    }
+    function expandAncestors(parentId) {
+      if (!parentId || parentId === 'root') return;
+      var info = findNode(parentId);
+      if (info) info.path.forEach(function (id) { expandedMap[id] = true; });
+    }
+    function commitMenu(data, mode, editId) {
+      if (mode === 'edit') {
+        var info = findNode(editId);
+        if (!info) return;
+        var node = info.node;
+        var oldParentId = info.parent ? info.parent.id : 'root';
+        if (oldParentId !== data.parentId) {
+          var pos = info.siblings.indexOf(node);
+          if (pos >= 0) info.siblings.splice(pos, 1);
+          if (data.parentId === 'root') {
+            MENU_TREE.push(node);
+          } else {
+            var newParent = findNode(data.parentId);
+            if (!newParent) return;
+            newParent.node.children = newParent.node.children || [];
+            newParent.node.children.push(node);
+          }
+        }
+        node.name = data.name;
+        node.icon = data.icon;
+        node.path = data.route;
+        node.perm = data.perm;
+        node.sort = data.sort;
+        node.status = data.status;
+        node.visible = data.visible;
+        expandAncestors(data.parentId);
+        refreshDataView();
+        layer.msg('菜单「' + data.name + '」已更新');
+        return;
+      }
+      var id = makeMenuId();
+      var created = {
+        id: id, name: data.name, type: data.type, icon: data.icon,
+        path: data.route, perm: data.perm, sort: data.sort,
+        status: data.status, visible: data.visible, children: []
+      };
+      if (data.parentId === 'root') {
+        MENU_TREE.push(created);
+      } else {
+        var pInfo = findNode(data.parentId);
+        if (!pInfo) return;
+        pInfo.node.children = pInfo.node.children || [];
+        pInfo.node.children.push(created);
+      }
+      expandAncestors(data.parentId);
+      clearFilterUi();
+      lastFiltered = buildFiltered();
+      render();
+      layer.msg('菜单「' + data.name + '」已创建');
+    }
+
+    form.on('select(mmMenuTypeSel)', function (data) {
+      var $layer = $('.mm-modal-layer');
+      if (!$layer.length) return;
+      clearFieldError('mmMenuType', $layer);
+      clearFieldError('mmMenuParent', $layer);
+      syncParentSelect($layer, data.value);
+    });
+    form.on('select(mmMenuIconSel)', function (data) {
+      var $layer = $('.mm-modal-layer');
+      if (!$layer.length) return;
+      updateIconPreview($layer, data.value);
+      clearFieldError('mmMenuIcon', $layer);
+    });
+    form.on('select(mmMenuParent)', function () {
+      var $layer = $('.mm-modal-layer');
+      if ($layer.length) clearFieldError('mmMenuParent', $layer);
+    });
+    form.on('select(mmType)', applyFilters);
+    form.on('select(mmStatus)', applyFilters);
+
+    $('#mmFilterForm').on('submit', function (e) {
+      e.preventDefault();
+      applyFilters();
+      return false;
+    });
+    $('#mmSearch').on('click', applyFilters);
+    $('#mmReset').on('click', function () {
+      resetFilters();
+      layer.msg('筛选条件已重置');
+    });
+    $('#mmCreateBtn').on('click', function () { openMenuModal('add', {}); });
+    $('#mmExpandAll').on('click', function () {
+      eachNode(MENU_TREE, function (node) {
+        if (node.children && node.children.length) expandedMap[node.id] = true;
+      });
+      render();
+    });
+    $('#mmCollapseAll').on('click', function () {
+      expandedMap = {};
+      render();
+    });
+    $('#mmTreeBody').on('click', '[data-action]', function () {
+      var action = $(this).attr('data-action');
+      var id = $(this).attr('data-id');
+      if (action === 'toggle') {
+        expandedMap[id] = !expandedMap[id];
+        render();
+      } else if (action === 'add') {
+        openMenuModal('add', { parentId: id });
+      } else if (action === 'edit') {
+        openMenuModal('edit', { id: id });
+      } else if (action === 'toggle-status') {
+        toggleStatus(id);
+      } else if (action === 'delete') {
+        deleteMenu(id);
+      }
+    });
+    $('#mmTreeBody').on('click', '#mmEmptyReset', resetFilters);
+
+    setDefaultExpanded();
+    lastFiltered = buildFiltered();
+    render();
+  });
+})();
+  </script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>快速开始 · Layui 2.13.9 组件文档与中台模板</title>
+  <link rel="stylesheet" href="assets/vendor/layui/css/layui.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <link rel="stylesheet" href="assets/css/docs.css">
+</head>
+<body class="ad-app" data-page="index">
+  <div class="layui-layout layui-layout-admin">
+    <div class="layui-body">
+      <main class="ad-main">
+        <div class="ad-container">
+          <div class="ad-docs-layout">
+            <div class="ad-docs-main">
+              <header class="ad-page-head">
+                <div>
+                  <span class="ad-tag ad-tag-primary">Layui 2.13.9 · 官方组件示例</span>
+                  <h1 class="ad-mt-sm">Layui 中台组件文档与开箱模板</h1>
+                  <p class="ad-page-desc">参考官方文档站结构，用 Layui 官方原始 JS / CSS + 一套重写的 Cobalt Console 样式与中台壳层，提供可直接复制的组件示例、查询表格范式与数据中心排版。</p>
+                </div>
+                <div class="ad-page-actions">
+                  <a class="layui-btn layui-btn-primary" href="layout.html">查看布局与壳层</a>
+                  <a class="layui-btn" href="table.html">打开表格与查询</a>
+                </div>
+              </header>
+
+              <section class="ad-docs-hero" aria-label="文档概览">
+                <div class="ad-docs-hero-main">
+                  <h2>像官方文档一样阅读，像中台系统一样开箱即用</h2>
+                  <p>所有页面均为纯静态 HTML，无需构建；Layui 2.13.9 与 ECharts 5.5.1 均本地化在 <code>assets/vendor/</code>，双击或任意静态 HTTP 服务即可运行。</p>
+                  <div class="ad-doc-row">
+                    <a class="layui-btn" href="form.html">表单集合</a>
+                    <a class="layui-btn layui-btn-primary" href="layer.html">Layer 官方示例</a>
+                  </div>
+                </div>
+                <dl class="ad-docs-hero-stats">
+                  <div><dt>组件页面</dt><dd>17</dd></div>
+                  <div><dt>Layui 版本</dt><dd>2.13.9</dd></div>
+                  <div><dt>外部请求</dt><dd>0</dd></div>
+                </dl>
+              </section>
+
+              <section class="ad-doc-section" id="start">
+                <div class="ad-doc-section-head">
+                  <h2>五步接入新页面</h2>
+                  <p class="ad-doc-section-desc">中台壳层、导航高亮、面包屑与移动端抽屉由 <code>app.js</code> 按 <code>config.js</code> 统一渲染，业务页面只写内容与脚本。</p>
+                </div>
+
+                <div class="ad-doc-steps">
+                  <article class="ad-doc-step">
+                    <span class="ad-doc-step-no">1</span>
+                    <h3>保留静态目录</h3>
+                    <p>复制 <code>assets/vendor</code>、<code>assets/css</code>、<code>assets/js</code>，无需 Node 或打包工具。</p>
+                  </article>
+                  <article class="ad-doc-step">
+                    <span class="ad-doc-step-no">2</span>
+                    <h3>复制页面骨架</h3>
+                    <p>使用 <code>body.ad-app[data-page]</code> 与 <code>.layui-layout-admin</code> 结构，侧栏与顶栏自动注入。</p>
+                  </article>
+                  <article class="ad-doc-step">
+                    <span class="ad-doc-step-no">3</span>
+                    <h3>注册菜单与页面</h3>
+                    <p>在 <code>config.js</code> 的 <code>menu</code> 与 <code>pages</code> 各加一条即可，不改壳层脚本。</p>
+                  </article>
+                  <article class="ad-doc-step">
+                    <span class="ad-doc-step-no">4</span>
+                    <h3>组合组件示例</h3>
+                    <p>从各组件页复制 HTML 到 <code>.ad-container</code>，复制 JS 到 <code>layui.use()</code> 内。</p>
+                  </article>
+                  <article class="ad-doc-step">
+                    <span class="ad-doc-step-no">5</span>
+                    <h3>按需换肤</h3>
+                    <p>只改 <code>admin.css</code> 顶部 <code>:root</code> token 与品牌配置即可整体换肤。</p>
+                  </article>
+                </div>
+
+                <div class="ad-demo" data-demo="page-skeleton" data-title="标准页面最小 HTML 骨架" data-tags="M-01 壳层,纯静态">
+                  <div class="ad-demo-stage">
+                    <div class="ad-callout">
+                      <i class="layui-icon layui-icon-tips" aria-hidden="true"></i>
+                      <div>
+                        <strong>壳层自动注入：</strong>页面仅保留 <code>.layui-layout-admin &gt; .layui-body &gt; .ad-main &gt; .ad-container</code>，按顺序引入 <code>layui.js → config.js → data.js → app.js → 页面脚本</code>。
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="ad-doc-section" id="structure">
+                <div class="ad-doc-section-head">
+                  <h2>文档目录结构</h2>
+                  <p class="ad-doc-section-desc">所有根目录 HTML 均已重写为官方文档式组件页；旧业务模板与临时页已移除。</p>
+                </div>
+                <div class="ad-tpl-grid">
+                  <a class="ad-tpl-card" href="layout.html">
+                    <div class="ad-tpl-card-head"><h3>布局与壳层</h3><span class="ad-tag ad-tag-neutral">layout.html</span></div>
+                    <p>浅色侧栏、多级菜单、顶栏面包屑、响应式容器与移动端抽屉结构。</p>
+                  </a>
+                  <a class="ad-tpl-card" href="elements.html">
+                    <div class="ad-tpl-card-head"><h3>基础元素</h3><span class="ad-tag ad-tag-neutral">elements.html</span></div>
+                    <p>色彩 token、字体阶梯、按钮、状态标签、头像标识、进度条与时间线。</p>
+                  </a>
+                  <a class="ad-tpl-card" href="form.html">
+                    <div class="ad-tpl-card-head"><h3>表单集合</h3><span class="ad-tag ad-tag-neutral">form.html</span></div>
+                    <p>原生表单控件、胶囊/卡片单选、动态成员、无障碍错误摘要与提交弹层。</p>
+                  </a>
+                  <a class="ad-tpl-card" href="form-practice.html">
+                    <div class="ad-tpl-card-head"><h3>表单综合实战业务</h3><span class="ad-tag ad-tag-neutral">form-practice.html</span></div>
+                    <p>联动字段、Layui 复选框组、多选下拉、laydate 日期范围、本地文件上传预览、动态明细、实时摘要、回执弹层与分步向导。</p>
+                  </a>
+                  <a class="ad-tpl-card" href="table.html">
+                    <div class="ad-tpl-card-head"><h3>数据查询与表格</h3><span class="ad-tag ad-tag-neutral">table.html</span></div>
+                    <p>独立多条件查询卡、状态 Tabs 联动、table 分页/复选/批量、空态与静态表。</p>
+                  </a>
+                  <a class="ad-tpl-card" href="table-practice.html">
+                    <div class="ad-tpl-card-head"><h3>表格数据综合实战业务</h3><span class="ad-tag ad-tag-neutral">table-practice.html</span></div>
+                    <p>KPI 汇总、多条件查询、状态 Tabs、分页与批量、行内状态流转、详情抽屉、新建订单、列设置、CSV 导出与空态。</p>
+                  </a>
+                  <a class="ad-tpl-card" href="navigation.html">
+                    <div class="ad-tpl-card-head"><h3>导航与 Tabs</h3><span class="ad-tag ad-tag-neutral">navigation.html</span></div>
+                    <p>layui-nav 导航、Tabs 双皮肤、afterChange 用法与 dropdown 下拉菜单。</p>
+                  </a>
+                  <a class="ad-tpl-card" href="layer.html">
+                    <div class="ad-tpl-card-head"><h3>弹层与反馈</h3><span class="ad-tag ad-tag-neutral">layer.html</span></div>
+                    <p>官方 Layer 示例集合：信息框、页面层、Iframe、加载、Tips、Prompt、Photos。</p>
+                  </a>
+                  <a class="ad-tpl-card" href="transfer.html">
+                    <div class="ad-tpl-card-head"><h3>穿梭框组件</h3><span class="ad-tag ad-tag-neutral">transfer.html</span></div>
+                    <p>transfer 双向穿梭、搜索过滤、禁用项、自定义标题尺寸与 onchange/getData 回显。</p>
+                  </a>
+                  <a class="ad-tpl-card" href="datacenter.html">
+                    <div class="ad-tpl-card-head"><h3>数据中心与图表</h3><span class="ad-tag ad-tag-neutral">datacenter.html</span></div>
+                    <p>概览横幅、KPI 矩阵、ECharts 周期切换、堆叠耗时条与明细汇总表。</p>
+                  </a>
+                  <a class="ad-tpl-card" href="data-report.html">
+                    <div class="ad-tpl-card-head"><h3>数据报表</h3><span class="ad-tag ad-tag-neutral">data-report.html</span></div>
+                    <p>异步加载 KPI 与骨架屏、按需初始化 ECharts 与多序列平滑折线、2,400 条虚拟滚动明细、多维汇总排行与周期/维度缓存。</p>
+                  </a>
+                  <a class="ad-tpl-card" href="admin-management.html">
+                    <div class="ad-tpl-card-head"><h3>管理员管理</h3><span class="ad-tag ad-tag-neutral">admin-management.html</span></div>
+                    <p>管理员 KPI 与筛选、状态 Tabs、分页表格、新增/编辑校验、角色分配、批量启停、详情抽屉与 CSV 导出。</p>
+                  </a>
+                  <a class="ad-tpl-card" href="permission-allocation.html">
+                    <div class="ad-tpl-card-head"><h3>权限分配管理</h3><span class="ad-tag ad-tag-neutral">permission-allocation.html</span></div>
+                    <p>角色列表切换、Layui 权限树勾选与回显、数据范围联动、未保存更改拦截、新增/删除自定义角色。</p>
+                  </a>
+                  <a class="ad-tpl-card" href="menu-management.html">
+                    <div class="ad-tpl-card-head"><h3>菜单管理</h3><span class="ad-tag ad-tag-neutral">menu-management.html</span></div>
+                    <p>树形菜单展示、关键词/类型/状态筛选、新增子菜单、编辑校验、启停显隐与递归删除。</p>
+                  </a>
+                  <a class="ad-tpl-card" href="login.html">
+                    <div class="ad-tpl-card-head"><h3>登录</h3><span class="ad-tag ad-tag-neutral">login.html</span></div>
+                    <p>浅色中台画布 + 品牌陈述与数据条，右侧白底表单卡片，字段内联校验提示与密码可见切换。</p>
+                  </a>
+                  <a class="ad-tpl-card" href="register.html">
+                    <div class="ad-tpl-card-head"><h3>注册</h3><span class="ad-tag ad-tag-neutral">register.html</span></div>
+                    <p>字段内联提示、邮箱验证码倒计时、密码一致性校验与协议确认，延续同一套浅色中台画布与表单卡片。</p>
+                  </a>
+                </div>
+              </section>
+
+              <section class="ad-doc-section" id="assets">
+                <div class="ad-doc-section-head">
+                  <h2>静态资源与约定</h2>
+                  <p class="ad-doc-section-desc">官方 <code>layui.js</code> / <code>layui.css</code> / 字体文件保持原样，所有样式覆盖限定在 <code>.ad-app</code> 作用域内。</p>
+                </div>
+                <div class="ad-api-wrap">
+                  <table class="ad-api-table">
+                    <thead><tr><th>路径</th><th>作用</th><th>说明</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>assets/vendor/layui/</code></td><td>Layui 2.13.9 官方 dist</td><td>原样存放，不修改；含本地 iconfont 字体</td></tr>
+                      <tr><td><code>assets/vendor/echarts/</code></td><td>ECharts 5.5.1</td><td>仅数据中心页引用，缺失时自动降级</td></tr>
+                      <tr><td><code>assets/css/admin.css</code></td><td>主题与壳层</td><td>Token → 基础 → 壳层 → 组件 → Layui 覆盖</td></tr>
+                      <tr><td><code>assets/css/docs.css</code></td><td>文档站版式</td><td>右侧目录、示例容器、代码块与 API 表</td></tr>
+                      <tr><td><code>assets/js/config.js</code></td><td>站点配置</td><td>菜单树、页面标题、面包屑、品牌与用户</td></tr>
+                      <tr><td><code>assets/js/app.js</code></td><td>公共壳层</td><td>渲染侧栏/顶栏/面包屑/抽屉/菜单搜索</td></tr>
+                      <tr><td><code>assets/js/docs-kit.js</code></td><td>示例工具</td><td>示例预览 / HTML / JS 切换与一键复制</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+
+              <footer class="ad-footer" id="pageFooter"></footer>
+            </div>
+
+            <aside class="ad-docs-toc" aria-label="本页目录">
+              <div class="ad-docs-toc-card">
+                <div class="ad-docs-toc-title">本页目录</div>
+                <a href="#start">五步接入新页面</a>
+                <a href="#structure">文档目录结构</a>
+                <a href="#assets">静态资源与约定</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/layui/layui.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/docs-kit.js"></script>
+  <script src="assets/js/pages/index.js"></script>
+</body>
+</html>

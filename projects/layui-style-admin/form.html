@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>表单集合 · Layui 2.13.9 组件文档与中台模板</title>
+  <link rel="stylesheet" href="assets/vendor/layui/css/layui.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <link rel="stylesheet" href="assets/css/docs.css">
+</head>
+<body class="ad-app" data-page="form">
+  <div class="layui-layout layui-layout-admin">
+    <div class="layui-body">
+      <main class="ad-main">
+        <div class="ad-container">
+          <div class="ad-docs-layout">
+            <div class="ad-docs-main">
+          <header class="ad-page-head">
+            <div>
+              <h1>表单集合</h1>
+              <p class="ad-page-desc">原生输入框、下拉、单选、复选与开关，胶囊/卡片选卡，动态增删子项、无障碍错误摘要与白底成功弹层。</p>
+            </div>
+            <div class="ad-page-actions">
+              <a class="layui-btn layui-btn-primary" href="elements.html">上一节：基础元素</a>
+              <a class="layui-btn" href="form-practice.html">下一节：表单综合实战业务</a>
+            </div>
+          </header>
+
+          <section class="ad-doc-section" id="form-basic-sec">
+            <div class="ad-doc-section-head">
+              <h2>表单控件合集（Input / Select / Radio / Checkbox / 日期 / 多选下拉）</h2>
+              <p class="ad-doc-section-desc">覆盖 Layui 原生输入框、密码框、数字框、禁用态、下拉框、单选、复选、开关、文本域，以及 laydate 日期选择与基于 checkboxes 的自定义多选下拉。</p>
+            </div>
+
+            <div class="ad-demo" data-demo="form-basic" data-title="输入框 / 下拉 / 多选下拉 / 日期 / 单选 / 复选 / 开关 / 文本域" data-tags="form,laydate,多选下拉">
+              <div class="ad-demo-stage">
+                <form class="layui-form ad-card" lay-filter="demoBasicForm" autocomplete="off">
+                  <div class="ad-form-grid">
+                    <div class="ad-field">
+                      <label class="ad-label" for="demoBasicInput">文本输入框</label>
+                      <input type="text" id="demoBasicInput" class="layui-input" value="创建创作任务" placeholder="请输入内容">
+                    </div>
+                    <div class="ad-field">
+                      <label class="ad-label" for="demoBasicPassword">密码输入框</label>
+                      <input type="password" id="demoBasicPassword" class="layui-input" value="123456" placeholder="请输入密码">
+                    </div>
+                    <div class="ad-field">
+                      <label class="ad-label" for="demoBasicNumber">数字输入框</label>
+                      <input type="number" id="demoBasicNumber" class="layui-input" value="60" min="1" max="120">
+                    </div>
+                    <div class="ad-field">
+                      <label class="ad-label" for="demoBasicDisabled">禁用状态</label>
+                      <input type="text" id="demoBasicDisabled" class="layui-input" value="只读 / 禁用状态" disabled>
+                    </div>
+                    <div class="ad-field">
+                      <label class="ad-label" for="demoSelectChannel">下拉框（单选）</label>
+                      <select id="demoSelectChannel" lay-filter="demoChannel">
+                        <option value="主站">主站</option>
+                        <option value="悬疑频道">悬疑频道</option>
+                        <option value="合作渠道">合作渠道</option>
+                      </select>
+                    </div>
+                    <div class="ad-field">
+                      <span class="ad-label">下拉框（多选模式 · .ad-multi-select）</span>
+                      <div class="ad-multi-select" id="demoMultiSelect">
+                        <button type="button" class="ad-multi-trigger" id="demoMultiTrigger" aria-haspopup="listbox" aria-expanded="false">
+                          <span class="ad-multi-value" id="demoMultiValue">已选 2 项：都市悬疑、科幻未来</span>
+                          <i class="layui-icon layui-icon-down" aria-hidden="true"></i>
+                        </button>
+                        <div class="ad-multi-panel" id="demoMultiPanel" role="listbox" aria-multiselectable="true" hidden>
+                          <div class="ad-multi-search">
+                            <i class="layui-icon layui-icon-search" aria-hidden="true"></i>
+                            <input type="text" id="demoMultiSearch" class="ad-multi-search-input" placeholder="搜索选项…" aria-label="搜索多选选项">
+                          </div>
+                          <div class="ad-multi-panel-head">
+                            <label class="ad-multi-option ad-multi-all">
+                              <input type="checkbox" lay-ignore id="demoMultiAll">
+                              <span>全选</span>
+                              <span class="ad-multi-count" id="demoMultiCount">2 / 5</span>
+                            </label>
+                          </div>
+                          <div class="ad-multi-options" id="demoMultiOptions">
+                            <label class="ad-multi-option" data-label="都市悬疑"><input type="checkbox" lay-ignore value="都市悬疑" checked> 都市悬疑</label>
+                            <label class="ad-multi-option" data-label="科幻未来"><input type="checkbox" lay-ignore value="科幻未来" checked> 科幻未来</label>
+                            <label class="ad-multi-option" data-label="古言权谋"><input type="checkbox" lay-ignore value="古言权谋"> 古言权谋</label>
+                            <label class="ad-multi-option" data-label="现实情感"><input type="checkbox" lay-ignore value="现实情感"> 现实情感</label>
+                            <label class="ad-multi-option" data-label="仙侠修真"><input type="checkbox" lay-ignore value="仙侠修真"> 仙侠修真</label>
+                          </div>
+                          <p class="ad-multi-empty" id="demoMultiEmpty" hidden>没有匹配的选项</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="ad-field">
+                      <label class="ad-label" for="demoDate">日期选择（laydate）</label>
+                      <input type="text" id="demoDate" class="layui-input" placeholder="请选择日期" readonly>
+                    </div>
+                    <div class="ad-field">
+                      <label class="ad-label" for="demoDateRange">日期范围（laydate range）</label>
+                      <input type="text" id="demoDateRange" class="layui-input" placeholder="开始日期 - 结束日期" readonly>
+                    </div>
+                  </div>
+                  <div class="ad-field ad-mt-md">
+                    <span class="ad-label">单选框（Layui radio）</span>
+                    <div class="ad-doc-row">
+                      <input type="radio" name="demoBasicRadio" value="1" title="选项 A" checked>
+                      <input type="radio" name="demoBasicRadio" value="2" title="选项 B">
+                      <input type="radio" name="demoBasicRadio" value="3" title="选项 C">
+                    </div>
+                  </div>
+                  <div class="ad-field ad-mt-md">
+                    <span class="ad-label">复选框（lay-skin="primary"）</span>
+                    <div class="ad-doc-row">
+                      <input type="checkbox" name="demoBasicCheck" value="a" title="全选当前页" lay-skin="primary">
+                      <input type="checkbox" name="demoBasicCheck" value="b" title="仅看异常" lay-skin="primary">
+                      <input type="checkbox" name="demoBasicCheck" value="c" title="已暂停" lay-skin="primary" checked>
+                    </div>
+                  </div>
+                  <div class="ad-field ad-mt-md">
+                    <label class="ad-label" for="demoBasicTextarea">多行文本域</label>
+                    <textarea id="demoBasicTextarea" class="layui-textarea" rows="2" placeholder="请输入说明文字"></textarea>
+                  </div>
+                  <div class="ad-switch-row ad-mt-md">
+                    <div>
+                      <strong>开关（lay-skin="switch"）</strong>
+                      <p class="ad-field-hint">默认开启，切换时触发 form.on('switch')。</p>
+                    </div>
+                    <input type="checkbox" lay-skin="switch" lay-text="ON|OFF" lay-filter="demoBasicSwitch" checked>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </section>
+
+          <section class="ad-doc-section" id="form-controls-sec">
+            <div class="ad-doc-section-head">
+              <h2>常用控件与扩展选卡（.ad-choice-pill / .ad-choice-block）</h2>
+              <p class="ad-doc-section-desc">保留 Layui 原生 input/select/switch 语义，同时提供适合中台的胶囊单选与带说明的策略卡片。</p>
+            </div>
+
+            <div class="ad-demo" data-demo="form-controls" data-title="网格布局 + 下拉 + 胶囊单选 + 卡片单选 + 开关" data-tags="form,Layui switch">
+              <div class="ad-demo-stage-muted">
+                <form class="layui-form ad-card" lay-filter="demoControlsForm" autocomplete="off">
+                  <div class="ad-form-grid">
+                    <div class="ad-field">
+                      <label class="ad-label" for="demoPublishChannel">发布渠道（下拉单选）</label>
+                      <select id="demoPublishChannel" lay-filter="demoPublishChannel">
+                        <option value="主站">主站</option>
+                        <option value="悬疑频道">悬疑频道</option>
+                        <option value="合作渠道">合作渠道</option>
+                      </select>
+                    </div>
+                    <div class="ad-field">
+                      <label class="ad-label" for="demoRangeNum">章节数（10—120 自动归一化）</label>
+                      <input type="text" id="demoRangeNum" class="layui-input" value="60" inputmode="numeric">
+                      <span class="ad-field-hint">失焦后自动限制在 10 到 120 之间</span>
+                    </div>
+                  </div>
+
+                  <div class="ad-field ad-mt-md">
+                    <span class="ad-label">胶囊单选（.ad-choice-pill）</span>
+                    <div class="ad-choice-pills">
+                      <label class="ad-choice ad-choice-pill"><input type="radio" name="demoGenre" value="都市悬疑" lay-ignore checked><span>都市悬疑</span></label>
+                      <label class="ad-choice ad-choice-pill"><input type="radio" name="demoGenre" value="科幻未来" lay-ignore><span>科幻未来</span></label>
+                      <label class="ad-choice ad-choice-pill"><input type="radio" name="demoGenre" value="古言权谋" lay-ignore><span>古言权谋</span></label>
+                      <label class="ad-choice ad-choice-pill"><input type="radio" name="demoGenre" value="现实情感" lay-ignore><span>现实情感</span></label>
+                    </div>
+                  </div>
+
+                  <div class="ad-field ad-mt-md">
+                    <span class="ad-label">策略单选卡片（.ad-choice-block）</span>
+                    <div class="ad-form-grid">
+                      <label class="ad-choice ad-choice-block is-checked">
+                        <input type="radio" name="demoPolicy" value="manual" lay-ignore checked>
+                        <span class="ad-choice-title">人工确认后发布</span>
+                        <span class="ad-choice-desc">先产出初稿，经人工复核后再进入正式队列。</span>
+                      </label>
+                      <label class="ad-choice ad-choice-block">
+                        <input type="radio" name="demoPolicy" value="auto" lay-ignore>
+                        <span class="ad-choice-title">自动通过并执行</span>
+                        <span class="ad-choice-desc">低于阈值时才转人工介入，适合批量任务。</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="ad-switch-row ad-mt-md">
+                    <div>
+                      <strong>开启异常自动修订</strong>
+                      <p class="ad-field-hint">检测到冲突或指标低于阈值时自动重试一次。</p>
+                    </div>
+                    <input type="checkbox" lay-skin="switch" lay-text="ON|OFF" lay-filter="demoAutoFix" checked>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </section>
+
+          <section class="ad-doc-section" id="form-validation-sec">
+            <div class="ad-doc-section-head">
+              <h2>无障碍校验、动态子项与实时摘要（M-05 + M-06）</h2>
+              <p class="ad-doc-section-desc">清空标题或梗概直接提交可测试顶部 role="alert" 错误摘要与锚点聚焦；填写完整提交将打开白底成功弹层。</p>
+            </div>
+
+            <div class="ad-demo" data-demo="form-validation" data-title="左表单右摘要 + 错误摘要聚焦 + 防重复提交弹层" data-tags="M-05 表单,M-06 弹层,A11y">
+              <div class="ad-demo-stage-muted">
+                <form class="layui-form ad-create-layout" lay-filter="docValidForm" id="docValidForm" autocomplete="off" novalidate>
+                  <div class="ad-create-main">
+                    <div class="ad-form-errors" id="docFormErrors" role="alert" tabindex="-1" hidden></div>
+
+                    <section class="ad-card">
+                      <div class="ad-card-head">
+                        <div class="ad-step-head">
+                          <span class="ad-step-num">01</span>
+                          <div>
+                            <h3 class="ad-card-title">基础信息与字数统计</h3>
+                            <p class="ad-card-desc">带 * 为必填项，失焦或提交时校验。</p>
+                          </div>
+                        </div>
+                        <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" id="docFillSample">填入示例</button>
+                      </div>
+                      <div class="ad-form-grid">
+                        <div class="ad-field" data-field="docTitle">
+                          <label class="ad-label" for="docTitle">项目名称 <span class="ad-required">*</span></label>
+                          <input type="text" id="docTitle" name="docTitle" class="layui-input" value="灯影照夜行" placeholder="例如：灯影照夜行">
+                          <span class="ad-field-error" id="err-docTitle" hidden></span>
+                        </div>
+                        <div class="ad-field" data-field="docOwner">
+                          <label class="ad-label" for="docOwner">负责人</label>
+                          <select id="docOwner" name="docOwner" lay-filter="docOwner">
+                            <option value="沈砚">沈砚 · 悬疑组</option>
+                            <option value="周既白">周既白 · 推理组</option>
+                            <option value="林深">林深 · 科幻组</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="ad-field ad-mt-md" data-field="docBrief">
+                        <div class="ad-label-row">
+                          <label class="ad-label" for="docBrief">核心说明 <span class="ad-required">*</span></label>
+                          <span class="ad-char-count"><span id="docBriefCount">0</span> / 120</span>
+                        </div>
+                        <textarea id="docBrief" name="docBrief" class="layui-textarea" maxlength="120" rows="3" placeholder="请输入 120 字以内的核心说明"></textarea>
+                        <span class="ad-field-error" id="err-docBrief" hidden></span>
+                      </div>
+
+                      <div class="ad-field ad-mt-md">
+                        <div class="ad-label-row">
+                          <span class="ad-label">动态协作成员</span>
+                          <button type="button" class="layui-btn layui-btn-primary layui-btn-xs" id="docAddMember">+ 添加成员</button>
+                        </div>
+                        <div class="ad-character-grid" id="docMemberGrid"></div>
+                      </div>
+                    </section>
+                  </div>
+
+                  <aside class="ad-create-side">
+                    <section class="ad-card">
+                      <div class="ad-card-head">
+                        <div><h3 class="ad-card-title">实时摘要</h3></div>
+                        <span class="ad-tag ad-tag-primary">实时同步</span>
+                      </div>
+                      <div class="ad-summary-box">
+                        <div class="ad-summary-title" id="docSumTitle">《灯影照夜行》</div>
+                        <div class="ad-summary-meta" id="docSumOwner">负责人：沈砚</div>
+                      </div>
+                      <dl class="ad-desc-list ad-mt-md">
+                        <div><dt>说明字数</dt><dd id="docSumLen" class="ad-num">0 / 120</dd></div>
+                        <div><dt>协作成员</dt><dd id="docSumMembers" class="is-strong ad-num">1 人</dd></div>
+                      </dl>
+                      <button type="button" class="layui-btn layui-btn-fluid ad-mt-md" id="docValidSubmit">校验并提交</button>
+                    </section>
+                  </aside>
+                </form>
+              </div>
+            </div>
+          </section>
+
+          <section class="ad-doc-section" id="form-api-sec">
+            <div class="ad-doc-section-head">
+              <h2>表单开发要点速查</h2>
+            </div>
+            <div class="ad-api-wrap">
+              <table class="ad-api-table">
+                <thead>
+                  <tr>
+                    <th>要点</th>
+                    <th>实现方式</th>
+                    <th>说明</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>动态下拉渲染</td>
+                    <td><code>form.render('select')</code></td>
+                    <td>通过 JS <code>append</code> option 后必须重新调用 <code>form.render('select')</code>，否则 Layui 美化下拉不会更新。</td>
+                  </tr>
+                  <tr>
+                    <td>自定义样式单选</td>
+                    <td><code>&lt;input type="radio" lay-ignore&gt;</code> + change 监听切换 <code>.is-checked</code></td>
+                    <td>胶囊或卡片单选使用 <code>lay-ignore</code> 避免 Layui 替换 DOM，再同步父级容器状态类。</td>
+                  </tr>
+                  <tr>
+                    <td>无障碍错误摘要</td>
+                    <td><code>role="alert"</code> + <code>tabindex="-1"</code> + <code>summary.focus()</code></td>
+                    <td>失败字段同步设置 <code>aria-invalid="true"</code> 与 <code>aria-describedby</code>，摘要内链接点击后聚焦字段。</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <footer class="ad-footer" id="pageFooter"></footer>
+            </div>
+
+            <aside class="ad-docs-toc" aria-label="本页目录">
+              <div class="ad-docs-toc-card">
+                <div class="ad-docs-toc-title">本页目录</div>
+                <a href="#form-controls-sec">控件组合与选卡</a>
+                <a href="#form-basic-sec">基础输入 / 复选 / 开关</a>
+                <a href="#form-validation-sec">校验摘要与联动提交</a>
+                <a href="#form-api-sec">表单事件与校验规范</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/layui/layui.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/docs-kit.js"></script>
+  <script src="assets/js/pages/form.js"></script>
+</body>
+</html>

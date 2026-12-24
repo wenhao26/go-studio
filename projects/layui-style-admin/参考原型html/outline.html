@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>大纲审阅 · 墨衡 AI 小说创作中台</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.js"></script>
+</head>
+<body class="h-screen overflow-hidden bg-[#f4f6f8] font-sans text-slate-800 antialiased">
+<div class="flex h-full w-full">
+<aside class="flex h-full w-[244px] shrink-0 flex-col bg-[#0b1220] text-slate-400">
+<a class="flex h-[68px] shrink-0 items-center gap-3 border-b border-white/[0.06] px-5" href="home.html">
+<span class="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-400 text-slate-950 shadow-lg shadow-teal-500/10">
+<iconify-icon class="text-[20px]" icon="lucide:feather"></iconify-icon>
+</span>
+<span class="min-w-0">
+<span class="block text-[15px] font-semibold tracking-wide text-white">墨衡 AI</span>
+<span class="mt-0.5 block text-[9px] font-medium tracking-[0.18em] text-slate-500">NOVEL OPERATIONS</span>
+</span>
+</a>
+<div class="mx-4 mt-5 flex items-center gap-3 rounded-xl border border-white/[0.06] bg-white/[0.04] px-3 py-3">
+<span class="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-400/10 text-[13px] font-semibold text-teal-300">星</span>
+<div class="min-w-0 flex-1">
+<p class="truncate text-[12px] font-medium text-slate-200">星野文学 · 运营中心</p>
+<p class="mt-0.5 text-[10px] text-slate-500">企业版 / 内容运营组</p>
+</div>
+<iconify-icon class="text-[14px] text-slate-500" icon="lucide:chevrons-up-down"></iconify-icon>
+</div>
+<nav class="mt-5 flex-1 overflow-y-auto px-3 pb-5 [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+<p class="px-3 pb-2 text-[10px] font-medium tracking-[0.14em] text-slate-600">总览</p>
+<a class="mb-1 flex items-center gap-3 rounded-lg px-3 py-2.5 text-[13px] transition hover:bg-white/[0.05] hover:text-slate-200" href="home.html">
+<iconify-icon class="text-[18px]" icon="lucide:layout-dashboard"></iconify-icon>
+<span>运营工作台</span>
+</a>
+<p class="px-3 pb-2 pt-5 text-[10px] font-medium tracking-[0.14em] text-slate-600">创作任务</p>
+<a class="mb-1 flex items-center gap-3 rounded-lg px-3 py-2.5 text-[13px] transition hover:bg-white/[0.05] hover:text-slate-200" href="create-task.html">
+<iconify-icon class="text-[18px]" icon="lucide:circle-plus"></iconify-icon>
+<span>创建创作任务</span>
+</a>
+<a class="mb-1 flex items-center gap-3 rounded-lg px-3 py-2.5 text-[13px] transition hover:bg-white/[0.05] hover:text-slate-200" href="task-detail.html">
+<iconify-icon class="text-[18px]" icon="lucide:activity"></iconify-icon>
+<span>运行中任务</span>
+<span class="ml-auto flex items-center gap-1 text-[10px] text-teal-300"><span class="h-1.5 w-1.5 animate-pulse rounded-full bg-teal-400"></span>3</span>
+</a>
+<a class="mb-1 flex items-center gap-3 rounded-lg px-3 py-2.5 text-[13px] transition hover:bg-white/[0.05] hover:text-slate-200" href="tasks.html">
+<iconify-icon class="text-[18px]" icon="lucide:list-filter"></iconify-icon>
+<span>任务管理</span>
+</a>
+<p class="px-3 pb-2 pt-5 text-[10px] font-medium tracking-[0.14em] text-slate-600">内容与质量</p>
+<a class="mb-1 flex items-center gap-3 rounded-lg border border-teal-400/20 bg-teal-400/10 px-3 py-2.5 text-[13px] font-medium text-teal-200" href="outline.html">
+<iconify-icon class="text-[18px]" icon="lucide:git-branch"></iconify-icon>
+<span>大纲审阅</span>
+<span class="ml-auto rounded-md bg-amber-400/10 px-1.5 py-0.5 text-[9px] font-medium text-amber-300">4 待审</span>
+</a>
+<a class="mb-1 flex items-center gap-3 rounded-lg px-3 py-2.5 text-[13px] transition hover:bg-white/[0.05] hover:text-slate-200" href="reports.html">
+<iconify-icon class="text-[18px]" icon="lucide:chart-no-axes-combined"></iconify-icon>
+<span>创作报表</span>
+</a>
+</nav>
+<div class="shrink-0 px-4 pb-4">
+<div class="rounded-xl border border-white/[0.06] bg-white/[0.03] p-3.5">
+<div class="flex items-center justify-between">
+<span class="text-[11px] text-slate-400">本月算力额度</span>
+<span class="text-[10px] text-teal-300">68%</span>
+</div>
+<div class="mt-2.5 h-1.5 overflow-hidden rounded-full bg-white/[0.08]"><div class="h-full w-[68%] rounded-full bg-teal-400"></div></div>
+<p class="mt-2 text-[10px] leading-4 text-slate-500">已消耗 1,280 万 token，剩余约 602 万</p>
+</div>
+<div class="mt-3 flex items-center gap-3 rounded-lg px-1 py-2">
+<span class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-700 text-[12px] font-medium text-white">许</span>
+<div class="min-w-0 flex-1"><p class="text-[12px] font-medium text-slate-200">许澄</p><p class="text-[10px] text-slate-500">内容运营管理员</p></div>
+<iconify-icon class="text-[15px] text-slate-500" icon="lucide:settings-2"></iconify-icon>
+</div>
+</div>
+</aside>
+<div class="flex min-w-0 flex-1 flex-col">
+<header class="flex h-[68px] shrink-0 items-center justify-between border-b border-slate-200/80 bg-white px-7">
+<div class="flex items-center gap-2 text-[12px] text-slate-400">
+<span>内容与质量</span>
+<iconify-icon class="text-[13px]" icon="lucide:chevron-right"></iconify-icon>
+<span class="font-medium text-slate-700">大纲审阅</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="mr-2 hidden items-center gap-2 text-[11px] text-slate-500 xl:flex">
+<span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>
+            4 份大纲待确认
+          </div>
+<button aria-label="通知" class="relative flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-800">
+<iconify-icon class="text-[18px]" icon="lucide:bell"></iconify-icon>
+<span class="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-rose-500 ring-2 ring-white"></span>
+</button>
+<div class="mx-1 h-5 w-px bg-slate-200"></div>
+<button class="flex items-center gap-2.5 rounded-lg py-1 pl-1 pr-2">
+<span class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-900 text-[12px] font-medium text-white">许</span>
+<span class="hidden text-left sm:block"><span class="block text-[12px] font-medium leading-4 text-slate-700">许澄</span><span class="block text-[10px] leading-4 text-slate-400">管理员</span></span>
+<iconify-icon class="text-[13px] text-slate-400" icon="lucide:chevron-down"></iconify-icon>
+</button>
+</div>
+</header>
+<main class="flex-1 overflow-y-auto overflow-x-hidden [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+<div class="mx-auto max-w-[1480px] px-7 py-6">
+<div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+<div>
+<h1 class="text-[24px] font-semibold tracking-tight text-slate-900">大纲审阅</h1>
+<p class="mt-1.5 text-[12px] text-slate-500">核对卷纲、章纲与创作设定的一致性，确认后即可自动生成整本正文。</p>
+</div>
+<div class="flex items-center gap-2 text-[10px] text-slate-500">
+<span class="flex items-center gap-1.5"><span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>4 待审</span>
+<span class="h-3 w-px bg-slate-200"></span>
+<span class="flex items-center gap-1.5"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>今日已通过 7</span>
+</div>
+</div>
+<!-- 当前作品 -->
+<section class="relative mt-5 overflow-hidden rounded-xl bg-[#0f172a] px-6 py-5 text-white">
+<div class="pointer-events-none absolute -right-12 -top-20 h-58 w-58 rounded-full bg-teal-400/10 blur-3xl"></div>
+<div class="relative flex flex-col justify-between gap-5 xl:flex-row xl:items-center">
+<div class="flex items-start gap-4">
+<div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.06] text-[19px] font-semibold text-teal-200">第</div>
+<div>
+<div class="flex flex-wrap items-center gap-2.5">
+<h2 class="text-[20px] font-semibold">《第七次日落》</h2>
+<span class="flex items-center gap-1.5 rounded-md bg-amber-400/10 px-2 py-1 text-[9px] font-medium text-amber-300" id="bookStatus">
+<span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span>待审大纲
+                    </span>
+<span class="rounded-md border border-white/10 px-2 py-1 text-[9px] text-slate-400">整本大纲 · V2</span>
+</div>
+<div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px] text-slate-400">
+<span>林深 · 科幻未来</span>
+<span>40 章 / 8.8 万字</span>
+<span>AI 生成于 08:06</span>
+<span>等待 2 小时 14 分</span>
+</div>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-6">
+<div class="flex items-center gap-5 border-l border-white/10 pl-6">
+<div><p class="text-[9px] text-slate-500">一致性</p><p class="mt-1 text-[17px] font-semibold tabular-nums">95.1</p></div>
+<div><p class="text-[9px] text-slate-500">风险节点</p><p class="mt-1 text-[17px] font-semibold tabular-nums text-amber-300">2</p></div>
+<div><p class="text-[9px] text-slate-500">预期耗时</p><p class="mt-1 text-[17px] font-semibold tabular-nums">1 时 32 分</p></div>
+</div>
+<div class="flex items-center gap-2">
+<button class="rounded-lg border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-[10px] font-medium text-slate-300 transition hover:bg-white/[0.08]" onclick="rejectOutline()" type="button">退回重写</button>
+<button class="flex items-center gap-1.5 rounded-lg bg-teal-400 px-3.5 py-2.5 text-[10px] font-semibold text-slate-950 transition hover:bg-teal-300" id="approveMainButton" onclick="openApproveModal()" type="button">
+<iconify-icon class="text-[14px]" icon="lucide:check-check"></iconify-icon>
+                    通过大纲并生成
+                  </button>
+</div>
+</div>
+</div>
+</section>
+<!-- 卷纲 -->
+<section class="mt-5">
+<div class="grid grid-cols-1 gap-3 md:grid-cols-3">
+<button class="volume-card rounded-xl border border-teal-500 bg-white p-4 text-left ring-2 ring-teal-500/10 transition" data-volume="1" onclick="selectVolume(1, this)" type="button">
+<div class="flex items-center justify-between">
+<span class="flex items-center gap-2">
+<span class="flex h-6 w-6 items-center justify-center rounded-md bg-teal-50 text-[9px] font-semibold text-teal-700">I</span>
+<span class="text-[11px] font-semibold text-slate-800">失序之日</span>
+</span>
+<span class="text-[9px] text-teal-600">14 章</span>
+</div>
+<p class="mt-2.5 text-[10px] leading-5 text-slate-500">太阳连续七日未升起，程雾在零号观测站发现“日落”会抹除记忆。</p>
+<div class="mt-3 flex items-center justify-between">
+<div class="flex gap-1"><span class="h-1 w-5 rounded-full bg-teal-500"></span><span class="h-1 w-5 rounded-full bg-teal-500"></span><span class="h-1 w-5 rounded-full bg-teal-500"></span><span class="h-1 w-5 rounded-full bg-slate-200"></span></div>
+<span class="text-[9px] text-slate-400">3 / 4 章已审</span>
+</div>
+</button>
+<button class="volume-card rounded-xl border border-slate-200 bg-white p-4 text-left transition hover:border-slate-300" data-volume="2" onclick="selectVolume(2, this)" type="button">
+<div class="flex items-center justify-between">
+<span class="flex items-center gap-2">
+<span class="flex h-6 w-6 items-center justify-center rounded-md bg-slate-100 text-[9px] font-semibold text-slate-600">II</span>
+<span class="text-[11px] font-semibold text-slate-800">记忆逆流</span>
+</span>
+<span class="text-[9px] text-slate-500">14 章</span>
+</div>
+<p class="mt-2.5 text-[10px] leading-5 text-slate-500">地下光城浮出水面，失踪的弟弟带着上一轮循环的录音归来。</p>
+<div class="mt-3 flex items-center justify-between">
+<div class="flex gap-1"><span class="h-1 w-5 rounded-full bg-slate-300"></span><span class="h-1 w-5 rounded-full bg-slate-200"></span><span class="h-1 w-5 rounded-full bg-slate-200"></span><span class="h-1 w-5 rounded-full bg-slate-200"></span></div>
+<span class="text-[9px] text-slate-400">0 / 4 章已审</span>
+</div>
+</button>
+<button class="volume-card rounded-xl border border-slate-200 bg-white p-4 text-left transition hover:border-slate-300" data-volume="3" onclick="selectVolume(3, this)" type="button">
+<div class="flex items-center justify-between">
+<span class="flex items-center gap-2">
+<span class="flex h-6 w-6 items-center justify-center rounded-md bg-slate-100 text-[9px] font-semibold text-slate-600">III</span>
+<span class="text-[11px] font-semibold text-slate-800">最后的光</span>
+</span>
+<span class="text-[9px] text-slate-500">12 章</span>
+</div>
+<p class="mt-2.5 text-[10px] leading-5 text-slate-500">第七次日落倒计时归零，程雾必须在真相与全城记忆之间做出选择。</p>
+<div class="mt-3 flex items-center justify-between">
+<div class="flex gap-1"><span class="h-1 w-5 rounded-full bg-slate-200"></span><span class="h-1 w-5 rounded-full bg-slate-200"></span><span class="h-1 w-5 rounded-full bg-slate-200"></span><span class="h-1 w-5 rounded-full bg-slate-200"></span></div>
+<span class="text-[9px] text-slate-400">0 / 3 章已审</span>
+</div>
+</button>
+</div>
+</section>
+<div class="mt-5 grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,1fr)_350px]">
+<!-- 章纲审阅 -->
+<section class="overflow-hidden rounded-xl border border-slate-200/80 bg-white">
+<div class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+<div>
+<h2 class="text-[14px] font-semibold text-slate-900">章纲列表</h2>
+<p class="mt-0.5 text-[10px] text-slate-400" id="volumeHint">第一卷 · 失序之日 · 第 1—14 章</p>
+</div>
+<div class="flex items-center gap-1.5 text-[9px] text-slate-400">
+<iconify-icon class="text-[12px]" icon="lucide:mouse-pointer-click"></iconify-icon>
+                  点击章节查看详情
+                </div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-[330px_minmax(0,1fr)]">
+<div class="border-b border-slate-100 lg:border-b-0 lg:border-r">
+<div class="max-h-[482px] overflow-y-auto [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden" id="chapterList">
+<button class="chapter-row flex w-full items-start gap-3 border-b border-slate-100 bg-teal-50/50 px-4 py-3.5 text-left transition hover:bg-teal-50" data-chapter="1" data-volume="1" onclick="selectChapter(1, this)" type="button">
+<span class="mt-0.5 flex h-6 w-7 shrink-0 items-center justify-center rounded bg-teal-600 text-[9px] font-semibold text-white">01</span>
+<span class="min-w-0 flex-1">
+<span class="flex items-center justify-between gap-2"><span class="text-[10px] font-semibold text-slate-800">太阳没有升起</span><span class="chapter-state shrink-0 rounded bg-teal-100 px-1.5 py-0.5 text-[8px] font-medium text-teal-700">待审</span></span>
+<span class="mt-1 block truncate text-[9px] text-slate-400">程雾在零号观测站发现太阳异常</span>
+</span>
+</button>
+<button class="chapter-row flex w-full items-start gap-3 border-b border-slate-100 px-4 py-3.5 text-left transition hover:bg-slate-50" data-chapter="2" data-volume="1" onclick="selectChapter(2, this)" type="button">
+<span class="mt-0.5 flex h-6 w-7 shrink-0 items-center justify-center rounded bg-slate-100 text-[9px] font-semibold text-slate-500">02</span>
+<span class="min-w-0 flex-1">
+<span class="flex items-center justify-between gap-2"><span class="text-[10px] font-semibold text-slate-700">被抹掉的十分钟</span><span class="chapter-state shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-[8px] text-slate-500">待审</span></span>
+<span class="mt-1 block truncate text-[9px] text-slate-400">全城监控同时缺失十分钟记录</span>
+</span>
+</button>
+<button class="chapter-row flex w-full items-start gap-3 border-b border-slate-100 px-4 py-3.5 text-left transition hover:bg-slate-50" data-chapter="3" data-volume="1" onclick="selectChapter(3, this)" type="button">
+<span class="mt-0.5 flex h-6 w-7 shrink-0 items-center justify-center rounded bg-slate-100 text-[9px] font-semibold text-slate-500">03</span>
+<span class="min-w-0 flex-1">
+<span class="flex items-center justify-between gap-2"><span class="text-[10px] font-semibold text-slate-700">弟弟的旧手表</span><span class="chapter-state shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-[8px] text-slate-500">待审</span></span>
+<span class="mt-1 block truncate text-[9px] text-slate-400">停摆的手表却每天准时震动</span>
+</span>
+</button>
+<button class="chapter-row flex w-full items-start gap-3 border-b border-slate-100 px-4 py-3.5 text-left transition hover:bg-slate-50" data-chapter="4" data-volume="1" onclick="selectChapter(4, this)" type="button">
+<span class="mt-0.5 flex h-6 w-7 shrink-0 items-center justify-center rounded bg-slate-100 text-[9px] font-semibold text-slate-500">04</span>
+<span class="min-w-0 flex-1">
+<span class="flex items-center justify-between gap-2"><span class="text-[10px] font-semibold text-slate-700">地下来的广播</span><span class="chapter-state shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-[8px] text-slate-500">待审</span></span>
+<span class="mt-1 block truncate text-[9px] text-slate-400">失频电台播报明天的“日落时间”</span>
+</span>
+</button>
+<button class="chapter-row hidden w-full items-start gap-3 border-b border-slate-100 px-4 py-3.5 text-left transition hover:bg-slate-50" data-chapter="5" data-volume="2" onclick="selectChapter(5, this)" type="button">
+<span class="mt-0.5 flex h-6 w-7 shrink-0 items-center justify-center rounded bg-slate-100 text-[9px] font-semibold text-slate-500">15</span>
+<span class="min-w-0 flex-1">
+<span class="flex items-center justify-between gap-2"><span class="text-[10px] font-semibold text-slate-700">逆行的影子</span><span class="chapter-state shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-[8px] text-slate-500">待审</span></span>
+<span class="mt-1 block truncate text-[9px] text-slate-400">所有人的影子开始朝相反方向移动</span>
+</span>
+</button>
+<button class="chapter-row hidden w-full items-start gap-3 border-b border-slate-100 px-4 py-3.5 text-left transition hover:bg-slate-50" data-chapter="6" data-volume="2" onclick="selectChapter(6, this)" type="button">
+<span class="mt-0.5 flex h-6 w-7 shrink-0 items-center justify-center rounded bg-slate-100 text-[9px] font-semibold text-slate-500">16</span>
+<span class="min-w-0 flex-1">
+<span class="flex items-center justify-between gap-2"><span class="text-[10px] font-semibold text-slate-700">地下光城</span><span class="chapter-state shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-[8px] text-slate-500">待审</span></span>
+<span class="mt-1 block truncate text-[9px] text-slate-400">地铁隧道尽头出现一座复制城市</span>
+</span>
+</button>
+<button class="chapter-row hidden w-full items-start gap-3 border-b border-slate-100 px-4 py-3.5 text-left transition hover:bg-slate-50" data-chapter="7" data-volume="2" onclick="selectChapter(7, this)" type="button">
+<span class="mt-0.5 flex h-6 w-7 shrink-0 items-center justify-center rounded bg-slate-100 text-[9px] font-semibold text-slate-500">17</span>
+<span class="min-w-0 flex-1">
+<span class="flex items-center justify-between gap-2"><span class="text-[10px] font-semibold text-slate-700">弟弟的录音带</span><span class="chapter-state shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-[8px] text-slate-500">待审</span></span>
+<span class="mt-1 block truncate text-[9px] text-slate-400">录音里出现了程雾明天的声音</span>
+</span>
+</button>
+<button class="chapter-row hidden w-full items-start gap-3 border-b border-slate-100 px-4 py-3.5 text-left transition hover:bg-slate-50" data-chapter="8" data-volume="3" onclick="selectChapter(8, this)" type="button">
+<span class="mt-0.5 flex h-6 w-7 shrink-0 items-center justify-center rounded bg-slate-100 text-[9px] font-semibold text-slate-500">29</span>
+<span class="min-w-0 flex-1">
+<span class="flex items-center justify-between gap-2"><span class="text-[10px] font-semibold text-slate-700">熄灭倒计时</span><span class="chapter-state shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-[8px] text-slate-500">待审</span></span>
+<span class="mt-1 block truncate text-[9px] text-slate-400">最后一座人造太阳进入过载</span>
+</span>
+</button>
+<button class="chapter-row hidden w-full items-start gap-3 border-b border-slate-100 px-4 py-3.5 text-left transition hover:bg-slate-50" data-chapter="9" data-volume="3" onclick="selectChapter(9, this)" type="button">
+<span class="mt-0.5 flex h-6 w-7 shrink-0 items-center justify-center rounded bg-slate-100 text-[9px] font-semibold text-slate-500">30</span>
+<span class="min-w-0 flex-1">
+<span class="flex items-center justify-between gap-2"><span class="text-[10px] font-semibold text-slate-700">无人知晓的日出</span><span class="chapter-state shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-[8px] text-slate-500">待审</span></span>
+<span class="mt-1 block truncate text-[9px] text-slate-400">程雾按下保留记忆的最后一个按钮</span>
+</span>
+</button>
+</div>
+<div class="bg-slate-50/60 px-4 py-3 text-center text-[9px] text-slate-400">本卷共 14 章，仅展示关键章节</div>
+</div>
+<div class="min-w-0 px-5 py-5">
+<div class="flex items-start justify-between gap-3">
+<div>
+<p class="text-[9px] tracking-[0.14em] text-slate-400" id="detailVolume">第一卷 · 失序之日</p>
+<h3 class="mt-1.5 text-[18px] font-semibold tracking-tight text-slate-900" id="detailTitle">第 1 章　太阳没有升起</h3>
+</div>
+<span class="rounded-md bg-teal-50 px-2 py-1 text-[9px] font-medium text-teal-700" id="detailStatus">待审</span>
+</div>
+<div class="mt-4 grid grid-cols-3 gap-2 rounded-lg bg-slate-50 px-3 py-3 text-center">
+<div><p class="text-[8px] text-slate-400">计划字数</p><p class="mt-1 text-[11px] font-semibold tabular-nums text-slate-700" id="detailWords">2,200 字</p></div>
+<div class="border-x border-slate-200"><p class="text-[8px] text-slate-400">出场人物</p><p class="mt-1 text-[11px] font-semibold text-slate-700" id="detailPeople">3 人</p></div>
+<div><p class="text-[8px] text-slate-400">一致性评分</p><p class="mt-1 text-[11px] font-semibold tabular-nums text-emerald-600" id="detailScore">96.5</p></div>
+</div>
+<div class="mt-4">
+<p class="text-[9px] font-medium tracking-wide text-slate-400">本章梗概</p>
+<p class="mt-2 text-[11px] leading-6 text-slate-600" id="detailSummary">清晨六点，穹顶市的光照系统没有按时启动。气象工程师程雾在零号观测站值夜，发现太阳并不是“迟到”，而是彻底从轨道监测中消失。她尝试上报，却被系统判定为设备故障。回程途中，她第一次注意到街上的影子比人多出一个。</p>
+</div>
+<div class="mt-4">
+<p class="text-[9px] font-medium tracking-wide text-slate-400">关键节拍</p>
+<div class="mt-2 space-y-2" id="detailBeats">
+<div class="flex items-start gap-2.5 rounded-lg border border-slate-100 px-3 py-2">
+<span class="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-slate-900 text-[7px] font-semibold text-white">1</span>
+<p class="text-[10px] leading-5 text-slate-600">零号观测站捕捉到太阳辐射归零，但系统自动修复了日志。</p>
+</div>
+<div class="flex items-start gap-2.5 rounded-lg border border-slate-100 px-3 py-2">
+<span class="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-slate-900 text-[7px] font-semibold text-white">2</span>
+<p class="text-[10px] leading-5 text-slate-600">程雾在天台看见城市边缘出现第二道影子，方向与光源相反。</p>
+</div>
+<div class="flex items-start gap-2.5 rounded-lg border border-slate-100 px-3 py-2">
+<span class="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-slate-900 text-[7px] font-semibold text-white">3</span>
+<p class="text-[10px] leading-5 text-slate-600">章末，她接到一通来自三年前失踪弟弟的电话：“姐，别让第七次日落发生。”</p>
+</div>
+</div>
+</div>
+<div class="mt-4">
+<p class="text-[9px] font-medium tracking-wide text-slate-400">人物与伏笔</p>
+<div class="mt-2 flex flex-wrap gap-1.5">
+<span class="rounded-md border border-amber-200 bg-amber-50 px-2 py-1 text-[9px] text-amber-700">程雾 · 主角</span>
+<span class="rounded-md border border-slate-200 bg-white px-2 py-1 text-[9px] text-slate-600">周启明 · 站长</span>
+<span class="rounded-md border border-slate-200 bg-white px-2 py-1 text-[9px] text-slate-600">程昼 · 弟弟（电话）</span>
+<span class="rounded-md border border-teal-200 bg-teal-50 px-2 py-1 text-[9px] text-teal-700">伏笔 · 第二道影子</span>
+</div>
+</div>
+<div class="mt-4 rounded-lg border border-amber-200/80 bg-amber-50/60 px-3.5 py-3" id="detailRisk">
+<div class="flex items-center gap-1.5 text-[10px] font-medium text-amber-900">
+<iconify-icon class="text-[13px] text-amber-600" icon="lucide:triangle-alert"></iconify-icon>
+                      审阅提示
+                    </div>
+<p class="mt-1.5 text-[9px] leading-4 text-amber-700">“第二道影子”与世界观规则中的单一光源设定存在轻度冲突，建议明示为异常现象，避免读者误解。</p>
+</div>
+<div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
+<span class="text-[9px] text-slate-400">修改将同步至整本章节约束</span>
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-[10px] font-medium text-slate-600 transition hover:bg-slate-50" onclick="requestRewrite()" type="button">
+<iconify-icon class="text-[12px]" icon="lucide:rotate-cw"></iconify-icon>要求重写
+                      </button>
+<button class="flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-[10px] font-semibold text-white transition hover:bg-slate-800" id="approveChapterButton" onclick="approveChapter()" type="button">
+<iconify-icon class="text-[12px]" icon="lucide:check"></iconify-icon>通过本章
+                      </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 右侧依据 -->
+<aside class="space-y-4">
+<div class="rounded-xl border border-slate-200/80 bg-white">
+<div class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+<h2 class="text-[13px] font-semibold text-slate-900">设定基线</h2>
+<span class="rounded bg-emerald-50 px-2 py-0.5 text-[9px] font-medium text-emerald-700">一致性 95.1</span>
+</div>
+<div class="px-5 py-4">
+<div class="flex items-center gap-2">
+<span class="rounded bg-teal-50 px-2 py-1 text-[9px] font-medium text-teal-700">科幻未来</span>
+<span class="rounded bg-slate-100 px-2 py-1 text-[9px] text-slate-500">末日悬疑</span>
+<span class="rounded bg-slate-100 px-2 py-1 text-[9px] text-slate-500">40 章</span>
+</div>
+<div class="mt-4">
+<p class="text-[9px] font-medium tracking-wide text-slate-400">核心设定</p>
+<p class="mt-1.5 text-[10px] leading-5 text-slate-600">太阳将在七日内彻底熄灭。每一次“日落”都会抹去人类的一部分记忆，只有极少数“逆光者”保留完整记忆。</p>
+</div>
+<div class="mt-4">
+<p class="text-[9px] font-medium tracking-wide text-slate-400">主要人物</p>
+<div class="mt-2 space-y-2">
+<div class="flex items-center gap-2.5 rounded-lg bg-slate-50 px-3 py-2">
+<span class="flex h-7 w-7 items-center justify-center rounded-full bg-teal-100 text-[10px] font-semibold text-teal-700">程</span>
+<div class="min-w-0"><p class="text-[10px] font-medium text-slate-700">程雾 · 气象工程师</p><p class="text-[9px] text-slate-400">理性克制，执念于寻找弟弟</p></div>
+</div>
+<div class="flex items-center gap-2.5 rounded-lg bg-slate-50 px-3 py-2">
+<span class="flex h-7 w-7 items-center justify-center rounded-full bg-sky-100 text-[10px] font-semibold text-sky-700">程</span>
+<div class="min-w-0"><p class="text-[10px] font-medium text-slate-700">程昼 · 弟弟</p><p class="text-[9px] text-slate-400">失踪三年，疑似跨循环保留记忆</p></div>
+</div>
+</div>
+</div>
+<div class="mt-4">
+<p class="text-[9px] font-medium tracking-wide text-slate-400">世界规则</p>
+<div class="mt-2 flex flex-wrap gap-1.5">
+<span class="rounded border border-slate-200 px-2 py-1 text-[8px] text-slate-500">单一人造光源</span>
+<span class="rounded border border-slate-200 px-2 py-1 text-[8px] text-slate-500">七日记忆衰减</span>
+<span class="rounded border border-slate-200 px-2 py-1 text-[8px] text-slate-500">地下光城</span>
+<span class="rounded border border-amber-200 bg-amber-50 px-2 py-1 text-[8px] text-amber-700">第二道影子</span>
+</div>
+</div>
+</div>
+</div>
+<div class="rounded-xl border border-slate-200/80 bg-white">
+<div class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+<h2 class="text-[13px] font-semibold text-slate-900">一致性检查</h2>
+<span class="text-[9px] text-slate-400">08:12 完成</span>
+</div>
+<div class="space-y-3 px-5 py-4">
+<div>
+<div class="flex items-center justify-between text-[9px]"><span class="text-slate-500">人物行为逻辑</span><span class="font-medium text-emerald-600">97.2</span></div>
+<div class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-slate-100"><div class="h-full w-[97%] rounded-full bg-emerald-500"></div></div>
+</div>
+<div>
+<div class="flex items-center justify-between text-[9px]"><span class="text-slate-500">世界观规则</span><span class="font-medium text-amber-600">89.4</span></div>
+<div class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-slate-100"><div class="h-full w-[89%] rounded-full bg-amber-400"></div></div>
+</div>
+<div>
+<div class="flex items-center justify-between text-[9px]"><span class="text-slate-500">时间线连续性</span><span class="font-medium text-emerald-600">98.6</span></div>
+<div class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-slate-100"><div class="h-full w-[98%] rounded-full bg-emerald-500"></div></div>
+</div>
+<div>
+<div class="flex items-center justify-between text-[9px]"><span class="text-slate-500">伏笔回收预期</span><span class="font-medium text-emerald-600">95.1</span></div>
+<div class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-slate-100"><div class="h-full w-[95%] rounded-full bg-emerald-500"></div></div>
+</div>
+<div class="flex items-start gap-2 rounded-lg bg-amber-50 px-3 py-2.5">
+<iconify-icon class="mt-0.5 text-[12px] text-amber-600" icon="lucide:info"></iconify-icon>
+<p class="text-[9px] leading-4 text-amber-700">检测到 2 个设定冲突节点，均集中在“影子规则”，建议通过前修订。</p>
+</div>
+</div>
+</div>
+<div class="rounded-xl border border-slate-200/80 bg-white">
+<div class="border-b border-slate-100 px-5 py-4">
+<h2 class="text-[13px] font-semibold text-slate-900">审阅记录</h2>
+</div>
+<div class="px-5 py-4">
+<div class="relative space-y-3.5 before:absolute before:bottom-1 before:left-[5px] before:top-2 before:w-px before:bg-slate-200">
+<div class="relative flex gap-3">
+<span class="relative z-10 mt-1 h-[11px] w-[11px] shrink-0 rounded-full border-2 border-white bg-amber-400 ring-1 ring-amber-100"></span>
+<div><p class="text-[9px] font-medium text-slate-700">许澄 开始审阅</p><p class="mt-0.5 text-[8px] text-slate-400">10:32 · 第一卷</p></div>
+</div>
+<div class="relative flex gap-3">
+<span class="relative z-10 mt-1 h-[11px] w-[11px] shrink-0 rounded-full border-2 border-white bg-emerald-500 ring-1 ring-emerald-100"></span>
+<div><p class="text-[9px] font-medium text-slate-700">AI 一致性检查完成</p><p class="mt-0.5 text-[8px] text-slate-400">08:12 · 发现 2 个风险</p></div>
+</div>
+<div class="relative flex gap-3">
+<span class="relative z-10 mt-1 h-[11px] w-[11px] shrink-0 rounded-full border-2 border-white bg-slate-300 ring-1 ring-slate-100"></span>
+<div><p class="text-[9px] font-medium text-slate-700">V2 大纲生成</p><p class="mt-0.5 text-[8px] text-slate-400">08:06 · 林深提交</p></div>
+</div>
+<div class="relative flex gap-3">
+<span class="relative z-10 mt-1 h-[11px] w-[11px] shrink-0 rounded-full border-2 border-white bg-slate-300 ring-1 ring-slate-100"></span>
+<div><p class="text-[9px] font-medium text-slate-700">V1 被退回</p><p class="mt-0.5 text-[8px] text-slate-400">昨天 17:34 · 补充人物动机</p></div>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</div>
+</main>
+</div>
+</div>
+<!-- 通过确认弹窗 -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center p-4" id="approveModal">
+<div class="absolute inset-0 bg-slate-950/45 backdrop-blur-[2px]" onclick="closeApproveModal()"></div>
+<div class="relative w-full max-w-[420px] overflow-hidden rounded-2xl bg-white shadow-2xl">
+<div class="px-6 pb-5 pt-6">
+<div class="flex h-10 w-10 items-center justify-center rounded-full bg-teal-50 text-teal-600">
+<iconify-icon class="text-[20px]" icon="lucide:check-check"></iconify-icon>
+</div>
+<h2 class="mt-4 text-[17px] font-semibold text-slate-900">确认通过整本大纲？</h2>
+<p class="mt-2 text-[11px] leading-5 text-slate-500">《第七次日落》共 40 章、约 8.8 万字。通过后将进入正文生成队列，预计 1 小时 32 分完成，期间可在任务详情中随时暂停或修改。</p>
+<div class="mt-4 rounded-lg bg-slate-50 px-3.5 py-3">
+<div class="flex items-center justify-between text-[10px]"><span class="text-slate-400">预计消耗</span><span class="font-medium text-slate-700">¥ 57.60</span></div>
+<div class="mt-2 flex items-center justify-between text-[10px]"><span class="text-slate-400">质量阈值</span><span class="font-medium text-slate-700">85 分 · 自动修订</span></div>
+<div class="mt-2 flex items-center justify-between text-[10px]"><span class="text-slate-400">大纲风险</span><span class="font-medium text-amber-600">2 个非阻断节点</span></div>
+</div>
+</div>
+<div class="flex gap-2.5 border-t border-slate-100 px-6 py-4">
+<button class="flex-1 rounded-lg border border-slate-200 py-2.5 text-[11px] font-medium text-slate-600 transition hover:bg-slate-50" onclick="closeApproveModal()" type="button">再看看</button>
+<button class="flex-1 rounded-lg bg-teal-500 py-2.5 text-[11px] font-semibold text-white transition hover:bg-teal-600" onclick="approveOutline()" type="button">确认通过</button>
+</div>
+</div>
+</div>
+<div class="pointer-events-none fixed bottom-7 right-7 z-[60] hidden items-center gap-2.5 rounded-lg bg-slate-900 px-4 py-3 text-[11px] text-white shadow-xl" id="toast">
+<iconify-icon class="text-[16px] text-teal-400" icon="lucide:check-circle-2"></iconify-icon>
+<span id="toastText">已更新</span>
+</div>
+<script>
+    let toastTimer = null;
+    let currentChapter = 1;
+
+    const outlineData = {
+      1: {
+        volume: '第一卷 · 失序之日',
+        title: '第 1 章　太阳没有升起',
+        words: '2,200 字',
+        people: '3 人',
+        score: '96.5',
+        summary: '清晨六点，穹顶市的光照系统没有按时启动。气象工程师程雾在零号观测站值夜，发现太阳并不是“迟到”，而是彻底从轨道监测中消失。她尝试上报，却被系统判定为设备故障。回程途中，她第一次注意到街上的影子比人多出一个。',
+        beats: [
+          '零号观测站捕捉到太阳辐射归零，但系统自动修复了日志。',
+          '程雾在天台看见城市边缘出现第二道影子，方向与光源相反。',
+          '章末，她接到一通来自三年前失踪弟弟的电话：“姐，别让第七次日落发生。”'
+        ],
+        risk: '“第二道影子”与世界观规则中的单一光源设定存在轻度冲突，建议明示为异常现象，避免读者误解。',
+        riskType: 'warning'
+      },
+      2: {
+        volume: '第一卷 · 失序之日',
+        title: '第 2 章　被抹掉的十分钟',
+        words: '2,300 字',
+        people: '4 人',
+        score: '94.8',
+        summary: '程雾调取全城光照系统日志，发现凌晨五点五十分到六点整的监控记录被整体删除。她找到安保主管周启明，对方却坚称那十分钟“从未存在”。两人在地下机房发现一台仍在运转的旧式投影仪，投出的城市地图上，所有影子都指向同一个地下坐标。',
+        beats: [
+          '全城监控出现十分钟空白，只有旧式投影仪保留了画面。',
+          '周启明透露三年前也发生过相同的“十分钟事故”。',
+          '地图上的异常坐标指向早已封闭的地铁七号线。'
+        ],
+        risk: '周启明在本章首次表现隐瞒，需与人物小传中“保护程雾”的动机保持一致。',
+        riskType: 'warning'
+      },
+      3: {
+        volume: '第一卷 · 失序之日',
+        title: '第 3 章　弟弟的旧手表',
+        words: '2,100 字',
+        people: '2 人',
+        score: '97.1',
+        summary: '程雾回到姐姐留下的旧公寓，找到弟弟程昼失踪时留下的手表。表盘停在 03:17，却每天清晨准时震动。她拆开后盖，发现里面藏着一枚微型存储芯片和一张手写坐标。芯片中只有一段噪声，噪声的频谱与太阳辐射曲线完全一致。',
+        beats: [
+          '停摆的手表每天清晨六点准时震动。',
+          '后盖中藏有微型芯片与手写坐标。',
+          '噪声频谱被识别为太阳的“反向辐射”。'
+        ],
+        risk: '未发现明显一致性问题，情感节拍与主线推进平衡良好。',
+        riskType: 'ok'
+      },
+      4: {
+        volume: '第一卷 · 失序之日',
+        title: '第 4 章　地下来的广播',
+        words: '2,250 字',
+        people: '4 人',
+        score: '93.6',
+        summary: '深夜，程雾的旧收音机收到一段来自地下的广播。播音员用程昼的声音预报“明日日落时间”。广播结束前，对方念出一串只有姐弟二人知道的童年暗号。程雾循着信号前往废弃地铁站，在入口处遇见等待已久的沈白。',
+        beats: [
+          '地下广播用已失踪弟弟的声音播报日落时间。',
+          '暗号证实广播者掌握程家私密记忆。',
+          '沈白现身，提出以情报交换同行资格。'
+        ],
+        risk: '沈白首次登场缺少动机铺垫，建议补写他与程昼的旧识关系。',
+        riskType: 'warning'
+      },
+      5: {
+        volume: '第二卷 · 记忆逆流',
+        title: '第 15 章　逆行的影子',
+        words: '2,350 字',
+        people: '5 人',
+        score: '95.4',
+        summary: '程雾与沈白进入地下光城，发现这里的影子全部朝向错误方向。居民对他们的出现毫无惊讶，仿佛早已等待多时。程雾在广场中央看见一块巨大的倒计时牌，上面显示“距离第七次日落：5 天 03 小时”。',
+        beats: [
+          '地下光城的影子方向与光源相反。',
+          '居民提前知晓外来者到来，并留出住处。',
+          '倒计时牌揭示了七日循环的真实进度。'
+        ],
+        risk: '倒计时与第一卷末的“只剩三天”存在时间差，需要明确地下城时间流速。',
+        riskType: 'warning'
+      },
+      6: {
+        volume: '第二卷 · 记忆逆流',
+        title: '第 16 章　地下光城',
+        words: '2,400 字',
+        people: '5 人',
+        score: '94.2',
+        summary: '光城的建筑与穹顶市一一对应，却保留了十二年前的旧貌。程雾找到自己的旧居，在书桌上看到一本尚未写完的日记，字迹属于未来的自己。日记最后一页写着：“不要相信第一个告诉你日出时间的人。”',
+        beats: [
+          '地下城市与地面城市形成镜像结构。',
+          '程雾发现“未来自己”的日记。',
+          '沈白对光城的熟悉程度超出解释范围。'
+        ],
+        risk: '未来日记属于高敏感伏笔，建议限制信息量，避免过早揭示循环机制。',
+        riskType: 'warning'
+      },
+      7: {
+        volume: '第二卷 · 记忆逆流',
+        title: '第 17 章　弟弟的录音带',
+        words: '2,300 字',
+        people: '3 人',
+        score: '96.8',
+        summary: '程雾在光城档案馆找到程昼留下的录音带。录音里，弟弟详细描述了接下来三天会发生的事，其中一段出现了程雾此时的声音。录音最后，程昼要求她“在第七次日落前杀掉沈白”。程雾回头时，沈白正站在门外。',
+        beats: [
+          '录音带预言了程雾与沈白未来三天的行动。',
+          '程昼提出“杀掉沈白”的极端要求。',
+          '沈白听到录音，却承认自己“确实该死”。'
+        ],
+        risk: '冲突强度达到本卷高点，但需确保沈白的反应符合其克制性格。',
+        riskType: 'warning'
+      },
+      8: {
+        volume: '第三卷 · 最后的光',
+        title: '第 29 章　熄灭倒计时',
+        words: '2,500 字',
+        people: '4 人',
+        score: '96.1',
+        summary: '最后一座人造太阳进入过载，光城开始崩塌。程雾发现“第七次日落”并非太阳消失，而是全城记忆将被格式化。她必须在保留所有人的记忆和重启太阳之间做出选择，而程昼早已替她按下了其中一个按钮。',
+        beats: [
+          '人造太阳过载，光城进入不可逆崩塌。',
+          '第七次日落的真相是全城记忆格式化。',
+          '程昼提前按下重启按钮，程雾被迫面对代价。'
+        ],
+        risk: '终局反转依赖前文“记忆格式化”规则，需确认第一卷已埋设足够线索。',
+        riskType: 'warning'
+      },
+      9: {
+        volume: '第三卷 · 最后的光',
+        title: '第 30 章　无人知晓的日出',
+        words: '2,600 字',
+        people: '3 人',
+        score: '97.4',
+        summary: '太阳重新升起，全城人忘记了七天里发生的一切。程雾保留着唯一一份完整记忆，在清晨的街道上与已经不认识自己的弟弟擦肩而过。她选择不唤醒他，只把那盏旧手表的指针拨到六点，走向新的观测站。',
+        beats: [
+          '太阳重启，全城记忆被清零。',
+          '程雾成为唯一保留完整记忆的人。',
+          '开放式结尾：她选择守护弟弟平静的新生活。'
+        ],
+        risk: '结局情感完整，建议保留留白，不再追加解释性旁白。',
+        riskType: 'ok'
+      }
+    };
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2400);
+    }
+
+    function selectVolume(volume, button) {
+      document.querySelectorAll('.volume-card').forEach(function (card) {
+        card.className = 'volume-card rounded-xl border border-slate-200 bg-white p-4 text-left transition hover:border-slate-300';
+      });
+      button.className = 'volume-card rounded-xl border border-teal-500 bg-white p-4 text-left ring-2 ring-teal-500/10 transition';
+      document.querySelectorAll('.chapter-row').forEach(function (row) {
+        if (row.getAttribute('data-volume') === String(volume)) {
+          row.classList.remove('hidden');
+        } else {
+          row.classList.add('hidden');
+        }
+      });
+      const hints = {
+        1: '第一卷 · 失序之日 · 第 1—14 章',
+        2: '第二卷 · 记忆逆流 · 第 15—28 章',
+        3: '第三卷 · 最后的光 · 第 29—40 章'
+      };
+      document.getElementById('volumeHint').textContent = hints[volume];
+      const first = document.querySelector('.chapter-row[data-volume="' + volume + '"]');
+      if (first) {
+        selectChapter(Number(first.getAttribute('data-chapter')), first);
+      }
+    }
+
+    function selectChapter(number, button) {
+      const data = outlineData[number];
+      if (!data) return;
+      currentChapter = number;
+      document.querySelectorAll('.chapter-row').forEach(function (row) {
+        row.classList.remove('bg-teal-50/50');
+        const numberBadge = row.querySelector('span:first-child');
+        if (numberBadge) {
+          numberBadge.className = 'mt-0.5 flex h-6 w-7 shrink-0 items-center justify-center rounded bg-slate-100 text-[9px] font-semibold text-slate-500';
+        }
+      });
+      button.classList.add('bg-teal-50/50');
+      const badge = button.querySelector('span:first-child');
+      if (badge) {
+        badge.className = 'mt-0.5 flex h-6 w-7 shrink-0 items-center justify-center rounded bg-teal-600 text-[9px] font-semibold text-white';
+      }
+
+      document.getElementById('detailVolume').textContent = data.volume;
+      document.getElementById('detailTitle').textContent = data.title;
+      document.getElementById('detailWords').textContent = data.words;
+      document.getElementById('detailPeople').textContent = data.people;
+      document.getElementById('detailScore').textContent = data.score;
+      document.getElementById('detailScore').className = data.riskType === 'ok' ? 'mt-1 text-[11px] font-semibold tabular-nums text-emerald-600' : 'mt-1 text-[11px] font-semibold tabular-nums text-amber-600';
+      document.getElementById('detailSummary').textContent = data.summary;
+
+      const beats = document.getElementById('detailBeats');
+      beats.innerHTML = '';
+      data.beats.forEach(function (text, index) {
+        const row = document.createElement('div');
+        row.className = 'flex items-start gap-2.5 rounded-lg border border-slate-100 px-3 py-2';
+        const num = document.createElement('span');
+        num.className = 'mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-slate-900 text-[7px] font-semibold text-white';
+        num.textContent = String(index + 1);
+        const p = document.createElement('p');
+        p.className = 'text-[10px] leading-5 text-slate-600';
+        p.textContent = text;
+        row.appendChild(num);
+        row.appendChild(p);
+        beats.appendChild(row);
+      });
+
+      const risk = document.getElementById('detailRisk');
+      if (data.riskType === 'ok') {
+        risk.className = 'mt-4 rounded-lg border border-emerald-200/80 bg-emerald-50/60 px-3.5 py-3';
+        risk.innerHTML = '<div class="flex items-center gap-1.5 text-[10px] font-medium text-emerald-900"><iconify-icon icon="lucide:shield-check" class="text-[13px] text-emerald-600"></iconify-icon>审阅提示</div><p class="mt-1.5 text-[9px] leading-4 text-emerald-700">' + data.risk + '</p>';
+      } else {
+        risk.className = 'mt-4 rounded-lg border border-amber-200/80 bg-amber-50/60 px-3.5 py-3';
+        risk.innerHTML = '<div class="flex items-center gap-1.5 text-[10px] font-medium text-amber-900"><iconify-icon icon="lucide:triangle-alert" class="text-[13px] text-amber-600"></iconify-icon>审阅提示</div><p class="mt-1.5 text-[9px] leading-4 text-amber-700">' + data.risk + '</p>';
+      }
+
+      document.getElementById('approveChapterButton').disabled = false;
+      document.getElementById('approveChapterButton').className = 'flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-[10px] font-semibold text-white transition hover:bg-slate-800';
+    }
+
+    function approveChapter() {
+      const button = document.querySelector('.chapter-row[data-chapter="' + currentChapter + '"]');
+      if (button) {
+        const state = button.querySelector('.chapter-state');
+        state.textContent = '已通过';
+        state.className = 'chapter-state shrink-0 rounded bg-emerald-50 px-1.5 py-0.5 text-[8px] font-medium text-emerald-700';
+        const badge = button.querySelector('span:first-child');
+        badge.className = 'mt-0.5 flex h-6 w-7 shrink-0 items-center justify-center rounded bg-emerald-500 text-[9px] font-semibold text-white';
+      }
+      document.getElementById('detailStatus').textContent = '已通过';
+      document.getElementById('detailStatus').className = 'rounded-md bg-emerald-50 px-2 py-1 text-[9px] font-medium text-emerald-700';
+      const approve = document.getElementById('approveChapterButton');
+      approve.disabled = true;
+      approve.className = 'flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-[10px] font-semibold text-white';
+      approve.innerHTML = '<iconify-icon icon="lucide:check" class="text-[12px]"></iconify-icon>本章已通过';
+      showToast(outlineData[currentChapter].title + ' 已通过审阅');
+    }
+
+    function requestRewrite() {
+      showToast('已标记要求重写，系统将保留审阅意见并重新生成本章');
+    }
+
+    function rejectOutline() {
+      showToast('整本大纲已退回作者补充设定，预计 30 分钟后可再次提交');
+    }
+
+    function openApproveModal() {
+      const modal = document.getElementById('approveModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeApproveModal() {
+      const modal = document.getElementById('approveModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function approveOutline() {
+      closeApproveModal();
+      const status = document.getElementById('bookStatus');
+      status.className = 'flex items-center gap-1.5 rounded-md bg-emerald-400/10 px-2 py-1 text-[9px] font-medium text-emerald-300';
+      status.innerHTML = '<iconify-icon icon="lucide:check-circle-2" class="text-[11px]"></iconify-icon>已通过审阅';
+      const button = document.getElementById('approveMainButton');
+      button.disabled = true;
+      button.className = 'flex items-center gap-1.5 rounded-lg bg-emerald-400/15 px-3.5 py-2.5 text-[10px] font-semibold text-emerald-300';
+      button.innerHTML = '<iconify-icon icon="lucide:check" class="text-[14px]"></iconify-icon>大纲已通过';
+      showToast('整本大纲已通过，任务已进入正文生成队列');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>登录 · Layui 2.13.9 组件文档与中台模板</title>
+  <link rel="stylesheet" href="assets/vendor/layui/css/layui.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <link rel="stylesheet" href="assets/css/docs.css">
+</head>
+<body class="ad-app" data-page="login">
+  <div class="layui-layout layui-layout-admin">
+    <div class="layui-body">
+      <main class="ad-main ad-auth-main">
+        <div class="ad-auth-frame">
+          <header class="ad-auth-top">
+            <a class="ad-auth-logo" href="index.html">
+              <span class="ad-auth-logo-mark"><i class="layui-icon layui-icon-app" aria-hidden="true"></i></span>
+              <span class="ad-auth-logo-text">
+                <strong>Layui Console</strong>
+                <small>Cobalt Console · 中台模板</small>
+              </span>
+            </a>
+            <div class="ad-auth-top-meta">
+              <span class="ad-auth-status"><span class="ad-auth-live" aria-hidden="true"></span>演示环境运行中</span>
+              <span class="ad-auth-ver">Layui 2.13.9</span>
+            </div>
+          </header>
+
+          <div class="ad-auth-stage">
+            <section class="ad-auth-intro" aria-label="Layui Console 中台模板">
+              <p class="ad-auth-kicker"><span class="ad-auth-kicker-tag">COBALT CONSOLE</span>统一中台入口</p>
+              <h1>清晰的后台，<br>高效的<span class="ad-auth-accent">中台</span>。</h1>
+              <p class="ad-auth-desc">Layui 2.13.9 纯静态中台模板与组件文档站，覆盖布局壳层、查询表格、表单校验、图表与弹层反馈，开箱即用。</p>
+              <dl class="ad-auth-stats">
+                <div><dt>页面示例</dt><dd>10</dd></div>
+                <div><dt>构建依赖</dt><dd>0</dd></div>
+                <div><dt>离线可用</dt><dd>100%</dd></div>
+              </dl>
+            </section>
+
+            <section class="ad-auth-panel" aria-labelledby="loginTitle">
+              <div class="ad-auth-panel-top">
+                <span class="ad-auth-eyebrow"><i aria-hidden="true"></i>账号登录</span>
+                <span class="ad-auth-switch">还没有账号？<a href="register.html">立即注册</a></span>
+              </div>
+              <h2 id="loginTitle">欢迎回来</h2>
+              <p class="ad-auth-lead">登录 Cobalt Console，继续管理你的内容生产任务。</p>
+
+              <form class="layui-form ad-auth-form" id="loginForm" lay-filter="loginForm" autocomplete="off" novalidate>
+                <div class="ad-auth-field">
+                  <label for="loginAccount">邮箱 / 手机号</label>
+                  <div class="ad-auth-control">
+                    <i class="layui-icon layui-icon-username" aria-hidden="true"></i>
+                    <input type="text" id="loginAccount" name="account" class="layui-input" placeholder="name@example.com 或手机号" autocomplete="username">
+                  </div>
+                  <p class="ad-auth-error" id="err-loginAccount" role="alert" hidden></p>
+                </div>
+
+                <div class="ad-auth-field">
+                  <label for="loginPassword">密码</label>
+                  <div class="ad-auth-control is-toggle">
+                    <i class="layui-icon layui-icon-password" aria-hidden="true"></i>
+                    <input type="password" id="loginPassword" name="password" class="layui-input" placeholder="请输入登录密码" autocomplete="current-password">
+                    <button type="button" class="ad-auth-toggle" data-target="#loginPassword" aria-label="显示密码"><i class="layui-icon layui-icon-eye" aria-hidden="true"></i></button>
+                  </div>
+                  <p class="ad-auth-error" id="err-loginPassword" role="alert" hidden></p>
+                </div>
+
+                <div class="ad-auth-row">
+                  <input type="checkbox" name="remember" title="记住登录状态" lay-skin="primary" checked>
+                  <button type="button" class="ad-link" id="loginForgot">忘记密码？</button>
+                </div>
+
+                <p class="ad-auth-notice" id="loginNotice" role="status" hidden></p>
+                <button type="submit" class="layui-btn ad-auth-submit" lay-submit lay-filter="loginSubmit">登录</button>
+                <p class="ad-auth-hint">演示环境：输入任意账号与密码即可体验登录流程。</p>
+              </form>
+
+              <p class="ad-auth-foot">登录即表示你已阅读并同意《服务条款》与《隐私政策》。</p>
+            </section>
+          </div>
+
+          <footer class="ad-auth-frame-foot">
+            <span>© 2026 Layui Console · Cobalt Console 中台模板</span>
+            <span>纯静态 · 零构建 · 离线可用</span>
+          </footer>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/layui/layui.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages/auth.js"></script>
+</body>
+</html>

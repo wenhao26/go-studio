@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>布局与壳层 · Layui 2.13.9 组件文档与中台模板</title>
+  <link rel="stylesheet" href="assets/vendor/layui/css/layui.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <link rel="stylesheet" href="assets/css/docs.css">
+</head>
+<body class="ad-app" data-page="layout">
+  <div class="layui-layout layui-layout-admin">
+    <div class="layui-body">
+      <main class="ad-main">
+        <div class="ad-container">
+          <div class="ad-docs-layout">
+            <div class="ad-docs-main">
+              <header class="ad-page-head">
+                <div>
+                  <h1>布局与壳层</h1>
+                  <p class="ad-page-desc">深色侧栏（240px）与顶栏（56px）间距、顶部左侧品牌与工作区、侧栏菜单搜索、顶栏面包屑与移动端抽屉的完整结构与用法。</p>
+                </div>
+                <div class="ad-page-actions">
+                  <a class="layui-btn layui-btn-primary" href="elements.html">下一节：基础元素</a>
+                </div>
+              </header>
+
+              <section class="ad-doc-section" id="shell">
+                <div class="ad-doc-section-head">
+                  <h2>壳层结构解剖</h2>
+                  <p class="ad-doc-section-desc">固定左侧浅色侧栏 + 右侧白色顶栏 + 冷灰画布内容区；页面 HTML 不复制侧栏与顶栏，由 <code>app.js</code> 根据 <code>config.js</code> 注入。</p>
+                </div>
+
+                <div class="ad-doc-grid-2">
+                  <div class="ad-layout-blueprint" aria-hidden="true">
+                    <div class="ad-blueprint-side">
+                      <div class="ad-blueprint-brand"><span>L</span><b>Layui Console</b></div>
+                      <div class="ad-blueprint-group">开始</div>
+                      <div class="ad-blueprint-item is-active">快速开始</div>
+                      <div class="ad-blueprint-item">布局与壳层</div>
+                      <div class="ad-blueprint-group">数据与展示</div>
+                      <div class="ad-blueprint-item">数据查询与表格</div>
+                      <div class="ad-blueprint-foot">额度 / 用户</div>
+                    </div>
+                    <div class="ad-blueprint-right">
+                      <div class="ad-blueprint-header"><span>⌂ / 开始 / 当前页</span><i>Layui 2.13.9</i></div>
+                      <div class="ad-blueprint-body">
+                        <div class="ad-blueprint-line w60"></div>
+                        <div class="ad-blueprint-line w35"></div>
+                        <div class="ad-blueprint-card"></div>
+                        <div class="ad-blueprint-card short"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="ad-card">
+                    <div class="ad-card-head">
+                      <div><h3 class="ad-card-title">尺寸与层次约定</h3></div>
+                    </div>
+                    <dl class="ad-desc-list">
+                      <div><dt>侧栏宽度</dt><dd>240px · 深色 <code>#0b1220</code></dd></div>
+                      <div><dt>顶栏高度</dt><dd>56px · 白色半透明 + 1px 底边</dd></div>
+                      <div><dt>内容最大宽</dt><dd>1480px 居中，左右内边距 24px</dd></div>
+                      <div><dt>移动端断点</dt><dd>&le;1023px 侧栏抽屉化，顶栏回到全宽</dd></div>
+                      <div><dt>侧栏收起</dt><dd>顶栏左侧按钮一键收起为 68px 图标栏</dd></div>
+                      <div><dt>文档双栏</dt><dd>&ge;1200px 右侧 200px 本页目录吸顶</dd></div>
+                    </dl>
+                  </div>
+                </div>
+              </section>
+
+              <section class="ad-doc-section" id="skeleton">
+                <div class="ad-doc-section-head">
+                  <h2>标准页面骨架</h2>
+                  <p class="ad-doc-section-desc">只需保留 <code>.layui-body &gt; .ad-main &gt; .ad-container</code>，并按固定顺序加载五个脚本。</p>
+                </div>
+
+                <div class="ad-demo" data-demo="layout-shell" data-title="页面骨架与脚本加载顺序" data-tags="M-01 壳层,HTML">
+                  <div class="ad-demo-stage">
+                    <div class="ad-callout">
+                      <i class="layui-icon layui-icon-tips" aria-hidden="true"></i>
+                      <div>壳层脚本加载顺序：<code>layui.js → config.js → data.js → app.js → 页面脚本.js</code>；全局对象仅 <code>AdminConfig</code>、<code>AdminData</code>、<code>AdminApp</code> 与文档工具 <code>DocsKit</code>。</div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="ad-doc-section" id="brand">
+                <div class="ad-doc-section-head">
+                  <h2>面包屑、品牌与菜单配置</h2>
+                  <p class="ad-doc-section-desc">顶栏面包屑读取 <code>pages[key].crumb</code>，侧栏菜单读取 <code>menu[]</code>；当前页按相同的 <code>key</code> 自动高亮并设置 <code>aria-current="page"</code>。</p>
+                </div>
+
+                <div class="ad-demo" data-demo="layout-config" data-title="config.js 菜单与页面元信息示例" data-tags="config.js,面包屑">
+                  <div class="ad-demo-stage">
+                    <div class="ad-page-head">
+                      <div>
+                        <h2>页面标题与操作区（.ad-page-head）</h2>
+                        <p class="ad-page-desc">左侧标题 + 中文描述，右侧放置一屏不超过 2 个的主次操作按钮。</p>
+                      </div>
+                      <div class="ad-page-actions">
+                        <button type="button" class="layui-btn layui-btn-primary layui-btn-sm">次要操作</button>
+                        <button type="button" class="layui-btn layui-btn-sm">主要操作</button>
+                      </div>
+                    </div>
+                    <div class="ad-callout ad-mt-md">
+                      <i class="layui-icon layui-icon-search" aria-hidden="true"></i>
+                      <div>顶栏左侧按钮可一键收起/展开侧栏；侧栏支持多级子菜单展开与收起（点击父级菜单切换）。</div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="ad-doc-section" id="responsive">
+                <div class="ad-doc-section-head">
+                  <h2>响应式与栅格速查</h2>
+                </div>
+                <div class="ad-api-wrap">
+                  <table class="ad-api-table">
+                    <thead><tr><th>断点</th><th>侧栏</th><th>内容区</th><th>常用栅格</th></tr></thead>
+                    <tbody>
+                      <tr><td>&ge;1280px</td><td>固定 240px 展开</td><td>右侧文档目录吸顶显示</td><td>4 列查询/KPI，2 列图表与卡片</td></tr>
+                      <tr><td>1024–1279px</td><td>固定 240px 展开</td><td>隐藏右侧目录与顶栏状态文案</td><td>查询 3 列，其余自适应</td></tr>
+                      <tr><td>768–1023px</td><td>抽屉（点击菜单按钮展开）</td><td>顶栏全宽，内容 20px 内边距</td><td>KPI 2 列，表单/详情单列</td></tr>
+                      <tr><td>&lt;768px</td><td>抽屉，遮罩可点击 / ESC 关闭</td><td>内容 16px 内边距</td><td>全部单列，表格在卡片内横滚</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+
+              <footer class="ad-footer" id="pageFooter"></footer>
+            </div>
+
+            <aside class="ad-docs-toc" aria-label="本页目录">
+              <div class="ad-docs-toc-card">
+                <div class="ad-docs-toc-title">本页目录</div>
+                <a href="#shell">壳层结构解剖</a>
+                <a href="#skeleton">标准页面骨架</a>
+                <a href="#brand">面包屑与菜单配置</a>
+                <a href="#responsive">响应式与栅格速查</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/layui/layui.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/docs-kit.js"></script>
+  <script src="assets/js/pages/layout.js"></script>
+</body>
+</html>

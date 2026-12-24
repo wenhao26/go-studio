@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>表单综合实战业务 · Layui 2.13.9 组件文档与中台模板</title>
+  <link rel="stylesheet" href="assets/vendor/layui/css/layui.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <link rel="stylesheet" href="assets/css/docs.css">
+  <style>
+    /* 本页专属样式：随页面内联，复用 admin.css 的 --ad-* token。 */
+    .ad-demo.fp-demo{overflow:visible}
+    .ad-demo.fp-demo>.ad-demo-bar{border-radius:var(--ad-radius-lg) var(--ad-radius-lg) 0 0}
+    .ad-demo.fp-demo>.ad-demo-stage-muted{border-radius:0 0 var(--ad-radius-lg) var(--ad-radius-lg)}
+    .ad-demo.fp-demo>.ad-demo-code{border-radius:0 0 var(--ad-radius-lg) var(--ad-radius-lg)}
+
+    .fp-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+    .fp-main{display:flex;flex-direction:column;gap:16px;min-width:0}
+    .fp-side{position:sticky;top:76px;min-width:0}
+    .fp-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}
+    .fp-progress .ad-meter{height:6px}
+    .fp-layout .ad-field.is-error .layui-input,
+    .fp-layout .ad-field.is-error .layui-textarea,
+    .fp-wizard .ad-field.is-error .layui-input,
+    .fp-wizard .ad-field.is-error .layui-textarea{border-color:var(--ad-danger-fg)}
+    .fp-layout .ad-field.is-error .ad-multi-trigger{border-color:var(--ad-danger-fg)}
+    .fp-layout .ad-field.is-error .fp-agree,
+    .fp-wizard .ad-field.is-error .fp-agree{color:var(--ad-danger-fg)}
+    .fp-agree{display:flex;align-items:flex-start;gap:8px;color:var(--ad-text-2);font-size:13px;line-height:1.55;cursor:pointer}
+    .fp-agree input{flex-shrink:0;width:15px;height:15px;margin:2px 0 0;accent-color:var(--ad-primary)}
+
+    .fp-rows{display:flex;flex-direction:column}
+    .fp-row-head,.fp-row{display:grid;grid-template-columns:minmax(90px,1.6fr) 62px 92px 74px 28px;grid-template-areas:"name days budget subtotal del";gap:8px;align-items:center}
+    .fp-row-head{padding:0 0 2px;color:var(--ad-text-3);font-size:12px}
+    .fp-row{padding:8px 0;border-top:1px solid var(--ad-divider)}
+    .fp-cell-name{grid-area:name}
+    .fp-cell-days{grid-area:days}
+    .fp-cell-budget{grid-area:budget}
+    .fp-row-subtotal{grid-area:subtotal}
+    .fp-row-del{grid-area:del}
+    .fp-row-head .fp-h-name{grid-area:name}
+    .fp-row-head .fp-h-days{grid-area:days}
+    .fp-row-head .fp-h-budget{grid-area:budget}
+    .fp-row-subtotal{color:var(--ad-text-2);font-size:13px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+    .fp-row-head .fp-row-subtotal{color:var(--ad-text-3);font-size:12px}
+    .fp-row .layui-input{width:100%;height:32px;padding:0 8px;font-size:13px;line-height:32px}
+    .fp-row.is-error .layui-input{border-color:var(--ad-danger-fg)}
+    .fp-row-label{display:none}
+    .fp-row-del{display:inline-grid;place-items:center;width:28px;height:28px;padding:0;border:1px solid var(--ad-border);border-radius:var(--ad-radius-md);background:var(--ad-surface);color:var(--ad-text-3);cursor:pointer}
+    .fp-row-del:hover{border-color:var(--ad-danger-border);background:var(--ad-danger-bg);color:var(--ad-danger-fg)}
+    .fp-rows-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px}
+    .fp-rows-total{color:var(--ad-text-3);font-size:12px}
+    .fp-rows-total strong{margin:0 2px;color:var(--ad-text);font-size:15px;font-variant-numeric:tabular-nums}
+
+    .fp-wizard{padding:20px;border:1px solid var(--ad-border);border-radius:var(--ad-radius-lg);background:var(--ad-surface)}
+    .fp-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 20px;padding:0;list-style:none}
+    .fp-step{display:flex;align-items:center;gap:10px;min-width:0;padding:10px 12px;border:1px solid var(--ad-border);border-radius:var(--ad-radius-md);background:var(--ad-surface-muted);color:var(--ad-text-3)}
+    .fp-step-dot{display:inline-grid;place-items:center;flex-shrink:0;width:24px;height:24px;border:1px solid var(--ad-border-strong);border-radius:var(--ad-radius-pill);background:var(--ad-surface);color:var(--ad-text-3);font-size:12px;font-weight:600}
+    .fp-step strong{display:block;color:var(--ad-text-2);font-size:13px;font-weight:600;line-height:1.4}
+    .fp-step small{display:block;color:var(--ad-text-3);font-size:11px;line-height:1.4}
+    .fp-step.is-active{border-color:var(--ad-primary-soft-border);background:var(--ad-primary-soft)}
+    .fp-step.is-active .fp-step-dot{border-color:var(--ad-primary);background:var(--ad-primary);color:#fff}
+    .fp-step.is-active strong{color:var(--ad-primary-soft-text)}
+    .fp-step.is-done .fp-step-dot{border-color:var(--ad-success-border);background:var(--ad-success-bg);color:var(--ad-success-fg)}
+    .fp-step-panel{padding-top:4px}
+    .fp-review{display:flex;flex-direction:column;gap:12px}
+    .fp-review-card{padding:12px 14px;border:1px solid var(--ad-border);border-radius:var(--ad-radius-md);background:var(--ad-surface-muted)}
+    .fp-review-card h4{margin:0 0 6px;color:var(--ad-text);font-size:13px;font-weight:600}
+    .fp-review-card .ad-desc-list>div{padding:6px 0}
+    .fp-wizard-actions{margin-top:16px;padding-top:14px;border-top:1px solid var(--ad-divider)}
+
+    .fp-check-group{display:flex;flex-wrap:wrap;gap:10px 22px;padding:2px 0}
+    .fp-check-group .layui-form-checkbox{margin:0}
+    .fp-layout .ad-field.is-error .layui-form-checkbox[lay-skin="primary"]>i{border-color:var(--ad-danger-fg)}
+    .fp-upload-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:18px 14px;border:1px dashed var(--ad-border-strong);border-radius:var(--ad-radius-md);background:var(--ad-surface-muted);color:var(--ad-text-3);text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
+    .fp-upload-drop:hover,.fp-upload-drop:focus-visible,.fp-upload-drop[lay-over]{border-color:var(--ad-primary);background:var(--ad-primary-soft);outline:none}
+    .fp-upload-drop .layui-icon{color:var(--ad-primary);font-size:26px;line-height:1}
+    .fp-upload-drop strong{color:var(--ad-text-2);font-size:13px;font-weight:600}
+    .fp-upload-drop span{font-size:12px;line-height:1.5}
+    .fp-upload-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin:10px 0 0;padding:0;list-style:none}
+    .fp-upload-item{display:flex;align-items:center;gap:10px;min-width:0;padding:8px 10px;border:1px solid var(--ad-border);border-radius:var(--ad-radius-md);background:var(--ad-surface)}
+    .fp-upload-thumb{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;overflow:hidden;border-radius:var(--ad-radius-sm);background:var(--ad-surface-muted);color:var(--ad-primary)}
+    .fp-upload-thumb img{width:100%;height:100%;object-fit:cover}
+    .fp-upload-info{flex:1 1 auto;min-width:0}
+    .fp-upload-info strong{display:block;overflow:hidden;color:var(--ad-text-2);font-size:12px;font-weight:600;text-overflow:ellipsis;white-space:nowrap}
+    .fp-upload-info span{display:block;margin-top:2px;color:var(--ad-text-3);font-size:11px}
+    .fp-upload-remove{flex:0 0 auto;padding:2px 6px;border:0;border-radius:var(--ad-radius-sm);background:transparent;color:var(--ad-text-3);font-size:12px;cursor:pointer}
+    .fp-upload-remove:hover{background:var(--ad-danger-bg);color:var(--ad-danger-fg)}
+
+    @media (max-width:1279px){
+      .fp-layout{grid-template-columns:minmax(0,1fr)}
+      .fp-side{position:static}
+    }
+    @media (max-width:767px){
+      .fp-grid-2{grid-template-columns:1fr}
+      .fp-steps{grid-template-columns:1fr;gap:8px}
+      .fp-step{padding:8px 10px}
+    }
+    @media (max-width:640px){
+      .fp-row-head{display:none}
+      .fp-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 82px;grid-template-areas:"name name del" "days budget subtotal";row-gap:8px;align-items:end;padding:12px 0}
+      .fp-row-label{display:block;margin-bottom:4px;color:var(--ad-text-3);font-size:11px;line-height:1.4}
+      .fp-row-del{justify-self:end;align-self:start}
+      .fp-row-subtotal{padding-bottom:6px;font-size:12px}
+      .layui-laydate.layui-laydate-range{width:auto;max-width:calc(100vw - 16px);overflow-x:auto;white-space:nowrap;left:8px!important;-webkit-overflow-scrolling:touch}
+      .layui-laydate.layui-laydate-range .layui-laydate-main{width:272px;max-width:none}
+    }
+    @media (max-width:575px){
+      .fp-wizard{padding:16px}
+      .fp-wizard-actions .layui-btn{flex:1 1 auto}
+    }
+  </style>
+</head>
+<body class="ad-app" data-page="form-practice">
+  <div class="layui-layout layui-layout-admin">
+    <div class="layui-body">
+      <main class="ad-main">
+        <div class="ad-container">
+          <div class="ad-docs-layout">
+            <div class="ad-docs-main">
+              <header class="ad-page-head">
+                <div>
+                  <h1>表单综合实战业务</h1>
+                  <p class="ad-page-desc">把联动字段、条件必填、复选框组、多选下拉、文件上传预览、日期范围、动态明细、实时摘要与无障碍校验组合为可落地的业务表单，并附带分步向导示例。</p>
+                </div>
+                <div class="ad-page-actions">
+                  <a class="layui-btn layui-btn-primary" href="form.html">上一节：表单集合</a>
+                  <a class="layui-btn" href="table.html">下一节：数据查询与表格</a>
+                </div>
+              </header>
+
+              <section class="ad-doc-section" id="form-practice-main-sec">
+                <div class="ad-doc-section-head">
+                  <h2>综合立项申请：联动字段 + 动态明细 + 实时摘要</h2>
+                  <p class="ad-doc-section-desc">切换「内容形态」会显示对应的条件字段；题材多选支持搜索/全选，分发渠道使用 Layui 复选框组，素材上传仅本地预览；阶段排期明细可增删并实时合计，校验阶段预算不超过总预算；提交失败聚焦顶部错误摘要，成功后打开白底回执弹层。</p>
+                </div>
+
+                <div class="ad-demo fp-demo" data-demo="form-practice-main" data-title="综合立项申请：条件联动 + 复选框组 + 多选下拉 + 日期范围 + 文件上传预览 + 动态明细 + 校验弹层" data-tags="form,upload,laydate,动态明细,A11y">
+                  <div class="ad-demo-stage-muted">
+                    <form class="layui-form fp-layout" id="fpMainForm" lay-filter="fpMainForm" autocomplete="off" novalidate>
+                      <div class="fp-main">
+                        <div class="ad-form-errors" id="fpErrors" role="alert" tabindex="-1" hidden></div>
+
+                        <section class="ad-card">
+                          <div class="ad-card-head">
+                            <div class="ad-step-head">
+                              <span class="ad-step-num">01</span>
+                              <div>
+                                <h3 class="ad-card-title">立项基础信息</h3>
+                                <p class="ad-card-desc">带 * 为必填项；失焦或提交时校验，失败字段会同步 aria-invalid。</p>
+                              </div>
+                            </div>
+                            <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" id="fpFill"><i class="layui-icon layui-icon-edit" aria-hidden="true"></i> 填入示例</button>
+                          </div>
+                          <div class="ad-form-grid">
+                            <div class="ad-field" data-field="fpName">
+                              <div class="ad-label-row">
+                                <label class="ad-label" for="fpName">项目名称 <span class="ad-required">*</span></label>
+                                <span class="ad-char-count"><span id="fpNameCount">0</span> / 30</span>
+                              </div>
+                              <input type="text" id="fpName" name="fpName" class="layui-input" maxlength="30" placeholder="例如：雾港来信" aria-describedby="fpNameHint err-fpName">
+                              <span class="ad-field-hint" id="fpNameHint">2–30 个字符，将展示在申请列表与右侧摘要中。</span>
+                              <span class="ad-field-error" id="err-fpName" hidden></span>
+                            </div>
+                            <div class="ad-field" data-field="fpOwner">
+                              <label class="ad-label" for="fpOwner">项目负责人 <span class="ad-required">*</span></label>
+                              <select id="fpOwner" name="fpOwner" lay-filter="fpOwner" aria-describedby="err-fpOwner">
+                                <option value="">请选择负责人</option>
+                                <option value="沈砚">沈砚 · 悬疑组</option>
+                                <option value="顾砚秋">顾砚秋 · 古言组</option>
+                                <option value="林深">林深 · 科幻组</option>
+                                <option value="周既白">周既白 · 现实组</option>
+                              </select>
+                              <span class="ad-field-error" id="err-fpOwner" hidden></span>
+                            </div>
+                          </div>
+
+                          <div class="ad-field ad-mt-md" data-field="fpType">
+                            <span class="ad-label">内容形态 <span class="ad-required">*</span></span>
+                            <div class="ad-choice-pills" role="radiogroup" aria-label="内容形态">
+                              <label class="ad-choice ad-choice-pill"><input type="radio" name="fpType" value="novel" lay-ignore checked><span>连载小说</span></label>
+                              <label class="ad-choice ad-choice-pill"><input type="radio" name="fpType" value="drama" lay-ignore><span>互动短剧</span></label>
+                              <label class="ad-choice ad-choice-pill"><input type="radio" name="fpType" value="audio" lay-ignore><span>有声书</span></label>
+                            </div>
+                            <div class="ad-form-grid ad-mt-sm" data-type-panel="novel">
+                              <div class="ad-field" data-field="fpChapters">
+                                <label class="ad-label" for="fpChapters">目标章节数 <span class="ad-required">*</span></label>
+                                <input type="number" id="fpChapters" class="layui-input" min="1" max="500" step="1" inputmode="numeric" placeholder="1–500">
+                                <span class="ad-field-error" id="err-fpChapters" hidden></span>
+                              </div>
+                              <div class="ad-field" data-field="fpWords">
+                                <label class="ad-label" for="fpWords">每章字数 <span class="ad-required">*</span></label>
+                                <select id="fpWords" lay-filter="fpWords">
+                                  <option value="">请选择每章字数</option>
+                                  <option value="2 千字">约 2 千字</option>
+                                  <option value="3 千字">约 3 千字</option>
+                                  <option value="4 千字">约 4 千字</option>
+                                </select>
+                                <span class="ad-field-error" id="err-fpWords" hidden></span>
+                              </div>
+                            </div>
+                            <div class="ad-form-grid ad-mt-sm" data-type-panel="drama" hidden>
+                              <div class="ad-field" data-field="fpEpisodes">
+                                <label class="ad-label" for="fpEpisodes">总集数 <span class="ad-required">*</span></label>
+                                <input type="number" id="fpEpisodes" class="layui-input" min="1" max="200" step="1" inputmode="numeric" placeholder="1–200">
+                                <span class="ad-field-error" id="err-fpEpisodes" hidden></span>
+                              </div>
+                              <div class="ad-field" data-field="fpDuration">
+                                <label class="ad-label" for="fpDuration">单集时长（分钟） <span class="ad-required">*</span></label>
+                                <input type="number" id="fpDuration" class="layui-input" min="1" max="120" step="1" inputmode="numeric" placeholder="1–120">
+                                <span class="ad-field-error" id="err-fpDuration" hidden></span>
+                              </div>
+                            </div>
+                            <div class="ad-form-grid ad-mt-sm" data-type-panel="audio" hidden>
+                              <div class="ad-field" data-field="fpAudioEpisodes">
+                                <label class="ad-label" for="fpAudioEpisodes">总集数 <span class="ad-required">*</span></label>
+                                <input type="number" id="fpAudioEpisodes" class="layui-input" min="1" max="500" step="1" inputmode="numeric" placeholder="1–500">
+                                <span class="ad-field-error" id="err-fpAudioEpisodes" hidden></span>
+                              </div>
+                              <div class="ad-field" data-field="fpStyle">
+                                <label class="ad-label" for="fpStyle">演播形式 <span class="ad-required">*</span></label>
+                                <select id="fpStyle" lay-filter="fpStyle">
+                                  <option value="">请选择演播形式</option>
+                                  <option value="单人演播">单人演播</option>
+                                  <option value="双人对话">双人对话</option>
+                                  <option value="多人广播剧">多人广播剧</option>
+                                </select>
+                                <span class="ad-field-error" id="err-fpStyle" hidden></span>
+                              </div>
+                            </div>
+                          </div>
+                        </section>
+
+                        <section class="ad-card">
+                          <div class="ad-card-head">
+                            <div class="ad-step-head">
+                              <span class="ad-step-num">02</span>
+                              <div>
+                                <h3 class="ad-card-title">题材、档期与预算</h3>
+                                <p class="ad-card-desc">多选下拉支持搜索与全选；日期范围、金额边界与跨字段校验统一在提交时汇总。</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="fp-grid-2">
+                            <div class="ad-field" data-field="fpGenres">
+                              <span class="ad-label">内容题材（多选） <span class="ad-required">*</span></span>
+                              <div class="ad-multi-select" id="fpGenreSelect">
+                                <button type="button" class="ad-multi-trigger" id="fpGenreTrigger" aria-haspopup="listbox" aria-expanded="false" aria-describedby="err-fpGenres">
+                                  <span class="ad-multi-value" id="fpGenreValue">请选择题材</span>
+                                  <i class="layui-icon layui-icon-down" aria-hidden="true"></i>
+                                </button>
+                                <div class="ad-multi-panel" id="fpGenrePanel" role="listbox" aria-multiselectable="true" hidden>
+                                  <div class="ad-multi-search">
+                                    <i class="layui-icon layui-icon-search" aria-hidden="true"></i>
+                                    <input type="text" id="fpGenreSearch" class="ad-multi-search-input" placeholder="搜索题材…" aria-label="搜索题材选项">
+                                  </div>
+                                  <div class="ad-multi-panel-head">
+                                    <label class="ad-multi-option ad-multi-all">
+                                      <input type="checkbox" lay-ignore id="fpGenreAll">
+                                      <span>全选当前可见项</span>
+                                      <span class="ad-multi-count" id="fpGenreCount">0 / 6</span>
+                                    </label>
+                                  </div>
+                                  <div class="ad-multi-options" id="fpGenreOptions">
+                                    <label class="ad-multi-option" data-label="都市悬疑"><input type="checkbox" lay-ignore value="都市悬疑"> 都市悬疑</label>
+                                    <label class="ad-multi-option" data-label="科幻未来"><input type="checkbox" lay-ignore value="科幻未来"> 科幻未来</label>
+                                    <label class="ad-multi-option" data-label="古言权谋"><input type="checkbox" lay-ignore value="古言权谋"> 古言权谋</label>
+                                    <label class="ad-multi-option" data-label="现实情感"><input type="checkbox" lay-ignore value="现实情感"> 现实情感</label>
+                                    <label class="ad-multi-option" data-label="仙侠修真"><input type="checkbox" lay-ignore value="仙侠修真"> 仙侠修真</label>
+                                    <label class="ad-multi-option" data-label="奇幻冒险"><input type="checkbox" lay-ignore value="奇幻冒险"> 奇幻冒险</label>
+                                  </div>
+                                  <p class="ad-multi-empty" id="fpGenreEmpty" hidden>没有匹配的题材</p>
+                                </div>
+                              </div>
+                              <span class="ad-field-error" id="err-fpGenres" hidden></span>
+                            </div>
+                            <div class="ad-field" data-field="fpPeriod">
+                              <label class="ad-label" for="fpPeriod">计划周期 <span class="ad-required">*</span></label>
+                              <input type="text" id="fpPeriod" class="layui-input" placeholder="开始日期 - 结束日期" readonly aria-describedby="err-fpPeriod">
+                              <span class="ad-field-hint">点击选择起止日期，用于审批排期参考。</span>
+                              <span class="ad-field-error" id="err-fpPeriod" hidden></span>
+                            </div>
+                            <div class="ad-field" data-field="fpBudget">
+                              <label class="ad-label" for="fpBudget">项目总预算（元） <span class="ad-required">*</span></label>
+                              <input type="number" id="fpBudget" class="layui-input" min="1" step="1" inputmode="numeric" placeholder="例如：60000" aria-describedby="fpBudgetHint err-fpBudget">
+                              <span class="ad-field-hint" id="fpBudgetHint">阶段预算合计不能超过项目总预算。</span>
+                              <span class="ad-field-error" id="err-fpBudget" hidden></span>
+                            </div>
+                            <div class="ad-field">
+                              <span class="ad-label">发布策略 <span class="ad-required">*</span></span>
+                              <div class="fp-grid-2" role="radiogroup" aria-label="发布策略">
+                                <label class="ad-choice ad-choice-block is-checked">
+                                  <input type="radio" name="fpPolicy" value="steady" lay-ignore checked>
+                                  <span class="ad-choice-title">稳步连载</span>
+                                  <span class="ad-choice-desc">按周更新，优先保证质量与读者留存。</span>
+                                </label>
+                                <label class="ad-choice ad-choice-block">
+                                  <input type="radio" name="fpPolicy" value="burst" lay-ignore>
+                                  <span class="ad-choice-title">集中爆发</span>
+                                  <span class="ad-choice-desc">集中资源首月连更，适合冲刺榜单。</span>
+                                </label>
+                                <label class="ad-choice ad-choice-block">
+                                  <input type="radio" name="fpPolicy" value="test" lay-ignore>
+                                  <span class="ad-choice-title">测试投放</span>
+                                  <span class="ad-choice-desc">先投 3 万字验证数据，再决定是否加码。</span>
+                                </label>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="ad-switch-row ad-mt-md">
+                            <div>
+                              <strong>启用 AI 辅助</strong>
+                              <p class="ad-field-hint">开启后可选择辅助环节，摘要会同步展示，但不会自动替代人工终审。</p>
+                            </div>
+                            <input type="checkbox" lay-skin="switch" lay-text="ON|OFF" lay-filter="fpAiSwitch" id="fpAi">
+                          </div>
+                          <div class="ad-field ad-mt-md" id="fpAiPanel" hidden>
+                            <label class="ad-label" for="fpAiScope">AI 辅助范围</label>
+                            <select id="fpAiScope" lay-filter="fpAiScope">
+                              <option value="大纲与细纲">大纲与细纲</option>
+                              <option value="正文初稿">正文初稿</option>
+                              <option value="润色与校对">润色与校对</option>
+                              <option value="全流程辅助">全流程辅助</option>
+                            </select>
+                          </div>
+
+                          <div class="ad-field ad-mt-md" data-field="fpBrief">
+                            <div class="ad-label-row">
+                              <label class="ad-label" for="fpBrief">项目简介 <span class="ad-required">*</span></label>
+                              <span class="ad-char-count"><span id="fpBriefCount">0</span> / 200</span>
+                            </div>
+                            <textarea id="fpBrief" class="layui-textarea" rows="3" maxlength="200" placeholder="10–200 字：说明核心卖点、目标读者与交付目标" aria-describedby="fpBriefHint err-fpBrief"></textarea>
+                            <span class="ad-field-hint" id="fpBriefHint">至少 10 个字符，审批人会在回执弹层看到项目摘要。</span>
+                            <span class="ad-field-error" id="err-fpBrief" hidden></span>
+                          </div>
+                        </section>
+
+                        <section class="ad-card">
+                          <div class="ad-card-head">
+                            <div class="ad-step-head">
+                              <span class="ad-step-num">03</span>
+                              <div>
+                                <h3 class="ad-card-title">阶段排期明细</h3>
+                                <p class="ad-card-desc">动态增删阶段行；每行校验阶段名称、天数与预算，合计实时回写右侧摘要。</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="fp-rows" id="fpRowList">
+                            <div class="fp-row-head" aria-hidden="true">
+                              <span class="fp-h-name">阶段名称</span>
+                              <span class="fp-h-days">计划天数</span>
+                              <span class="fp-h-budget">阶段预算（元）</span>
+                              <span class="fp-row-subtotal fp-h-subtotal">小计</span>
+                              <span></span>
+                            </div>
+                            <div class="fp-row" data-row-id="1">
+                              <div class="fp-cell-name">
+                                <label class="fp-row-label" for="fpRowName1">阶段名称</label>
+                                <input type="text" id="fpRowName1" class="layui-input fp-row-name" maxlength="20" placeholder="例如：大纲评审" aria-label="阶段名称">
+                              </div>
+                              <div class="fp-cell-days">
+                                <label class="fp-row-label" for="fpRowDays1">计划天数</label>
+                                <input type="number" id="fpRowDays1" class="layui-input fp-row-days" min="1" max="365" step="1" inputmode="numeric" placeholder="天数" aria-label="计划天数">
+                              </div>
+                              <div class="fp-cell-budget">
+                                <label class="fp-row-label" for="fpRowBudget1">阶段预算（元）</label>
+                                <input type="number" id="fpRowBudget1" class="layui-input fp-row-budget" min="0" step="100" inputmode="numeric" placeholder="金额" aria-label="阶段预算">
+                              </div>
+                              <div class="fp-row-subtotal" data-subtotal="1">0 元</div>
+                              <button type="button" class="fp-row-del" aria-label="删除第 1 个阶段" title="删除阶段"><i class="layui-icon layui-icon-delete" aria-hidden="true"></i></button>
+                            </div>
+                          </div>
+                          <div class="fp-rows-bar">
+                            <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" id="fpAddRow"><i class="layui-icon layui-icon-addition" aria-hidden="true"></i> 添加阶段</button>
+                            <span class="fp-rows-total">阶段预算合计 <strong id="fpRowsTotal">0</strong> 元</span>
+                          </div>
+                          <span class="ad-field-error" id="err-fpRows" hidden></span>
+                        </section>
+
+                        <section class="ad-card">
+                          <div class="ad-card-head">
+                            <div class="ad-step-head">
+                              <span class="ad-step-num">04</span>
+                              <div>
+                                <h3 class="ad-card-title">分发渠道与项目素材</h3>
+                                <p class="ad-card-desc">Layui 原生复选框组负责渠道多选；上传组件关闭自动上传，仅做本地校验与预览，不产生任何网络请求。</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="ad-field" data-field="fpChannels">
+                            <span class="ad-label" id="fpChannelsLabel">分发渠道（多选） <span class="ad-required">*</span></span>
+                            <div class="fp-check-group" role="group" aria-labelledby="fpChannelsLabel" aria-describedby="err-fpChannels">
+                              <input type="checkbox" name="fpChannel" id="fpChannel1" value="站内推荐" title="站内推荐" lay-skin="primary" lay-filter="fpChannel">
+                              <input type="checkbox" name="fpChannel" id="fpChannel2" value="公众号" title="公众号" lay-skin="primary" lay-filter="fpChannel">
+                              <input type="checkbox" name="fpChannel" id="fpChannel3" value="小红书" title="小红书" lay-skin="primary" lay-filter="fpChannel">
+                              <input type="checkbox" name="fpChannel" id="fpChannel4" value="抖音" title="抖音" lay-skin="primary" lay-filter="fpChannel">
+                              <input type="checkbox" name="fpChannel" id="fpChannel5" value="B 站" title="B 站" lay-skin="primary" lay-filter="fpChannel">
+                            </div>
+                            <span class="ad-field-hint">至少选择 1 个渠道；校验失败会同时显示在字段下方与顶部错误摘要。</span>
+                            <span class="ad-field-error" id="err-fpChannels" hidden></span>
+                          </div>
+
+                          <div class="ad-field ad-mt-md" data-field="fpUpload">
+                            <span class="ad-label">项目素材上传（选填，最多 3 个）</span>
+                            <div class="fp-upload-drop" id="fpUploadDrop" role="button" tabindex="0" aria-label="点击选择文件，或将文件拖到此处" aria-describedby="fpUploadHint">
+                              <i class="layui-icon layui-icon-upload-drag" aria-hidden="true"></i>
+                              <strong>点击选择文件，或将文件拖到此处</strong>
+                              <span id="fpUploadHint">支持 JPG / PNG / WebP / PDF，单个不超过 2MB，最多 3 个文件</span>
+                            </div>
+                            <ul class="fp-upload-list" id="fpUploadList" aria-live="polite" hidden></ul>
+                            <span class="ad-field-hint">使用 Layui <code>upload.render</code> 的 <code>auto: false</code> 模式：文件仅保存在当前页面内存，刷新即清空。</span>
+                            <span class="ad-field-error" id="err-fpUpload" hidden></span>
+                          </div>
+                        </section>
+
+                        <section class="ad-card">
+                          <div class="ad-field" data-field="fpAgree">
+                            <label class="fp-agree">
+                              <input type="checkbox" id="fpAgree" lay-ignore>
+                              <span>我已确认预算与排期无误，并同意按《内容立项规范》提交审批 <span class="ad-required">*</span></span>
+                            </label>
+                            <span class="ad-field-error" id="err-fpAgree" hidden></span>
+                          </div>
+                          <div class="ad-form-actions ad-mt-md">
+                            <button type="button" class="layui-btn layui-btn-primary" id="fpReset">重置表单</button>
+                            <button type="submit" class="layui-btn" id="fpSubmit"><i class="layui-icon layui-icon-ok" aria-hidden="true"></i> 提交立项申请</button>
+                          </div>
+                        </section>
+                      </div>
+
+                      <aside class="fp-side">
+                        <section class="ad-card">
+                          <div class="ad-card-head">
+                            <div>
+                              <h3 class="ad-card-title">申请摘要</h3>
+                              <p class="ad-card-desc">随表单实时更新</p>
+                            </div>
+                            <span class="ad-tag ad-tag-primary">实时</span>
+                          </div>
+                          <div class="fp-progress">
+                            <div class="ad-progress-meta"><span>必填完成度</span><span id="fpProgressText">0 / 10</span></div>
+                            <div class="ad-meter" aria-hidden="true"><span class="ad-meter-fill ad-meter-primary" id="fpProgressBar"></span></div>
+                          </div>
+                          <div class="ad-summary-box ad-mt-md">
+                            <div class="ad-summary-title" id="fpSumName">未命名项目</div>
+                            <div class="ad-summary-meta" id="fpSumMeta">请选择内容形态与负责人</div>
+                          </div>
+                          <dl class="ad-desc-list ad-mt-md">
+                            <div><dt>内容形态</dt><dd id="fpSumType">连载小说</dd></div>
+                            <div><dt>题材</dt><dd id="fpSumGenres">未选择</dd></div>
+                            <div><dt>计划周期</dt><dd id="fpSumPeriod" class="ad-num">未选择</dd></div>
+                            <div><dt>阶段明细</dt><dd id="fpSumRows" class="ad-num">1 个阶段</dd></div>
+                            <div><dt>预算合计</dt><dd id="fpSumBudget" class="is-strong ad-num">0 元</dd></div>
+                            <div><dt>分发渠道</dt><dd id="fpSumChannels">未选择</dd></div>
+                            <div><dt>项目素材</dt><dd id="fpSumFiles">未上传</dd></div>
+                            <div><dt>发布策略</dt><dd id="fpSumPolicy">稳步连载</dd></div>
+                            <div><dt>AI 辅助</dt><dd id="fpSumAi">未开启</dd></div>
+                          </dl>
+                        </section>
+                      </aside>
+                    </form>
+                  </div>
+                </div>
+              </section>
+              <section class="ad-doc-section" id="form-wizard-sec">
+                <div class="ad-doc-section-head">
+                  <h2>分步创建向导：分步校验 + 汇总确认</h2>
+                  <p class="ad-doc-section-desc">把长表单拆成三步：每一步只校验当前面板，通过后才能进入下一步；最后一步汇总只读信息，确认后弹出回执并在完成时重置向导。</p>
+                </div>
+
+                <div class="ad-demo fp-demo" data-demo="form-wizard" data-title="三步创建向导：分步校验 + 上一步/下一步 + 汇总提交" data-tags="form,laydate,分步向导">
+                  <div class="ad-demo-stage-muted">
+                    <form class="layui-form fp-wizard" id="fpWizard" lay-filter="fpWizard" autocomplete="off" novalidate>
+                      <ol class="fp-steps" aria-label="创建步骤">
+                        <li class="fp-step is-active" data-step="1">
+                          <span class="fp-step-dot">1</span>
+                          <div><strong>基础信息</strong><small>名称与负责人</small></div>
+                        </li>
+                        <li class="fp-step" data-step="2">
+                          <span class="fp-step-dot">2</span>
+                          <div><strong>排期与预算</strong><small>日期与金额</small></div>
+                        </li>
+                        <li class="fp-step" data-step="3">
+                          <span class="fp-step-dot">3</span>
+                          <div><strong>确认提交</strong><small>核对后提交</small></div>
+                        </li>
+                      </ol>
+
+                      <div class="fp-step-panel" data-panel="1">
+                        <div class="ad-form-grid">
+                          <div class="ad-field" data-field="fpwTitle">
+                            <label class="ad-label" for="fpwTitle">任务名称 <span class="ad-required">*</span></label>
+                            <input type="text" id="fpwTitle" class="layui-input" maxlength="24" placeholder="例如：秋季短剧剧本征集">
+                            <span class="ad-field-error" id="err-fpwTitle" hidden></span>
+                          </div>
+                          <div class="ad-field" data-field="fpwOwner">
+                            <label class="ad-label" for="fpwOwner">负责人 <span class="ad-required">*</span></label>
+                            <select id="fpwOwner" lay-filter="fpwOwner">
+                              <option value="">请选择负责人</option>
+                              <option value="沈砚">沈砚 · 悬疑组</option>
+                              <option value="顾砚秋">顾砚秋 · 古言组</option>
+                              <option value="林深">林深 · 科幻组</option>
+                              <option value="周既白">周既白 · 现实组</option>
+                            </select>
+                            <span class="ad-field-error" id="err-fpwOwner" hidden></span>
+                          </div>
+                        </div>
+                        <div class="ad-field ad-mt-md">
+                          <span class="ad-label">优先级</span>
+                          <div class="ad-choice-pills" role="radiogroup" aria-label="优先级">
+                            <label class="ad-choice ad-choice-pill"><input type="radio" name="fpwPriority" value="普通" lay-ignore checked><span>普通</span></label>
+                            <label class="ad-choice ad-choice-pill"><input type="radio" name="fpwPriority" value="加急" lay-ignore><span>加急</span></label>
+                            <label class="ad-choice ad-choice-pill"><input type="radio" name="fpwPriority" value="紧急" lay-ignore><span>紧急</span></label>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="fp-step-panel" data-panel="2" hidden>
+                        <div class="ad-form-grid">
+                          <div class="ad-field" data-field="fpwDate">
+                            <label class="ad-label" for="fpwDate">截止日期 <span class="ad-required">*</span></label>
+                            <input type="text" id="fpwDate" class="layui-input" placeholder="请选择日期" readonly>
+                            <span class="ad-field-error" id="err-fpwDate" hidden></span>
+                          </div>
+                          <div class="ad-field" data-field="fpwBudget">
+                            <label class="ad-label" for="fpwBudget">预算（元） <span class="ad-required">*</span></label>
+                            <input type="number" id="fpwBudget" class="layui-input" min="1" step="1" inputmode="numeric" placeholder="例如：50000">
+                            <span class="ad-field-error" id="err-fpwBudget" hidden></span>
+                          </div>
+                        </div>
+                        <div class="ad-field ad-mt-md">
+                          <label class="ad-label" for="fpwNote">补充说明（选填）</label>
+                          <textarea id="fpwNote" class="layui-textarea" rows="2" maxlength="80" placeholder="可填写交付标准、验收口径等"></textarea>
+                        </div>
+                      </div>
+
+                      <div class="fp-step-panel" data-panel="3" hidden>
+                        <div class="fp-review" id="fpwReview"></div>
+                      </div>
+
+                      <div class="ad-form-actions fp-wizard-actions">
+                        <button type="button" class="layui-btn layui-btn-primary" id="fpwPrev" hidden>上一步</button>
+                        <button type="button" class="layui-btn" id="fpwNext">下一步</button>
+                        <button type="button" class="layui-btn" id="fpwSubmit" hidden>确认提交</button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </section>
+
+              <section class="ad-doc-section" id="form-api-sec">
+                <div class="ad-doc-section-head">
+                  <h2>实战要点与 API 速查</h2>
+                  <p class="ad-doc-section-desc">示例中的页面专属 CSS 与 JS 均写在当前 HTML 内，复用 <code>admin.css</code> 的 token 与组件类；接入真实项目时替换数据来源即可。</p>
+                </div>
+                <div class="ad-api-wrap">
+                  <table class="ad-api-table">
+                    <thead>
+                      <tr>
+                        <th>要点</th>
+                        <th>关键调用</th>
+                        <th>说明</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>条件联动字段</td>
+                        <td><code>input[name="fpType"]</code> change + 切换面板 <code>hidden</code></td>
+                        <td>校验时只读取当前激活面板的字段，隐藏面板不参与必填；切换后同步刷新摘要与进度。</td>
+                      </tr>
+                      <tr>
+                        <td>自定义多选与单选</td>
+                        <td><code>lay-ignore</code> + 手动同步状态类</td>
+                        <td>原生控件保留键盘与读屏语义，外层触发按钮维护 <code>aria-expanded</code>，ESC 或点击外部关闭面板。</td>
+                      </tr>
+                      <tr>
+                        <td>日期范围</td>
+                        <td><code>laydate.render({ elem: '#fpPeriod', range: true })</code></td>
+                        <td>表单以 <code>开始 - 结束</code> 文本回填，校验通过后再拆分使用；<code>done</code> 回调中可清错并刷新摘要。</td>
+                      </tr>
+                      <tr>
+                        <td>复选框组与重渲染</td>
+                        <td><code>form.on('checkbox(fpChannel)')</code> + <code>form.render('checkbox')</code></td>
+                        <td>一组同名 <code>lay-skin="primary"</code> 复选框；原生表单 <code>reset()</code> 或程序赋值后调用 <code>form.render('checkbox')</code> 同步 Layui 渲染状态，校验按选中数量判断。</td>
+                      </tr>
+                      <tr>
+                        <td>本地文件上传预览</td>
+                        <td><code>upload.render({ auto: false, choose })</code> + <code>obj.preview()</code></td>
+                        <td>受 <code>exts</code>、<code>size</code>、<code>number</code> 校验；<code>choose</code> 中通过 <code>FileReader</code> 生成预览并维护内存文件列表，适合零后端演示，接入真实项目时再配置 <code>url</code>。</td>
+                      </tr>
+                      <tr>
+                        <td>动态明细行</td>
+                        <td>事件委托 <code>.on('click', '.fp-row-del')</code> + 唯一 <code>id</code></td>
+                        <td>每行输入使用独立 <code>id</code> 供错误摘要定位；删除后重算小计与合计，至少保留一行。</td>
+                      </tr>
+                      <tr>
+                        <td>跨字段预算校验</td>
+                        <td>阶段预算合计 ≤ 项目总预算</td>
+                        <td>校验失败时错误同时显示在摘要顶部与明细区，避免只在一个位置提示导致漏看。</td>
+                      </tr>
+                      <tr>
+                        <td>错误摘要与聚焦</td>
+                        <td><code>role="alert"</code> + <code>tabindex="-1"</code> + <code>focus()</code></td>
+                        <td>提交失败时写入错误列表并聚焦摘要；点击条目会滚动并聚焦对应控件，Layui 下拉则聚焦其搜索输入框。</td>
+                      </tr>
+                      <tr>
+                        <td>成功回执弹层</td>
+                        <td><code>layer.open({ type: 1, skin: 'ad-layer ad-layer-flush' })</code></td>
+                        <td>弹层宽度按视口计算避免窄屏溢出；<code>end</code> 回调释放提交锁，<code>btn2</code> 执行“完成并重置”。</td>
+                      </tr>
+                      <tr>
+                        <td>分步向导</td>
+                        <td>步骤状态数组 + 面板 <code>hidden</code></td>
+                        <td>每次只校验当前步骤；进入确认步骤时生成只读摘要，提交成功后回到第一步。</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="ad-callout">
+                  <i class="layui-icon layui-icon-tips" aria-hidden="true"></i>
+                  <div>真实项目中请把前端校验当作体验优化，服务端仍需重新校验必填、金额边界与权限；示例提交仅演示交互，不发网络请求。</div>
+                </div>
+              </section>
+
+              <footer class="ad-footer" id="pageFooter"></footer>
+            </div>
+
+            <aside class="ad-docs-toc" aria-label="本页目录">
+              <div class="ad-docs-toc-card">
+                <div class="ad-docs-toc-title">本页目录</div>
+                <a href="#form-practice-main-sec">综合立项申请</a>
+                <a href="#form-wizard-sec">分步创建向导</a>
+                <a href="#form-api-sec">实战要点与 API 速查</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/layui/layui.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/docs-kit.js"></script>
+  <script>
+(function () {
+  'use strict';
+
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  var mainSnippet = [
+    "layui.use(['form', 'layer', 'laydate', 'upload'], function () {",
+    "  var $ = layui.$, form = layui.form, layer = layui.layer, laydate = layui.laydate, upload = layui.upload;",
+    "",
+    "  // 1. 内容形态联动：只展示当前形态的参数面板",
+    "  $('input[name=\"fpType\"]').on('change', function () {",
+    "    $('[data-type-panel]').prop('hidden', true);",
+    "    $('[data-type-panel=\"' + this.value + '\"]').prop('hidden', false);",
+    "    refreshSummary();",
+    "  });",
+    "",
+    "  // 2. 日期范围与多选下拉：值变化后清错并刷新摘要",
+    "  laydate.render({",
+    "    elem: '#fpPeriod', type: 'date', range: true, trigger: 'click',",
+    "    done: function () { clearFieldError('fpPeriod'); refreshSummary(); }",
+    "  });",
+    "  $('#fpGenrePanel').on('change', '#fpGenreOptions input', syncGenres);",
+    "",
+    "  // 3. 动态明细行：事件委托 + 行内小计实时回写",
+    "  $('#fpAddRow').on('click', function () { appendRow('', '', ''); });",
+    "  $('#fpRowList').on('click', '.fp-row-del', function () {",
+    "    if ($('#fpRowList .fp-row').length <= 1) return layer.msg('至少保留一个阶段明细');",
+    "    $(this).closest('.fp-row').remove();",
+    "    renumberRows(); syncRowTotals();",
+    "  }).on('input', '.fp-row-name, .fp-row-days, .fp-row-budget', function () {",
+    "    $(this).closest('.fp-row').removeClass('is-error');",
+    "    syncRowTotals();",
+    "  });",
+    "",
+    "  // 4. Layui 复选框组与本地文件上传（auto: false 不请求服务器）",
+    "  form.on('checkbox(fpChannel)', function () { clearFieldError('fpChannels'); refreshSummary(); });",
+    "  upload.render({",
+    "    elem: '#fpUploadDrop', auto: false, accept: 'file',",
+    "    exts: 'jpg|jpeg|png|webp|pdf', acceptMime: 'image/jpeg,image/png,image/webp,application/pdf',",
+    "    size: 2048, multiple: true, number: 3,",
+    "    choose: function (obj) {",
+    "      obj.preview(function (index, file, result) { addLocalFile(file, result); });",
+    "    }",
+    "  });",
+    "  $('#fpUploadList').on('click', '.fp-upload-remove', function () { removeLocalFile(this.getAttribute('data-index')); });",
+    "",
+    "  // 5. 提交校验：错误列表 → 顶部 role=alert 摘要 + 字段内联错误",
+    "  function validateMain() {",
+    "    clearAllErrors();",
+    "    var errors = [];",
+    "    if ($.trim($('#fpName').val()).length < 2) {",
+    "      showFieldError('fpName', '请输入 2–30 个字符');",
+    "      errors.push({ focus: 'fpName', label: '项目名称', message: '请输入 2–30 个字符' });",
+    "    }",
+    "    if (!$('#fpOwner').val()) {",
+    "      showFieldError('fpOwner', '请选择负责人');",
+    "      errors.push({ focus: 'fpOwner', label: '项目负责人', message: '请选择负责人' });",
+    "    }",
+    "    // ...其余字段：形态参数、题材、计划周期、预算、明细行、简介、确认勾选",
+    "    renderMainErrors(errors); // 写入摘要并 focus()，失败字段设置 aria-invalid",
+    "    return errors.length === 0;",
+    "  }",
+    "  $('#fpMainForm').on('submit', function (e) {",
+    "    e.preventDefault();",
+    "    if (!validateMain()) return;",
+    "    layer.open({",
+    "      type: 1, title: false, closeBtn: 1, shadeClose: true,",
+    "      area: [Math.max(280, Math.min(440, window.innerWidth - 24)) + 'px', 'auto'],",
+    "      skin: 'ad-layer ad-layer-flush', content: receiptHtml(),",
+    "      btn: ['继续修改', '完成并重置'],",
+    "      yes: function (i) { layer.close(i); },",
+    "      btn2: function (i) { resetMain(); layer.close(i); return false; },",
+    "      end: function () { mainBusy = false; }",
+    "    });",
+    "  });",
+    "});"
+  ].join('\n');
+
+  var wizardSnippet = [
+    "layui.use(['form', 'layer', 'laydate'], function () {",
+    "  var $ = layui.$, layer = layui.layer, laydate = layui.laydate;",
+    "  var step = 1;",
+    "",
+    "  function renderStep() {",
+    "    $('#fpWizard .fp-step-panel').each(function () {",
+    "      $(this).prop('hidden', Number(this.getAttribute('data-panel')) !== step);",
+    "    });",
+    "    $('#fpWizard .fp-step').each(function () {",
+    "      var n = Number(this.getAttribute('data-step'));",
+    "      $(this).toggleClass('is-active', n === step).toggleClass('is-done', n < step);",
+    "    });",
+    "    $('#fpwPrev').prop('hidden', step === 1);",
+    "    $('#fpwNext').prop('hidden', step === 3);",
+    "    $('#fpwSubmit').prop('hidden', step !== 3);",
+    "    if (step === 3) renderReview();",
+    "  }",
+    "",
+    "  // 每次只校验当前步骤，通过后才允许前进",
+    "  $('#fpwNext').on('click', function () {",
+    "    if (!validateStep(step)) return;",
+    "    clearWizardErrors();",
+    "    step += 1;",
+    "    renderStep();",
+    "  });",
+    "  $('#fpwPrev').on('click', function () {",
+    "    clearWizardErrors();",
+    "    step -= 1;",
+    "    renderStep();",
+    "  });",
+    "  $('#fpwSubmit').on('click', function () {",
+    "    layer.open({",
+    "      type: 1, title: false, skin: 'ad-layer ad-layer-flush', content: receiptHtml(),",
+    "      btn: ['完成', '继续修改'],",
+    "      yes: function (i) { layer.close(i); resetWizard(); }",
+    "    });",
+    "  });",
+    "",
+    "  laydate.render({ elem: '#fpwDate', type: 'date', trigger: 'click' });",
+    "  $('#fpWizard').on('submit', function (e) {",
+    "    e.preventDefault();",
+    "    if (step < 3) $('#fpwNext').trigger('click'); else $('#fpwSubmit').trigger('click');",
+    "  });",
+    "  renderStep();",
+    "});"
+  ].join('\n');
+  if (window.DocsKit) {
+    window.DocsKit.registerJs({ 'form-practice-main': mainSnippet, 'form-wizard': wizardSnippet });
+  }
+
+  layui.use(['form', 'layer', 'laydate', 'upload'], function () {
+    var $ = layui.$, form = layui.form, layer = layui.layer, laydate = layui.laydate, upload = layui.upload;
+    var mainBusy = false;
+    var rowSeq = 1;
+    var fpFiles = [];
+    var FP_MAX_FILES = 3;
+    var FP_MAX_SIZE = 2048;
+    var TYPE_LABEL = { novel: '连载小说', drama: '互动短剧', audio: '有声书' };
+    var POLICY_LABEL = { steady: '稳步连载', burst: '集中爆发', test: '测试投放' };
+
+    function fieldWrap(name) { return $('[data-field="' + name + '"]'); }
+    function formatYuan(value) {
+      var n = Number(value);
+      if (!isFinite(n)) n = 0;
+      return n.toLocaleString('zh-CN', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    }
+    function intInRange(raw, min, max) {
+      if (String(raw == null ? '' : raw).trim() === '') return false;
+      var n = Number(raw);
+      return isFinite(n) && Math.floor(n) === n && n >= min && n <= max;
+    }
+    function selectedChannels() {
+      return $('input[name="fpChannel"]:checked').map(function () { return this.value; }).get();
+    }
+    function formatFileSize(bytes) {
+      var b = Number(bytes) || 0;
+      if (b >= 1024 * 1024) return (b / 1024 / 1024).toFixed(2) + ' MB';
+      if (b >= 1024) return Math.round(b / 1024) + ' KB';
+      return b + ' B';
+    }
+    function clearFieldError(name) {
+      var $wrap = fieldWrap(name);
+      $wrap.removeClass('is-error');
+      var $err = $('#err-' + name);
+      if ($err.length) $err.text('').prop('hidden', true);
+      $wrap.find('[aria-invalid]').removeAttr('aria-invalid');
+    }
+    function clearRowsError() {
+      $('#err-fpRows').text('').prop('hidden', true);
+      $('#fpRowList .fp-row').removeClass('is-error');
+    }
+    function showRowsError(message) {
+      $('#err-fpRows').text(message).prop('hidden', false);
+    }
+    function showFieldError(name, message) {
+      var $wrap = fieldWrap(name);
+      if (!$wrap.length) return;
+      $wrap.addClass('is-error');
+      var $err = $('#err-' + name);
+      if ($err.length) $err.text(message).prop('hidden', false);
+      var $control = $wrap.find('input:not([type="radio"]):not([type="checkbox"]):visible, textarea:visible').first();
+      if (!$control.length) $control = $wrap.find('button:visible').first();
+      if (!$control.length) $control = $wrap.find('input:not([type="radio"]):not([type="checkbox"]), select, textarea').first();
+      if (!$control.length) $control = $wrap.find('input[type="checkbox"]').first();
+      if ($control.length) $control.attr('aria-invalid', 'true');
+      $wrap.find('select').attr('aria-invalid', 'true');
+    }
+    function focusField(id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      var $target = $(el);
+      if (el.tagName === 'SELECT') {
+        var $next = $target.next('.layui-form-select');
+        if ($next.length) $target = $next.find('input').first();
+      } else if (el.type === 'checkbox' || el.type === 'radio') {
+        var $box = $target.next('.layui-form-checkbox, .layui-form-radio');
+        if ($box.length) $target = $box.attr('tabindex', '-1');
+      }
+      $target.trigger('focus');
+      if (el.scrollIntoView) el.scrollIntoView({ block: 'center' });
+    }
+
+    var fpGenres = (function () {
+      function options() { return $('#fpGenreOptions .ad-multi-option'); }
+      function visibleOptions() { return options().filter(function () { return !this.hidden; }); }
+      function sync() {
+        var $all = options().find('input');
+        var names = $all.filter(':checked').map(function () { return this.value; }).get();
+        var text = !names.length ? '请选择题材' : (names.length > 2 ? '已选 ' + names.length + ' 项：' + names.slice(0, 2).join('、') + ' 等' : '已选 ' + names.length + ' 项：' + names.join('、'));
+        $('#fpGenreValue').text(text);
+        $('#fpGenreCount').text(names.length + ' / ' + $all.length);
+        var $vis = visibleOptions().find('input');
+        var checkedVis = $vis.filter(':checked').length;
+        var allEl = document.getElementById('fpGenreAll');
+        allEl.checked = $vis.length > 0 && checkedVis === $vis.length;
+        allEl.indeterminate = checkedVis > 0 && checkedVis < $vis.length;
+        if (names.length) clearFieldError('fpGenres');
+      }
+      function close() {
+        $('#fpGenrePanel').prop('hidden', true);
+        $('#fpGenreTrigger').attr('aria-expanded', 'false');
+      }
+      function reset() {
+        $('#fpGenreOptions input').prop('checked', false);
+        $('#fpGenreSearch').val('');
+        options().prop('hidden', false);
+        $('#fpGenreEmpty').prop('hidden', true);
+        close();
+        sync();
+      }
+      $('#fpGenreTrigger').on('click', function (e) {
+        e.stopPropagation();
+        var willOpen = $('#fpGenrePanel').prop('hidden');
+        $('#fpGenrePanel').prop('hidden', !willOpen);
+        $(this).attr('aria-expanded', String(willOpen));
+        if (willOpen) {
+          $('#fpGenreSearch').val('');
+          options().prop('hidden', false);
+          $('#fpGenreEmpty').prop('hidden', true);
+          sync();
+          $('#fpGenreSearch').trigger('focus');
+        }
+      });
+      $('#fpGenrePanel').on('click', function (e) { e.stopPropagation(); });
+      $('#fpGenrePanel').on('change', '#fpGenreOptions input', function () {
+        sync();
+        refreshSummary();
+      });
+      $('#fpGenreAll').on('change', function () {
+        var checked = this.checked;
+        visibleOptions().find('input').prop('checked', checked);
+        sync();
+        refreshSummary();
+      });
+      $('#fpGenreSearch').on('input', function () {
+        var keyword = String(this.value || '').trim().toLowerCase();
+        var matched = 0;
+        options().each(function () {
+          var label = (this.getAttribute('data-label') || '').toLowerCase();
+          var hit = !keyword || label.indexOf(keyword) >= 0;
+          this.hidden = !hit;
+          if (hit) matched += 1;
+        });
+        $('#fpGenreEmpty').prop('hidden', matched > 0);
+        sync();
+      });
+      $('#fpGenreSearch').on('keydown', function (e) {
+        if (e.key === 'Enter') e.preventDefault();
+        if (e.key === 'Escape' || e.keyCode === 27) {
+          close();
+          $('#fpGenreTrigger').trigger('focus');
+        }
+      });
+      $(document).on('click', function () {
+        if (!$('#fpGenrePanel').prop('hidden')) close();
+      });
+      $(document).on('keydown', function (e) {
+        if ((e.key === 'Escape' || e.keyCode === 27) && !$('#fpGenrePanel').prop('hidden')) {
+          close();
+          $('#fpGenreTrigger').trigger('focus');
+        }
+      });
+      return { sync: sync, close: close, reset: reset };
+    })();
+
+    function renderFileList() {
+      var $list = $('#fpUploadList');
+      if (!fpFiles.length) {
+        $list.prop('hidden', true).empty();
+      } else {
+        var html = '';
+        fpFiles.forEach(function (file, index) {
+          var thumb = file.isImage
+            ? '<img src="' + esc(file.preview) + '" alt="">'
+            : '<i class="layui-icon layui-icon-file" aria-hidden="true"></i>';
+          html += '<li class="fp-upload-item">' +
+            '<span class="fp-upload-thumb">' + thumb + '</span>' +
+            '<span class="fp-upload-info"><strong title="' + esc(file.name) + '">' + esc(file.name) + '</strong><span>' + esc(file.ext.toUpperCase()) + ' · ' + esc(formatFileSize(file.size)) + '</span></span>' +
+            '<button type="button" class="fp-upload-remove" data-index="' + index + '" aria-label="移除文件 ' + esc(file.name) + '">移除</button>' +
+          '</li>';
+        });
+        $list.html(html).prop('hidden', false);
+      }
+      refreshSummary();
+    }
+    function addLocalFile(file, result) {
+      if (!file) return;
+      var duplicate = fpFiles.some(function (item) { return item.name === file.name && item.size === file.size; });
+      if (duplicate) {
+        layer.msg('已存在同名同大小的文件：' + file.name);
+        return;
+      }
+      var ext = String(file.name.split('.').pop() || '').toLowerCase();
+      var isImage = ['jpg', 'jpeg', 'png', 'webp'].indexOf(ext) >= 0;
+      fpFiles.push({ name: file.name, size: file.size, ext: ext, preview: isImage ? result : '', isImage: isImage });
+      renderFileList();
+    }
+    function removeLocalFile(rawIndex) {
+      var index = Number(rawIndex);
+      if (!isFinite(index) || index < 0 || index >= fpFiles.length) return;
+      fpFiles.splice(index, 1);
+      renderFileList();
+    }
+    upload.render({
+      elem: '#fpUploadDrop', id: 'fpUpload', auto: false,
+      accept: 'file', exts: 'jpg|jpeg|png|webp|pdf',
+      acceptMime: 'image/jpeg,image/png,image/webp,application/pdf',
+      size: FP_MAX_SIZE, multiple: true, number: FP_MAX_FILES,
+      choose: function (obj) {
+        var overflowWarned = false;
+        obj.preview(function (index, file, result) {
+          if (fpFiles.length >= FP_MAX_FILES) {
+            if (!overflowWarned) {
+              overflowWarned = true;
+              layer.msg('最多上传 ' + FP_MAX_FILES + ' 个文件');
+            }
+            return;
+          }
+          addLocalFile(file, result);
+        });
+      }
+    });
+    $('#fpUploadList').on('click', '.fp-upload-remove', function () {
+      removeLocalFile(this.getAttribute('data-index'));
+    });
+    $('#fpUploadDrop').on('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        $(this).trigger('click');
+      }
+    });
+
+    function currentType() { return $('input[name="fpType"]:checked').val() || 'novel'; }
+    function syncTypePanels() {
+      var type = currentType();
+      $('[data-type-panel]').prop('hidden', true);
+      $('[data-type-panel="' + type + '"]').prop('hidden', false);
+    }
+    $('input[name="fpType"]').on('change', function () {
+      syncTypePanels();
+      ['fpChapters', 'fpWords', 'fpEpisodes', 'fpDuration', 'fpAudioEpisodes', 'fpStyle'].forEach(function (name) { clearFieldError(name); });
+      refreshSummary();
+    });
+
+    function syncPolicyCards() {
+      $('input[name="fpPolicy"]').each(function () {
+        $(this).closest('.ad-choice-block').toggleClass('is-checked', this.checked);
+      });
+    }
+    $('input[name="fpPolicy"]').on('change', function () {
+      syncPolicyCards();
+      refreshSummary();
+    });
+
+    form.on('switch(fpAiSwitch)', function (data) {
+      $('#fpAiPanel').prop('hidden', !data.elem.checked);
+      refreshSummary();
+    });
+    form.on('select(fpOwner)', function () { clearFieldError('fpOwner'); refreshSummary(); });
+    form.on('select(fpWords)', function () { clearFieldError('fpWords'); refreshSummary(); });
+    form.on('select(fpStyle)', function () { clearFieldError('fpStyle'); refreshSummary(); });
+    form.on('select(fpAiScope)', function () { refreshSummary(); });
+    form.on('checkbox(fpChannel)', function () {
+      clearFieldError('fpChannels');
+      refreshSummary();
+    });
+
+    laydate.render({
+      elem: '#fpPeriod', type: 'date', range: true, trigger: 'click',
+      done: function () { clearFieldError('fpPeriod'); refreshSummary(); }
+    });
+
+    $('#fpName').on('input', function () {
+      $('#fpNameCount').text(String(this.value || '').length);
+      clearFieldError('fpName');
+      refreshSummary();
+    }).on('blur', function () {
+      var value = $.trim(this.value);
+      if (value && value.length < 2) showFieldError('fpName', '项目名称至少需要 2 个字符');
+    });
+    $('#fpBrief').on('input', function () {
+      $('#fpBriefCount').text(String(this.value || '').length);
+      clearFieldError('fpBrief');
+      refreshSummary();
+    }).on('blur', function () {
+      var value = $.trim(this.value);
+      if (value && value.length < 10) showFieldError('fpBrief', '项目简介至少需要 10 个字符');
+    });
+    $('#fpBudget').on('input', function () {
+      clearFieldError('fpBudget');
+      clearRowsError();
+      refreshSummary();
+    });
+    $('#fpAgree').on('change', function () {
+      if (this.checked) clearFieldError('fpAgree');
+      refreshSummary();
+    });
+
+    function addRow(name, days, budget) {
+      rowSeq += 1;
+      var id = rowSeq;
+      var html = '<div class="fp-row" data-row-id="' + id + '">' +
+        '<div class="fp-cell-name"><label class="fp-row-label" for="fpRowName' + id + '">阶段名称</label><input type="text" id="fpRowName' + id + '" class="layui-input fp-row-name" maxlength="20" placeholder="例如：大纲评审" aria-label="阶段名称"></div>' +
+        '<div class="fp-cell-days"><label class="fp-row-label" for="fpRowDays' + id + '">计划天数</label><input type="number" id="fpRowDays' + id + '" class="layui-input fp-row-days" min="1" max="365" step="1" inputmode="numeric" placeholder="天数" aria-label="计划天数"></div>' +
+        '<div class="fp-cell-budget"><label class="fp-row-label" for="fpRowBudget' + id + '">阶段预算（元）</label><input type="number" id="fpRowBudget' + id + '" class="layui-input fp-row-budget" min="0" step="100" inputmode="numeric" placeholder="金额" aria-label="阶段预算"></div>' +
+        '<div class="fp-row-subtotal" data-subtotal="' + id + '">0 元</div>' +
+        '<button type="button" class="fp-row-del" aria-label="删除阶段" title="删除阶段"><i class="layui-icon layui-icon-delete" aria-hidden="true"></i></button>' +
+        '</div>';
+      $('#fpRowList').append(html);
+      var $row = $('#fpRowList .fp-row').last();
+      $row.find('.fp-row-name').val(name == null ? '' : name);
+      $row.find('.fp-row-days').val(days == null ? '' : days);
+      $row.find('.fp-row-budget').val(budget == null ? '' : budget);
+      renumberRows();
+      syncRowTotals();
+    }
+    function renumberRows() {
+      $('#fpRowList .fp-row').each(function (index) {
+        $(this).find('.fp-row-del').attr('aria-label', '删除第 ' + (index + 1) + ' 个阶段');
+      });
+    }
+    function rowTotal() {
+      var total = 0;
+      $('#fpRowList .fp-row').each(function () {
+        var value = Number($(this).find('.fp-row-budget').val());
+        if (isFinite(value) && value > 0) total += value;
+      });
+      return total;
+    }
+    function syncRowTotals() {
+      $('#fpRowList .fp-row').each(function () {
+        var $row = $(this);
+        var value = Number($row.find('.fp-row-budget').val());
+        if (!isFinite(value) || value < 0) value = 0;
+        $row.find('.fp-row-subtotal').text(formatYuan(value) + ' 元');
+      });
+      $('#fpRowsTotal').text(formatYuan(rowTotal()));
+      refreshSummary();
+    }
+    $('#fpAddRow').on('click', function () { addRow('', '', ''); });
+    $('#fpRowList').on('click', '.fp-row-del', function () {
+      if ($('#fpRowList .fp-row').length <= 1) {
+        layer.msg('至少保留一个阶段明细');
+        return;
+      }
+      $(this).closest('.fp-row').remove();
+      renumberRows();
+      clearRowsError();
+      syncRowTotals();
+    });
+    $('#fpRowList').on('input', '.fp-row-name, .fp-row-days, .fp-row-budget', function () {
+      $(this).closest('.fp-row').removeClass('is-error');
+      $('#err-fpRows').text('').prop('hidden', true);
+      syncRowTotals();
+    });
+
+    function rowsComplete() {
+      var rows = $('#fpRowList .fp-row');
+      if (!rows.length) return false;
+      var ok = true;
+      rows.each(function () {
+        var $row = $(this);
+        var budgetRaw = String($row.find('.fp-row-budget').val() == null ? '' : $row.find('.fp-row-budget').val()).trim();
+        var budget = Number(budgetRaw);
+        if (!$.trim($row.find('.fp-row-name').val())) ok = false;
+        if (!intInRange($row.find('.fp-row-days').val(), 1, 365)) ok = false;
+        if (budgetRaw === '' || !isFinite(budget) || budget < 0) ok = false;
+      });
+      return ok;
+    }
+    function typeComplete() {
+      var type = currentType();
+      if (type === 'novel') return intInRange($('#fpChapters').val(), 1, 500) && !!$('#fpWords').val();
+      if (type === 'drama') return intInRange($('#fpEpisodes').val(), 1, 200) && intInRange($('#fpDuration').val(), 1, 120);
+      return intInRange($('#fpAudioEpisodes').val(), 1, 500) && !!$('#fpStyle').val();
+    }
+    function refreshSummary() {
+      var type = currentType();
+      var owner = $('#fpOwner').val();
+      var name = $.trim($('#fpName').val());
+      var genreNames = $('#fpGenreOptions input:checked').map(function () { return this.value; }).get();
+      var channels = selectedChannels();
+      var period = $.trim($('#fpPeriod').val());
+      var budgetRaw = String($('#fpBudget').val() == null ? '' : $('#fpBudget').val()).trim();
+      var budget = Number(budgetRaw);
+      var budgetOk = budgetRaw !== '' && isFinite(budget) && budget > 0;
+      var policy = $('input[name="fpPolicy"]:checked').val() || 'steady';
+      var aiOn = $('#fpAi').prop('checked');
+      var brief = $.trim($('#fpBrief').val());
+      var total = rowTotal();
+      var count = $('#fpRowList .fp-row').length;
+
+      $('#fpSumName').text(name || '未命名项目');
+      $('#fpSumMeta').text(TYPE_LABEL[type] + ' · 负责人 ' + (owner || '待定'));
+      $('#fpSumType').text(TYPE_LABEL[type]);
+      $('#fpSumGenres').text(genreNames.length ? (genreNames.length > 2 ? genreNames.slice(0, 2).join('、') + ' 等 ' + genreNames.length + ' 项' : genreNames.join('、')) : '未选择');
+      $('#fpSumPeriod').text(period || '未选择');
+      $('#fpSumRows').text(count + ' 个 · ' + formatYuan(total) + ' 元');
+      $('#fpSumBudget').text(budgetOk ? formatYuan(budget) + ' 元' : '未填写').toggleClass('ad-tone-danger', budgetOk && rowsComplete() && total > budget);
+      $('#fpSumChannels').text(channels.length ? (channels.length > 2 ? channels.slice(0, 2).join('、') + ' 等 ' + channels.length + ' 个' : channels.join('、')) : '未选择');
+      $('#fpSumFiles').text(fpFiles.length ? fpFiles.length + ' 个文件' : '未上传');
+      $('#fpSumPolicy').text(POLICY_LABEL[policy] || '稳步连载');
+      $('#fpSumAi').text(aiOn ? '开启 · ' + $('#fpAiScope').val() : '未开启');
+
+      var checks = [
+        name.length >= 2,
+        !!owner,
+        typeComplete(),
+        genreNames.length > 0,
+        !!period,
+        budgetOk,
+        rowsComplete(),
+        brief.length >= 10,
+        channels.length > 0,
+        $('#fpAgree').prop('checked')
+      ];
+      var done = checks.filter(Boolean).length;
+      $('#fpProgressText').text(done + ' / ' + checks.length);
+      var bar = document.getElementById('fpProgressBar');
+      if (bar) bar.style.width = Math.round(done / checks.length * 100) + '%';
+    }
+
+    function renderMainErrors(errors) {
+      var $sum = $('#fpErrors');
+      if (!errors.length) {
+        $sum.prop('hidden', true).empty();
+        return;
+      }
+      var html = '<p class="ad-form-errors-title">请修正以下 ' + errors.length + ' 项后再提交</p><ul>';
+      errors.forEach(function (item) {
+        html += '<li><a href="#' + esc(item.focus) + '" data-focus="' + esc(item.focus) + '">' + esc(item.label) + '：' + esc(item.message) + '</a></li>';
+      });
+      $sum.html(html + '</ul>').prop('hidden', false);
+      $sum.off('click.fp').on('click.fp', 'a[data-focus]', function (e) {
+        e.preventDefault();
+        focusField(this.getAttribute('data-focus'));
+      });
+      $sum.trigger('focus');
+    }
+    function clearAllErrors() {
+      $('#fpMainForm .ad-field').removeClass('is-error');
+      $('#fpMainForm [aria-invalid]').removeAttr('aria-invalid');
+      $('#fpMainForm .ad-field-error').text('').prop('hidden', true);
+      $('#fpErrors').prop('hidden', true).empty();
+      clearRowsError();
+    }
+
+    function validateMain() {
+      clearAllErrors();
+      var errors = [];
+      var rowMessages = [];
+      var rowErrors = 0;
+      function failRow(focus, label, message) {
+        errors.push({ focus: focus, label: label, message: message });
+        rowMessages.push(message);
+      }
+
+      var name = $.trim($('#fpName').val());
+      if (!name) showFieldError('fpName', '请输入项目名称'), errors.push({ focus: 'fpName', label: '项目名称', message: '请输入项目名称' });
+      else if (name.length < 2) showFieldError('fpName', '项目名称至少需要 2 个字符'), errors.push({ focus: 'fpName', label: '项目名称', message: '项目名称至少需要 2 个字符' });
+      if (!$('#fpOwner').val()) showFieldError('fpOwner', '请选择项目负责人'), errors.push({ focus: 'fpOwner', label: '项目负责人', message: '请选择项目负责人' });
+
+      var type = currentType();
+      if (type === 'novel') {
+        if (!intInRange($('#fpChapters').val(), 1, 500)) showFieldError('fpChapters', '请输入 1–500 的整数'), errors.push({ focus: 'fpChapters', label: '目标章节数', message: '请输入 1–500 的整数' });
+        if (!$('#fpWords').val()) showFieldError('fpWords', '请选择每章字数'), errors.push({ focus: 'fpWords', label: '每章字数', message: '请选择每章字数' });
+      } else if (type === 'drama') {
+        if (!intInRange($('#fpEpisodes').val(), 1, 200)) showFieldError('fpEpisodes', '请输入 1–200 的整数'), errors.push({ focus: 'fpEpisodes', label: '总集数', message: '请输入 1–200 的整数' });
+        if (!intInRange($('#fpDuration').val(), 1, 120)) showFieldError('fpDuration', '请输入 1–120 的整数'), errors.push({ focus: 'fpDuration', label: '单集时长', message: '请输入 1–120 的整数' });
+      } else {
+        if (!intInRange($('#fpAudioEpisodes').val(), 1, 500)) showFieldError('fpAudioEpisodes', '请输入 1–500 的整数'), errors.push({ focus: 'fpAudioEpisodes', label: '总集数', message: '请输入 1–500 的整数' });
+        if (!$('#fpStyle').val()) showFieldError('fpStyle', '请选择演播形式'), errors.push({ focus: 'fpStyle', label: '演播形式', message: '请选择演播形式' });
+      }
+
+      if (!$('#fpGenreOptions input:checked').length) showFieldError('fpGenres', '请至少选择 1 个题材'), errors.push({ focus: 'fpGenreTrigger', label: '内容题材', message: '请至少选择 1 个题材' });
+      if (!selectedChannels().length) showFieldError('fpChannels', '请至少选择 1 个分发渠道'), errors.push({ focus: 'fpChannel1', label: '分发渠道', message: '请至少选择 1 个分发渠道' });
+
+      var period = $.trim($('#fpPeriod').val());
+      if (!period || period.indexOf(' - ') < 0) showFieldError('fpPeriod', '请选择开始与结束日期'), errors.push({ focus: 'fpPeriod', label: '计划周期', message: '请选择开始与结束日期' });
+
+      var budgetRaw = String($('#fpBudget').val() == null ? '' : $('#fpBudget').val()).trim();
+      var budget = Number(budgetRaw);
+      var budgetOk = budgetRaw !== '' && isFinite(budget) && budget > 0 && budget <= 100000000;
+      if (!budgetOk) showFieldError('fpBudget', '请输入大于 0 且不超过 1 亿的金额'), errors.push({ focus: 'fpBudget', label: '项目总预算', message: '请输入大于 0 且不超过 1 亿的金额' });
+
+      var $rows = $('#fpRowList .fp-row');
+      var rowsTotal = 0;
+      if (!$rows.length) failRow('fpAddRow', '阶段排期明细', '请至少添加一个阶段');
+      $rows.each(function (index) {
+        var $row = $(this);
+        var id = $row.attr('data-row-id');
+        var rowNo = index + 1;
+        var bad = false;
+        var rowName = $.trim($row.find('.fp-row-name').val());
+        var daysRaw = $row.find('.fp-row-days').val();
+        var rowBudgetRaw = String($row.find('.fp-row-budget').val() == null ? '' : $row.find('.fp-row-budget').val()).trim();
+        var rowBudget = Number(rowBudgetRaw);
+        if (!rowName) {
+          failRow('fpRowName' + id, '第 ' + rowNo + ' 行阶段名称', '请输入阶段名称');
+          bad = true;
+        }
+        if (!intInRange(daysRaw, 1, 365)) {
+          failRow('fpRowDays' + id, '第 ' + rowNo + ' 行计划天数', '请输入 1–365 的整数');
+          bad = true;
+        }
+        if (rowBudgetRaw === '' || !isFinite(rowBudget) || rowBudget < 0) {
+          failRow('fpRowBudget' + id, '第 ' + rowNo + ' 行阶段预算', '请输入不小于 0 的金额');
+          bad = true;
+        } else {
+          rowsTotal += rowBudget;
+        }
+        if (bad) {
+          rowErrors += 1;
+          $row.addClass('is-error');
+        }
+      });
+      if (budgetOk && rowErrors === 0 && rowsTotal > budget) {
+        failRow('fpBudget', '阶段预算合计', '阶段预算合计不能超过项目总预算');
+        errors[errors.length - 1].message = '合计 ' + formatYuan(rowsTotal) + ' 元，超过总预算 ' + formatYuan(budget) + ' 元';
+      }
+      if (rowMessages.length) showRowsError(rowMessages[0] + (rowMessages.length > 1 ? '（共 ' + rowMessages.length + ' 项）' : ''));
+
+      var brief = $.trim($('#fpBrief').val());
+      if (!brief) showFieldError('fpBrief', '请输入项目简介'), errors.push({ focus: 'fpBrief', label: '项目简介', message: '请输入项目简介' });
+      else if (brief.length < 10) showFieldError('fpBrief', '项目简介至少需要 10 个字符'), errors.push({ focus: 'fpBrief', label: '项目简介', message: '项目简介至少需要 10 个字符' });
+
+      if (!$('#fpAgree').prop('checked')) showFieldError('fpAgree', '请勾选确认后再提交'), errors.push({ focus: 'fpAgree', label: '提交确认', message: '请勾选确认后再提交' });
+
+      renderMainErrors(errors);
+      return errors.length === 0;
+    }
+
+    function receiptHtml() {
+      var type = currentType();
+      var owner = $('#fpOwner').val();
+      var policy = $('input[name="fpPolicy"]:checked').val() || 'steady';
+      var budget = Number($('#fpBudget').val());
+      var aiText = $('#fpAi').prop('checked') ? '开启（' + $('#fpAiScope').val() + '）' : '未开启';
+      var channels = selectedChannels();
+      var fileNames = fpFiles.map(function (file) { return file.name; });
+      var filesText = fpFiles.length ? fpFiles.length + ' 个 · ' + fileNames.slice(0, 2).join('、') + (fileNames.length > 2 ? ' 等' : '') : '未上传';
+      var serial = String(Date.now()).slice(-4);
+      return '<div class="ad-success">' +
+        '<div class="ad-success-icon"><i class="layui-icon layui-icon-ok-circle" aria-hidden="true"></i></div>' +
+        '<h3>立项申请已提交</h3>' +
+        '<p class="ad-success-desc">申请编号 LS-' + esc(serial) + ' 已进入负责人复核队列，回执摘要如下。</p>' +
+        '<dl class="ad-desc-list">' +
+          '<div><dt>项目名称</dt><dd>' + esc($.trim($('#fpName').val())) + '</dd></div>' +
+          '<div><dt>内容形态</dt><dd>' + esc(TYPE_LABEL[type]) + '</dd></div>' +
+          '<div><dt>项目负责人</dt><dd>' + esc(owner) + '</dd></div>' +
+          '<div><dt>分发渠道</dt><dd>' + esc(channels.join('、')) + '</dd></div>' +
+          '<div><dt>项目素材</dt><dd>' + esc(filesText) + '</dd></div>' +
+          '<div><dt>发布策略</dt><dd>' + esc(POLICY_LABEL[policy] || '稳步连载') + '</dd></div>' +
+          '<div><dt>项目总预算</dt><dd>' + formatYuan(budget) + ' 元</dd></div>' +
+          '<div><dt>阶段明细</dt><dd>' + $('#fpRowList .fp-row').length + ' 个阶段 · 合计 ' + formatYuan(rowTotal()) + ' 元</dd></div>' +
+          '<div><dt>AI 辅助</dt><dd>' + esc(aiText) + '</dd></div>' +
+        '</dl>' +
+      '</div>';
+    }
+
+    function submitMain() {
+      if (mainBusy) return;
+      if (!validateMain()) return;
+      mainBusy = true;
+      layer.open({
+        type: 1, title: false, closeBtn: 1, shadeClose: true,
+        area: [Math.max(280, Math.min(440, window.innerWidth - 24)) + 'px', 'auto'],
+        skin: 'ad-layer ad-layer-flush', content: receiptHtml(),
+        btn: ['继续修改', '完成并重置'],
+        yes: function (index) { layer.close(index); },
+        btn2: function (index) { resetMain(); layer.close(index); return false; },
+        end: function () { mainBusy = false; }
+      });
+    }
+    $('#fpMainForm').on('submit', function (e) {
+      e.preventDefault();
+      submitMain();
+    });
+
+    function resetMain() {
+      var formEl = document.getElementById('fpMainForm');
+      if (formEl) formEl.reset();
+      rowSeq = 0;
+      $('#fpRowList .fp-row').remove();
+      addRow('', '', '');
+      syncTypePanels();
+      fpGenres.reset();
+      fpFiles = [];
+      $('#fpUploadList').prop('hidden', true).empty();
+      $('#fpAiPanel').prop('hidden', true);
+      $('#fpNameCount').text('0');
+      $('#fpBriefCount').text('0');
+      $('#fpPeriod').val('');
+      syncPolicyCards();
+      clearAllErrors();
+      form.render('select');
+      form.render('checkbox');
+      refreshSummary();
+    }
+    $('#fpReset').on('click', function () {
+      resetMain();
+      layer.msg('表单已重置');
+    });
+
+    function fillSample() {
+      $('#fpName').val('雾港来信').trigger('input');
+      $('#fpOwner').val('沈砚');
+      $('input[name="fpType"][value="novel"]').prop('checked', true);
+      syncTypePanels();
+      $('#fpChapters').val('120');
+      $('#fpWords').val('3 千字');
+      $('#fpEpisodes, #fpDuration, #fpAudioEpisodes').val('');
+      $('#fpStyle').val('');
+      $('#fpGenreOptions input').prop('checked', false);
+      $('#fpGenreOptions input').each(function () {
+        if (['都市悬疑', '古言权谋', '奇幻冒险'].indexOf(this.value) >= 0) this.checked = true;
+      });
+      $('#fpGenreSearch').val('');
+      $('#fpGenreOptions .ad-multi-option').prop('hidden', false);
+      $('#fpGenreEmpty').prop('hidden', true);
+      fpGenres.close();
+      fpGenres.sync();
+      $('input[name="fpChannel"]').prop('checked', false);
+      $('input[name="fpChannel"]').each(function () {
+        if (['站内推荐', '公众号', '小红书'].indexOf(this.value) >= 0) this.checked = true;
+      });
+      $('#fpPeriod').val('2026-12-28 - 2027-03-31');
+      $('#fpBudget').val('60000');
+      $('input[name="fpPolicy"][value="burst"]').prop('checked', true);
+      syncPolicyCards();
+      $('#fpAi').prop('checked', true);
+      $('#fpAiScope').val('大纲与细纲');
+      $('#fpAiPanel').prop('hidden', false);
+      $('#fpBrief').val('面向都市悬疑核心读者的连载项目，首月周更三章，以港口失踪案为主线，目标完读率高于频道均值。').trigger('input');
+      $('#fpAgree').prop('checked', true);
+      rowSeq = 0;
+      $('#fpRowList .fp-row').remove();
+      addRow('大纲评审', 30, 12000);
+      addRow('正文连载', 60, 36000);
+      addRow('终审上线', 5, 5000);
+      form.render('select');
+      form.render('checkbox');
+      clearAllErrors();
+      refreshSummary();
+      layer.msg('已填入示例数据，可以直接提交体验');
+    }
+    $('#fpFill').on('click', fillSample);
+
+    /* ---------- 分步创建向导 ---------- */
+    var wizStep = 1;
+    var wizBusy = false;
+    function clearWizardErrors() {
+      $('#fpWizard .ad-field').removeClass('is-error');
+      $('#fpWizard [aria-invalid]').removeAttr('aria-invalid');
+      $('#fpWizard .ad-field-error').text('').prop('hidden', true);
+    }
+    function wizValues() {
+      return {
+        title: $.trim($('#fpwTitle').val()),
+        owner: $('#fpwOwner').val(),
+        priority: $('input[name="fpwPriority"]:checked').val() || '普通',
+        date: $.trim($('#fpwDate').val()),
+        budget: $.trim($('#fpwBudget').val()),
+        note: $.trim($('#fpwNote').val())
+      };
+    }
+    function renderWizardReview() {
+      var v = wizValues();
+      var rows = [
+        ['任务名称', v.title],
+        ['负责人', v.owner],
+        ['优先级', v.priority],
+        ['截止日期', v.date],
+        ['预算', formatYuan(Number(v.budget)) + ' 元'],
+        ['补充说明', v.note || '未填写']
+      ];
+      var html = '<div class="fp-review-card"><h4>提交前核对</h4><dl class="ad-desc-list">';
+      rows.forEach(function (row) {
+        html += '<div><dt>' + esc(row[0]) + '</dt><dd>' + esc(row[1]) + '</dd></div>';
+      });
+      html += '</dl></div><p class="ad-field-hint">确认无误后点击「确认提交」，提交成功会生成回执并重置向导。</p>';
+      $('#fpwReview').html(html);
+    }
+    function renderWizardStep() {
+      $('#fpWizard .fp-step-panel').each(function () {
+        $(this).prop('hidden', Number(this.getAttribute('data-panel')) !== wizStep);
+      });
+      $('#fpWizard .fp-step').each(function () {
+        var n = Number(this.getAttribute('data-step'));
+        $(this).toggleClass('is-active', n === wizStep).toggleClass('is-done', n < wizStep);
+      });
+      $('#fpwPrev').prop('hidden', wizStep === 1);
+      $('#fpwNext').prop('hidden', wizStep === 3);
+      $('#fpwSubmit').prop('hidden', wizStep !== 3);
+      if (wizStep === 3) renderWizardReview();
+    }
+    function focusWizardError() {
+      var $first = $('#fpWizard .ad-field.is-error').first();
+      if (!$first.length) return;
+      var $control = $first.find('input:visible, textarea:visible, button:visible').first();
+      if (!$control.length) $control = $first.find('input, select, textarea').first();
+      $control.trigger('focus');
+    }
+    function validateWizardStep(step) {
+      var ok = true;
+      if (step === 1) {
+        clearFieldError('fpwTitle');
+        clearFieldError('fpwOwner');
+        var title = $.trim($('#fpwTitle').val());
+        if (!title) {
+          showFieldError('fpwTitle', '请输入任务名称');
+          ok = false;
+        } else if (title.length < 2) {
+          showFieldError('fpwTitle', '任务名称至少需要 2 个字符');
+          ok = false;
+        }
+        if (!$('#fpwOwner').val()) {
+          showFieldError('fpwOwner', '请选择负责人');
+          ok = false;
+        }
+      } else if (step === 2) {
+        clearFieldError('fpwDate');
+        clearFieldError('fpwBudget');
+        if (!$('#fpwDate').val()) {
+          showFieldError('fpwDate', '请选择截止日期');
+          ok = false;
+        }
+        var raw = $.trim($('#fpwBudget').val());
+        var n = Number(raw);
+        if (raw === '' || !isFinite(n) || n <= 0) {
+          showFieldError('fpwBudget', '请输入大于 0 的预算金额');
+          ok = false;
+        }
+      }
+      if (!ok) focusWizardError();
+      return ok;
+    }
+    function resetWizard() {
+      var el = document.getElementById('fpWizard');
+      if (el) el.reset();
+      $('#fpwDate').val('');
+      $('input[name="fpwPriority"][value="普通"]').prop('checked', true);
+      clearWizardErrors();
+      wizStep = 1;
+      renderWizardStep();
+      form.render('select');
+    }
+    $('#fpwNext').on('click', function () {
+      if (wizStep >= 3) return;
+      if (!validateWizardStep(wizStep)) return;
+      wizStep += 1;
+      clearWizardErrors();
+      renderWizardStep();
+    });
+    $('#fpwPrev').on('click', function () {
+      if (wizStep <= 1) return;
+      wizStep -= 1;
+      clearWizardErrors();
+      renderWizardStep();
+    });
+    $('#fpwSubmit').on('click', function () {
+      if (wizBusy) return;
+      wizBusy = true;
+      var v = wizValues();
+      var html = '<div class="ad-success">' +
+        '<div class="ad-success-icon"><i class="layui-icon layui-icon-ok-circle" aria-hidden="true"></i></div>' +
+        '<h3>任务已创建</h3>' +
+        '<p class="ad-success-desc">「' + esc(v.title) + '」已加入执行队列，回执如下。</p>' +
+        '<dl class="ad-desc-list">' +
+          '<div><dt>负责人</dt><dd>' + esc(v.owner) + '</dd></div>' +
+          '<div><dt>优先级</dt><dd>' + esc(v.priority) + '</dd></div>' +
+          '<div><dt>截止日期</dt><dd>' + esc(v.date) + '</dd></div>' +
+          '<div><dt>预算</dt><dd>' + formatYuan(Number(v.budget)) + ' 元</dd></div>' +
+          '<div><dt>补充说明</dt><dd>' + esc(v.note || '未填写') + '</dd></div>' +
+        '</dl>' +
+      '</div>';
+      layer.open({
+        type: 1, title: false, closeBtn: 1, shadeClose: true,
+        area: [Math.max(280, Math.min(420, window.innerWidth - 24)) + 'px', 'auto'],
+        skin: 'ad-layer ad-layer-flush', content: html,
+        btn: ['完成', '继续修改'],
+        yes: function (index) { layer.close(index); resetWizard(); },
+        btn2: function (index) { layer.close(index); return false; },
+        end: function () { wizBusy = false; }
+      });
+    });
+    $('#fpWizard').on('submit', function (e) {
+      e.preventDefault();
+      if (wizStep < 3) $('#fpwNext').trigger('click');
+      else $('#fpwSubmit').trigger('click');
+    });
+    $('#fpwTitle').on('input', function () { clearFieldError('fpwTitle'); });
+    $('#fpwBudget').on('input', function () { clearFieldError('fpwBudget'); });
+    form.on('select(fpwOwner)', function () { clearFieldError('fpwOwner'); });
+    laydate.render({
+      elem: '#fpwDate', type: 'date', trigger: 'click',
+      done: function () { clearFieldError('fpwDate'); }
+    });
+
+    syncTypePanels();
+    syncPolicyCards();
+    renderWizardStep();
+    form.render('checkbox');
+    refreshSummary();
+  });
+})();
+
+
+  </script>
+</body>
+</html>

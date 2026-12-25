@@ -22,7 +22,7 @@
     '  </div>',
     '  <script src="assets/vendor/layui/layui.js"><\/script>',
     '  <script src="assets/js/config.js"><\/script>',
-    '  <script src="assets/js/data.js"><\/script>',
+    '  <!-- 需要 AdminData 时再加 data.js -->',
     '  <script src="assets/js/app.js"><\/script>',
     '  <script src="assets/js/pages/your-page.js"><\/script>',
     '</body>',

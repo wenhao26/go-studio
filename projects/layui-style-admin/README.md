@@ -1,7 +1,7 @@
 # layui-style-admin · Layui 2.13.9 组件文档与中台模板
 
-> 类 Layui 官方文档站（组件分组侧栏 + 面包屑 + 示例/代码切换 + 右侧页内目录），样式参考原型风格：浅色侧栏 + 钴蓝主色 + 冷灰画布，支持桌面端侧栏收起/展开为图标栏。
-> 官方 `layui.js` / `layui.css` / 字体保持原样，公共视觉覆盖限定在 `assets/css/admin.css` 的 `.ad-app` 作用域；两页综合实战的页面专属 CSS / JS 内联在各自 HTML 中；纯静态、零构建、离线可用。
+> 类 Layui 官方文档站（组件分组侧栏 + 面包屑 + 示例/代码切换 + 右侧页内目录），Cobalt Console 浅色主题：浅色侧栏 + 钴蓝主色 + 冷灰画布。桌面端侧栏可收起为 68px 图标栏；收起后悬停/聚焦一级菜单会展开快捷入口面板，直接进入该组全部子页。
+> 官方 `layui.js` / `layui.css` / 字体保持原样，公共视觉覆盖限定在 `assets/css/admin.css` 的 `.ad-app` 作用域；综合实战页的页面专属 CSS / JS 内联在各自 HTML 中；纯静态、零构建、离线可用。
 
 ## 页面结构
 
@@ -44,26 +44,27 @@ projects/layui-style-admin/
 ├── table.html / table-practice.html / data-report.html / navigation.html / layer.html / transfer.html / datacenter.html
 ├── admin-management.html / permission-allocation.html / menu-management.html
 ├── login.html / register.html
-├── docs/                        # 历史规格文档（01–08）
-├── 参考原型html/                 # 只读视觉参考
+├── docs/                        # 边界 / 设计系统 / 架构 / 模块手册（02–04、08）
 └── assets/
     ├── vendor/layui/            # Layui 2.13.9 官方 dist（不修改）
     ├── vendor/echarts/          # ECharts 5.5.1（datacenter.html / data-report.html 引用）
     ├── css/admin.css            # Token + 基础 + 壳层 + 组件 + Layui 覆盖
     ├── css/docs.css             # 文档站版式：右侧目录、示例容器、代码块、API 表
     └── js/
-        ├── config.js            # 品牌、菜单树、页面元信息、用户
-        ├── data.js              # 演示数据（表格/图表/日志）
-        ├── app.js               # 壳层渲染、多级菜单、面包屑、抽屉、dropdown
+        ├── config.js            # 品牌、菜单树、页面元信息、用户、preload
+        ├── data.js              # 可选演示数据（仅表格/图表/弹层页加载）
+        ├── app.js               # 壳层、路由缓存、预加载、快捷入口、反馈
         ├── docs-kit.js          # 示例预览 / HTML / JS 切换与复制
         └── pages/*.js           # 每页独立 IIFE 脚本
 ```
 
 ## 维护要点
 
-- **新增文档页**：在 `config.js` 的 `menu` 与 `pages` 各加一条，新建 HTML 设置 `<body class="ad-app" data-page="key">`，引用 `layui.js → config.js → data.js → app.js → docs-kit.js → 页面脚本（或内联 script）`；`menu[].items[]` 支持 `children` 嵌套实现多级菜单，`<1024px` 自动切换抽屉。
+- **新增文档页**：在 `config.js` 的 `menu` 与 `pages` 各加一条，新建 HTML 设置 `<body class="ad-app" data-page="key">`，引用 `layui.js → config.js → app.js → 页面脚本`；页面使用 `AdminData` 时再加载 `data.js`，含 `.ad-demo` 时再加载 `docs-kit.js`。`menu[].items[]` 支持 `children` 嵌套，`<1024px` 自动切换抽屉。
 - **顶栏与侧栏**：桌面端可点击顶栏左侧按钮收起/展开侧栏（68px 图标栏）；品牌区高度与顶栏统一为 56px，分隔线对齐。
-- **菜单无刷新切换**：`app.js` 拦截站内页面链接，左侧菜单、顶栏与收起状态保持不变，主体内容在 `.ad-shell-frame` 中切换；地址记录为 `#/页面key` 并支持浏览器前进/后退。被内嵌的页面通过 `?embed=1` 跳过壳层注入，直接打开任一 HTML 仍显示完整壳层。
+- **收起态快捷入口**：侧栏收起后，悬停/聚焦带子项的一级菜单，在右侧展开 248px 面板，列出该组全部入口并高亮当前页；支持方向键、空格、Esc，移动端不启用。
+- **菜单无刷新切换**：`app.js` 拦截站内页面链接，左侧菜单、顶栏与收起状态保持不变，已访问页面以隐藏 iframe 缓存复用并淡入切换；地址记录为 `#/页面key` 并支持浏览器前进/后退。被内嵌的页面通过 `?embed=1` 跳过壳层注入，直接打开任一 HTML 仍显示完整壳层。
+- **切换反馈与预加载**：`config.js` 的 `config.preload` 默认只预热 `layout`；鼠标悬停/键盘聚焦站内链接会按需预加载（含 iframe 内链接通过 `postMessage` 通知壳层）。未命中缓存且加载超过 120ms 时显示顶部进度条 + 骨架屏，快速完成不闪现加载层；加载完成后 180ms 淡入切换，重复访问直接命中缓存。
 - **抽屉全页遮罩**：内嵌页面触发边缘抽屉时通过 `postMessage` 交由壳层打开（`.ad-layer-drawer`），抽屉贴合视口边缘且遮罩覆盖顶栏与侧栏；直接打开页面时仍使用本地 `layer.open`。
 - **换肤 / 换品牌**：修改 `config.js` 的 `site` 与 `admin.css` 顶部 `:root` token（主色 `--ad-primary`、侧栏 `--ad-sidebar-bg` 等）。
 - **可复制示例**：每个 `.ad-demo[data-demo]` 由 `docs-kit.js` 自动生成「示例预览 / HTML / JS」切换与复制按钮；JS 代码通过 `DocsKit.registerJs({ id: code })` 注册。
@@ -72,6 +73,6 @@ projects/layui-style-admin/
 - **穿梭框组件**：`transfer.html` 使用 Layui 原生 `transfer.render` 渲染两栏列表，`onchange` 配合 `transfer.getData(id)` 回显已选项；`showSearch` 搜索、`disabled` 禁用项、`title` / `width` / `height` 配置，`.ad-transfer-scroll` 容器保证窄屏下在卡片内横向滚动；主题覆盖集中在 `admin.css` 末尾 `.ad-app .layui-transfer*`。
 - **登录 / 注册示例**：`login.html` 与 `register.html` 共用 `assets/js/pages/auth.js`，侧栏「页面示例」分组进入；页面主体为 `.ad-auth-frame` 满幅浅色中台画布：顶部品牌与状态栏、左侧大标题与数据条、右侧白色表单卡片、底部信息栏；`≤1180px` 收紧卡片与间距、`≤900px` 折为单列（`frame` 收窄居中）、`≤575px` 紧凑移动端；校验与操作反馈均就地显示在对应输入框下方（错误红框+内联提示、验证码发送提示、成功/忘记密码提示条），支持密码显示切换与验证码倒计时。
 - **综合实战两页**：`form-practice.html` 与 `table-practice.html` 的页面专属 CSS / JS 直接内联在各自 HTML 内（`DocsKit.registerJs` 注册示例代码片段），不新增 `assets/js/pages/*.js`；表单页用 Layui `upload.render({ auto: false })` 只做本地预览，表格页使用 28 笔内存订单演示查询/KPI/Tabs/批量/抽屉/新建/列设置/导出全链路。
-- **权限示例三页**：`admin-management.html`（12 位内存管理员、角色分配与内置超级管理员保护）、`permission-allocation.html`（5 个内置角色 + Layui `tree` 34 项叶子权限、数据范围与自定义部门校验、未保存拦截）与 `menu-management.html`（目录/页面/按钮树形菜单、筛选联动、新增子菜单、编辑校验、启停显隐与递归删除）均采用页面内联 CSS/JS；三页可通过菜单及页内链接在 SPA 壳层内无刷新切换。
+- **权限示例三页**：`admin-management.html`（12 位内存管理员、角色分配与内置超级管理员保护）、`permission-allocation.html`（5 个内置角色 + Layui `tree` 34 项叶子权限、数据范围与自定义部门校验、未保存拦截）与 `menu-management.html`（目录/页面/按钮树形菜单、筛选联动、新增子菜单、编辑校验、启停显隐与递归删除）均采用页面内联 CSS/JS；三页可通过菜单及页内链接在 iframe 壳层内无刷新切换。
 - **数据报表**：`data-report.html` 使用固定种子生成 2,400 条内存明细，集中演示异步加载与请求令牌、周期/维度缓存、IntersectionObserver 按需初始化 ECharts、rAF 节流 resize/滚动、固定行高虚拟滚动与防抖筛选；接入真实接口时替换聚合与明细数据源即可。
-- **体积**：`assets/css/admin.css` 约 73KB；公共 JS `config.js + data.js + app.js` 约 51KB；页面脚本最长 `table.js` 约 450 行。
+- **体积**：`assets/css/admin.css` 约 80KB；公共 JS `config.js + app.js` 约 51KB；页面脚本最长 `table.js` 约 450 行。生产接入前请阅读 `docs/02-boundaries.md` 与 `docs/04-architecture.md`。

@@ -46,7 +46,9 @@
     .am-modal-form .ad-field.is-error .layui-form-select .layui-input{border-color:var(--ad-danger-fg)}
     .am-modal-form .ad-field-error{display:block}
     .am-modal-form .ad-field-error[hidden]{display:none}
-    .ad-app .am-modal-layer .layui-layer-content{max-height:calc(100vh - 190px);overflow-y:auto}
+    .ad-app .am-modal-layer{display:flex;flex-direction:column}
+    .ad-app .am-modal-layer .layui-layer-title,.ad-app .am-modal-layer .layui-layer-btn{flex:0 0 auto}
+    .ad-app .am-modal-layer .layui-layer-content{flex:1 1 auto;min-height:0;overflow-y:auto}
     .am-modal-hint{margin:12px 0 0;color:var(--ad-text-3);font-size:12px;line-height:1.55}
 
     .am-drawer{height:100%;overflow-y:auto;padding:16px 16px 22px;background:var(--ad-surface-muted)}
@@ -289,7 +291,6 @@
   </div>
   <script src="assets/vendor/layui/layui.js"></script>
   <script src="assets/js/config.js"></script>
-  <script src="assets/js/data.js"></script>
   <script src="assets/js/app.js"></script>
   <script src="assets/js/docs-kit.js"></script>
   <script>
@@ -795,6 +796,9 @@
     }
 
     var modalLayero = null;
+    function modalArea(width) {
+      return [Math.max(260, Math.min(width, window.innerWidth - 24)) + 'px', Math.min(560, window.innerHeight - 24) + 'px'];
+    }
 
     function modalField(name, label, required, control) {
       return '<div class="ad-field" data-field="' + name + '">' +
@@ -913,7 +917,7 @@
       modalLayerIndex = layer.open({
         type: 1, title: isEdit ? '编辑管理员' : '新增管理员',
         skin: 'am-modal-layer',
-        area: [Math.max(260, Math.min(600, window.innerWidth - 24)) + 'px', 'auto'],
+        area: modalArea(600),
         shade: 0.35, shadeClose: false, content: adminFormHtml(mode, row),
         btn: ['保存', '取消'],
         success: function (layero) {
@@ -985,7 +989,7 @@
       '</div>';
       roleLayerIndex = layer.open({
         type: 1, title: '分配角色', skin: 'am-modal-layer',
-        area: [Math.max(260, Math.min(520, window.innerWidth - 24)) + 'px', 'auto'],
+        area: modalArea(520),
         shade: 0.35, shadeClose: false, content: html,
         btn: ['保存', '取消'],
         success: function (layero) {

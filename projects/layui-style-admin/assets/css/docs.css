@@ -25,7 +25,6 @@
 .ad-blueprint-group{margin-top:6px;color:#64748b;font-size:9px}
 .ad-blueprint-item{padding:5px 6px;border-radius:var(--ad-radius-md);color:#cbd5e1}
 .ad-blueprint-item.is-active{background:rgba(37,99,235,.28);color:#fff;box-shadow:inset 2px 0 0 #60a5fa}
-.ad-blueprint-foot{margin-top:auto;padding-top:8px;border-top:1px solid #1e293b;color:#64748b;font-size:9px}
 .ad-blueprint-right{display:flex;flex-direction:column;min-width:0;background:var(--ad-bg)}
 .ad-blueprint-header{display:flex;align-items:center;justify-content:space-between;height:34px;padding:0 10px;border-bottom:1px solid var(--ad-border);background:var(--ad-surface);color:var(--ad-text-3);font-size:9px}
 .ad-blueprint-header i{padding:1px 6px;border:1px solid var(--ad-border);border-radius:999px;font-style:normal}

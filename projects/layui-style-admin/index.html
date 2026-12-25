@@ -83,7 +83,7 @@
                     <div class="ad-callout">
                       <i class="layui-icon layui-icon-tips" aria-hidden="true"></i>
                       <div>
-                        <strong>壳层自动注入：</strong>页面仅保留 <code>.layui-layout-admin &gt; .layui-body &gt; .ad-main &gt; .ad-container</code>，按顺序引入 <code>layui.js → config.js → data.js → app.js → 页面脚本</code>。
+                        <strong>壳层自动注入：</strong>页面仅保留 <code>.layui-layout-admin &gt; .layui-body &gt; .ad-main &gt; .ad-container</code>，按顺序引入 <code>layui.js → config.js → app.js → 页面脚本</code>；需要 <code>AdminData</code> 时再加 <code>data.js</code>。
                       </div>
                     </div>
                   </div>
@@ -202,7 +202,6 @@
   </div>
   <script src="assets/vendor/layui/layui.js"></script>
   <script src="assets/js/config.js"></script>
-  <script src="assets/js/data.js"></script>
   <script src="assets/js/app.js"></script>
   <script src="assets/js/docs-kit.js"></script>
   <script src="assets/js/pages/index.js"></script>

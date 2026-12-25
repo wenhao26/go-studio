@@ -7,6 +7,8 @@ window.AdminConfig = {
     logoIcon: 'layui-icon-app',
     titleSuffix: 'Layui 2.13.9 组件文档与中台模板'
   },
+  /* 空闲预加载：仅桌面端启用，默认只预热最轻的布局页；其余页面由悬停/聚焦链接按需预加载。 */
+  preload: ['layout'],
   workspace: {
     mark: 'L',
     name: 'Cobalt Console',
@@ -169,11 +171,6 @@ window.AdminConfig = {
     role: '前端架构 / 模板示例',
     headerRole: '开发者',
     avatarTone: 'primary'
-  },
-  quota: {
-    label: '本月算力额度',
-    percent: 68,
-    note: '已消耗 1,280 万 token，剩余约 602 万'
   },
   notice: {
     unread: true,

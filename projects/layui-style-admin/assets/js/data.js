@@ -26,11 +26,11 @@
     "genreLabel": "悬疑 · 双线叙事",
     "wordsLabel": "13.8 万字",
     "model": "墨衡 Pro 3.2",
-    "taskType": "??",
-    "priority": "?",
-    "editor": "??",
+    "taskType": "整本",
+    "priority": "高",
+    "editor": "沈砚",
     "createdAt": "10-29 08:12",
-    "cost": "?57.60"
+    "cost": "¥57.60"
   },
   {
     "id": "NOV-20261029-038",
@@ -57,11 +57,11 @@
     "genreLabel": "科幻 · 群像冒险",
     "wordsLabel": "15.6 万字",
     "model": "墨衡 Pro 3.2",
-    "taskType": "??",
-    "priority": "?",
-    "editor": "??",
+    "taskType": "整本",
+    "priority": "高",
+    "editor": "周既白",
     "createdAt": "10-29 08:05",
-    "cost": "?64.80"
+    "cost": "¥64.80"
   },
   {
     "id": "NOV-20261029-035",
@@ -88,11 +88,11 @@
     "genreLabel": "古言 · 权谋成长",
     "wordsLabel": "5.6 万字",
     "model": "墨衡 Standard 2.8",
-    "taskType": "??",
-    "priority": "?",
-    "editor": "??",
+    "taskType": "整本",
+    "priority": "中",
+    "editor": "苏棠",
     "createdAt": "10-29 07:48",
-    "cost": "?18.40"
+    "cost": "¥18.40"
   },
   {
     "id": "NOV-20261028-112",
@@ -118,12 +118,12 @@
     "genreLabel": "科幻 · 循环悬疑",
     "wordsLabel": "8.8 万字",
     "model": "墨衡 Pro 3.2",
-    "taskType": "??",
-    "priority": "?",
-    "editor": "??",
+    "taskType": "整本",
+    "priority": "高",
+    "editor": "林深",
     "createdAt": "10-28 18:20",
-    "cost": "?28.60",
-    "eta": "???"
+    "cost": "¥28.60",
+    "eta": ""
   },
   {
     "id": "NOV-20261026-089",
@@ -149,12 +149,12 @@
     "genreLabel": "仙侠 · 群像修真",
     "wordsLabel": "4.1 万字",
     "model": "墨衡 Standard 2.8",
-    "taskType": "??",
-    "priority": "?",
-    "editor": "??",
+    "taskType": "整本",
+    "priority": "中",
+    "editor": "江照",
     "createdAt": "10-26 14:10",
-    "cost": "?13.20",
-    "eta": "???"
+    "cost": "¥13.20",
+    "eta": ""
   },
   {
     "id": "NOV-20261029-039",
@@ -180,12 +180,12 @@
     "genreLabel": "悬疑 · 番外",
     "wordsLabel": "0.7 万字",
     "model": "墨衡 Pro 3.2",
-    "taskType": "??",
-    "priority": "?",
-    "editor": "??",
+    "taskType": "番外",
+    "priority": "中",
+    "editor": "顾砚秋",
     "createdAt": "10-29 08:40",
-    "cost": "?2.80",
-    "eta": "???"
+    "cost": "¥2.80",
+    "eta": ""
   },
   {
     "id": "NOV-20261029-037",
@@ -211,12 +211,12 @@
     "genreLabel": "古言 · 番外",
     "wordsLabel": "0.7 万字",
     "model": "墨衡 Standard 2.8",
-    "taskType": "??",
-    "priority": "?",
-    "editor": "??",
+    "taskType": "番外",
+    "priority": "低",
+    "editor": "苏棠",
     "createdAt": "10-29 08:32",
-    "cost": "?2.80",
-    "eta": "???"
+    "cost": "¥2.80",
+    "eta": ""
   },
   {
     "id": "NOV-20261024-006",
@@ -243,12 +243,12 @@
     "wordsLabel": "14.2 万字",
     "model": "墨衡 Pro 3.2",
     "completedAt": "10-28 21:40",
-    "taskType": "??",
-    "priority": "?",
-    "editor": "??",
+    "taskType": "整本",
+    "priority": "中",
+    "editor": "周既白",
     "createdAt": "10-24 09:15",
-    "cost": "?58.90",
-    "eta": "???"
+    "cost": "¥58.90",
+    "eta": ""
   },
   {
     "id": "NOV-20261021-023",
@@ -275,12 +275,12 @@
     "wordsLabel": "11.6 万字",
     "model": "墨衡 Standard 2.8",
     "completedAt": "10-27 18:12",
-    "taskType": "??",
-    "priority": "?",
-    "editor": "??",
+    "taskType": "整本",
+    "priority": "低",
+    "editor": "顾清",
     "createdAt": "10-21 10:05",
-    "cost": "?46.20",
-    "eta": "???"
+    "cost": "¥46.20",
+    "eta": ""
   },
   {
     "id": "NOV-20261019-011",
@@ -307,12 +307,12 @@
     "wordsLabel": "12.8 万字",
     "model": "墨衡 Standard 2.8",
     "completedAt": "10-27 11:26",
-    "taskType": "??",
-    "priority": "?",
-    "editor": "??",
+    "taskType": "整本",
+    "priority": "低",
+    "editor": "苏棠",
     "createdAt": "10-19 11:22",
-    "cost": "?50.40",
-    "eta": "???"
+    "cost": "¥50.40",
+    "eta": ""
   },
   {
     "id": "NOV-20261029-044",
@@ -339,12 +339,12 @@
     "genreLabel": "悬疑 · 公路群像",
     "wordsLabel": "6.2 万字",
     "model": "墨衡 Pro 3.2",
-    "taskType": "??",
-    "priority": "?",
-    "editor": "???",
+    "taskType": "整本",
+    "priority": "高",
+    "editor": "陆清和",
     "createdAt": "10-29 07:55",
-    "cost": "?26.80",
-    "eta": "???"
+    "cost": "¥26.80",
+    "eta": ""
   },
   {
     "id": "NOV-20261026-071",
@@ -370,12 +370,12 @@
     "genreLabel": "现实 · 家庭成长",
     "wordsLabel": "3.7 万字",
     "model": "墨衡 Standard 2.8",
-    "taskType": "??",
-    "priority": "?",
-    "editor": "??",
+    "taskType": "整本",
+    "priority": "低",
+    "editor": "许澄",
     "createdAt": "10-26 09:40",
-    "cost": "?12.60",
-    "eta": "???"
+    "cost": "¥12.60",
+    "eta": ""
   }
 ];
 

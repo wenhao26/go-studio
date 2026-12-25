@@ -1,6 +1,6 @@
 # 03 · 设计系统（Design System）
 
-> 定位：**Layui 2.13.9 组件骨架 + 自建轻量企业级视觉层**。参考原型只用于对照信息层级、区块顺序和大致字号；**配色、字体气质、排版风格、组件外观与交互反馈全部重新设计**，不照搬原型的深色侧栏、teal 强调色和卡片样式。
+> 定位：**Layui 2.13.9 组件骨架 + 自建轻量企业级视觉层**。所有页面的信息层级、配色、字体、组件外观与交互反馈统一由本设计系统约束，不引入深色侧栏、teal 强调色或装饰性卡片样式。
 > 设计依据：`.opencode/skills/` 的 `ui-ux-pro-max`（企业数据看板风格、SaaS 蓝色系、Minimal Swiss 字体方向、表单/表格 UX 准则）、`frontend-design`（克制的单一强调色、去装饰性眉标、移动反馈）、`design-system`（primitive → semantic → component 三层 token）；`ui-styling` 仅作主题/可访问性参考（不使用 Tailwind / shadcn）。
 > 实现落点：所有 token 与样式写在 `assets/css/admin.css`，Layui 原文件不动；各模块的 HTML + JS 用法见 [08-modules.md](08-modules.md)。
 
@@ -10,7 +10,7 @@
 
 **风格关键词**：浅色优先（Light-first）、冷灰画布、白色表面、单一钴蓝强调、1px 细边框、适中密度、层级靠字号/字重/间距而非阴影。
 
-| 原则 | 具体做法 | 避免（原型或常见模板的通病） |
+| 原则 | 具体做法 | 避免（常见模板的通病） |
 |---|---|---|
 | 浅色轻盈 | 侧栏、顶栏、卡片均为白底；画布为冷灰 `#f6f8fb` | 整块深色侧栏/深色大横幅造成的厚重感 |
 | 单一主色 | 仅主操作、当前导航、选中态、焦点使用钴蓝 `#2563EB`；其余为中性灰 | 青绿 + 紫 + 多色渐变到处抢注意力 |
@@ -38,7 +38,7 @@ Primitive（原始色阶/尺寸） → Semantic（--ad-* 用途） → Component
 
 | 色阶 | 值 |
 |---|---|
-| Cobalt | 50 `#eff6ff` · 100 `#dbeafe` · 200 `#bfdbfe` · 500 `#3b82f6` · 600 `#2563eb` · 700 `#1d4ed8` · 800 `#1e40af` |
+| Cobalt | 50 `#eff6ff` · 100 `#dbeafe` · 200 `#bfdbfe` · 300 `#93c5fd` · 500 `#3b82f6` · 600 `#2563eb` · 700 `#1d4ed8` · 800 `#1e40af` |
 | Ink（冷灰） | 25 `#fcfcfd` · 50 `#f8fafc` · 100 `#f2f4f7` · 200 `#eaecf0` · 300 `#d0d5dd` · 400 `#98a2b3` · 500 `#667085` · 600 `#475467` · 700 `#344054` · 800 `#1d2939` · 900 `#101828` |
 | Success | 50 `#ecfdf3` · 200 `#abefc6` · 700 `#067647` |
 | Warning | 50 `#fffaeb` · 200 `#fedf89` · 700 `#b54708` |
@@ -68,9 +68,12 @@ Primitive（原始色阶/尺寸） → Semantic（--ad-* 用途） → Component
 | `--ad-primary-soft` | `#eff6ff` | 当前导航底、选中行、软标签底、banner 邻近色 |
 | `--ad-primary-soft-border` | `#bfdbfe` | 主色软底边框 |
 | `--ad-primary-soft-text` | `#1d4ed8` | 主色软底文字 |
-| `--ad-banner-bg` | `#f5f8ff` | 工作台欢迎区、大纲作品横幅、任务摘要面板 |
+| `--ad-banner-bg` | `#f5f8ff` | 数据概览横幅、摘要面板 |
 | `--ad-banner-border` | `#dbeafe` | 上述浅色横幅边框 |
 | `--ad-focus-ring` | `0 0 0 3px rgba(37,99,235,.28)` | `:focus-visible` 外环（配合 1px 主色边框） |
+| `--ad-loading-indicator` | `#2563eb` | 浅底 loading 指示色（`layer.load` 0/1/2、加载消息 icon 16） |
+| `--ad-loading-track` | `#bfdbfe` | `layer.load(2)` 圆环轨道 |
+| `--ad-loading-indicator-on-dark` | `#93c5fd` | 深色 `.layui-layer-hui` 上的 loading 指示色 |
 
 **侧栏/顶栏专用语义**（默认浅色）：
 
@@ -87,7 +90,7 @@ Primitive（原始色阶/尺寸） → Semantic（--ad-* 用途） → Component
 | `--ad-header-bg` | `#ffffff` |
 | `--ad-header-border` | `#e4e7ec` |
 
-**禁止**：`#98a2b3`、`#667085` 以下更浅的灰不得作为白底/浅底上的必要说明文字；`#94a3b8` 等原型浅灰不用于正文。
+**禁止**：`#98a2b3`、`#667085` 以下更浅的灰不得作为白底/浅底上的必要说明文字；`#94a3b8` 等过浅灰色不用于正文。
 
 ### 2.3 语义状态色（软标签 `.ad-tag`、提示条、趋势）
 
@@ -103,7 +106,7 @@ Primitive（原始色阶/尺寸） → Semantic（--ad-* 用途） → Component
 - 软标签结构：可选 6px 圆点 + 12px/500 文案 + `2px 8px` 内边距 + 6px 圆角；不用于交互。
 - 脉冲圆点仅用于「生成中/运行中」，受 `prefers-reduced-motion` 控制。
 
-### 2.4 图表色板（ECharts 使用，见 07-1）
+### 2.4 图表色板（ECharts 使用）
 
 | 语义 | 色值 | 用途 |
 |---|---|---|
@@ -130,15 +133,15 @@ Primitive（原始色阶/尺寸） → Semantic（--ad-* 用途） → Component
 | 角色 | 字号/行高 | 字重 | 说明 |
 |---|---|---|---|
 | 页面标题 `h1` | 22px / 1.35（小屏 20px） | 600 | 页头；无英文眉标 |
-| 横幅/作品标题 | 22px / 1.35 | 600 | 工作台问候、大纲作品名 |
+| 横幅/页面标题 | 22px / 1.35 | 600 | 概览横幅、页面主标题 |
 | 卡片标题 | 15px / 1.4 | 600 | `.ad-card-title` |
 | 正文 | 14px / 1.6 | 400 | 说明、表单、弹层 |
 | 表格正文 | 13px / 1.5 | 400/500 | 表格单元格、列表 |
 | 辅助/标签/meta | 12px / 1.5 | 400/500 | **最小字号**；不用 11px 以下 |
 | 表单标签 | 13px / 1.5 | 500 | 上方对齐，必填前带 `*` |
 | KPI 数值 | 26px / 1.25 | 600 | `font-variant-numeric: tabular-nums` |
-| 进度大数字 | 32px / 1.2 | 600 | 任务详情 47% |
-| 等宽编码 | 12px | 400/500 | 任务/作品编号 |
+| 进度大数字 | 32px / 1.2 | 600 | 进度 47% |
+| 等宽编码 | 12px | 400/500 | 单号/编码 |
 
 - 仅使用 400 / 500 / 600 三个字重；标题不加字间距；**不再使用**全大写英文眉标（`ONE-CLICK CREATION`、`PRODUCTION INSIGHTS`、`NOVEL OPERATIONS` 等）与 `·` 拼接的装饰性 meta 串；需要分组信息时用普通中文小标或换行。
 - 所有数字使用 `tabular-nums`；单位（本 / 万字 / 项 / %）比数值小 2px 且用 `--ad-text-3`。
@@ -185,7 +188,7 @@ Primitive（原始色阶/尺寸） → Semantic（--ad-* 用途） → Component
 | 横幅/摘要面板 | 内边距 24px（小屏 20px），圆角 12px，浅蓝底 + 1px 边框 | 同左 |
 | 主内容 + 侧栏 | ≥1200px 并排（右栏 340–350px） | 堆叠为单列 |
 
-- 侧栏结构：品牌区 56px 高 → 工作区卡（紧凑）→ 导航区（可滚动，隐藏粗滚动条）→ 底部固定额度卡 + 用户块。
+- 侧栏结构：品牌区 56px 高 → 工作区卡（紧凑）→ 导航区（可滚动，隐藏粗滚动条，铺满剩余高度）。
 - 菜单项默认**不加图标**（纯文字 + 分组标题 + 右侧徽标/圆点），减少噪音；品牌区使用 `layui-icon-app` 图标方块。若使用者需要图标可在配置项 `icon` 中自行添加。
 - 栅格使用 Layui 栅格 + 少量媒体查询：
   - KPI 卡：桌面 4 列（报表 3 列 × 2 行）；`<992px` 2 列；`<576px` 1 列。
@@ -230,7 +233,7 @@ Layui 负责 DOM 结构与行为，`admin.css` 负责以下皮肤与状态；**�
 
 - `.ad-card`：白底 + 1px 边框 + 10px 圆角 + 20px 内边距；卡头 `.ad-card-head` 左右分布（标题 15px/600 + 说明 12px `--ad-text-3`，右侧链接/操作）。
 - `.ad-page-head`：左标题组（`h1` + 13px 描述），右操作按钮组；窄屏换行（按钮组换到下一行，左对齐）。
-- `.ad-banner`：浅蓝底 `--ad-banner-bg` + 边框 `--ad-banner-border` + 12px 圆角；用于工作台欢迎区、大纲作品横幅；**不使用深色底**。
+- `.ad-banner`：浅蓝底 `--ad-banner-bg` + 边框 `--ad-banner-border` + 12px 圆角；用于数据概览横幅与摘要区；**不使用深色底**。
 
 ### 6.4 表格
 
@@ -247,14 +250,14 @@ Layui 负责 DOM 结构与行为，`admin.css` 负责以下皮肤与状态；**�
 ### 6.5 Tabs（Layui 2.13 `tabs` 组件）
 
 - **下划线式**（类 `.ad-tabs-underline`；状态页签、信息 Tabs）：激活项字 `#1d4ed8`/500 + 底部 2px 主色线；未激活 `--ad-text-3`，hover `--ad-text`。
-- **分段式**（类 `.ad-tabs-segmented`；报表周期、日志筛选、章节切换）：容器 `#e4e7ec` 底、4px 圆角、4px 内边距，项间 1px 竖向分隔线；项内边距 `5px 14px`、2px 小圆角，未选中项 `--ad-text-2` 500 字重、悬停加深浅灰底；激活项白底无边框 + `--ad-shadow-xs` + `--ad-primary` 600 字重并隐藏相邻分隔线；禁用项（任务详情待生成章节）字 `--ad-text-disabled`、不可点击、`aria-disabled="true"`。
+- **分段式**（类 `.ad-tabs-segmented`；报表周期、状态筛选、分段切换）：容器 `#e4e7ec` 底、4px 圆角、4px 内边距，项间 1px 竖向分隔线；项内边距 `5px 14px`、2px 小圆角，未选中项 `--ad-text-2` 500 字重、悬停加深浅灰底；激活项白底无边框 + `--ad-shadow-xs` + `--ad-primary` 600 字重并隐藏相邻分隔线；禁用项字 `--ad-text-disabled`、不可点击、`aria-disabled="true"`。
 - 两个皮肤类都通过 `tabs.render({ className: 'ad-tabs-underline' })` 追加到 Layui 生成的 `.layui-tabs` 主容器上，结构与键盘行为仍由 Layui 负责。
 - 页签数量徽标使用行内小号 12px 数字，不抢主色；异常数量用 danger，待审用 warning。
 
 ### 6.6 状态标签、进度、时间线
 
 - `.ad-tag`：见 §2.3；12px/500，6px 圆角，可选 6px 圆点/小图标（14px）。
-- Layui 进度条（页级/卡片/侧栏额度）：轨道 `#eaecf0`，进度 `--ad-primary`（成功/风险场景可用语义色），高度：侧栏 6px、卡片 8px、任务详情 10px。
+- Layui 进度条（页级/卡片）：轨道 `#eaecf0`，进度 `--ad-primary`（成功/风险场景可用语义色），高度：卡片 8px、详情 10px。
 - 细进度条 `.ad-meter`：4–6px 高，圆角 999，轨道 `#eaecf0`，填充按状态取色（generating primary、pendingOutline warning、completed success/neutral、error danger）。
 - 时间线 `layui-timeline`：轴线 `#eaecf0`；节点 8px：info `#98a2b3`、current/进行中 `--ad-primary`、warn `#f59e0b`、error `#d92d20`、success `#12b76a`；时间 12px `--ad-text-3`，标题 13px/500 `--ad-text`，说明 12px `--ad-text-3`。
 
@@ -265,11 +268,21 @@ Layui 负责 DOM 结构与行为，`admin.css` 负责以下皮肤与状态；**�
 - 成功弹层（创建任务）：**不再使用深色头部**，改为白底 + 顶部 `--ad-primary-soft` 图标圆（对勾）+ 标题 + 说明，信息块用 `--ad-surface-muted` 底。
 - 表单校验：失败时在表单顶部显示可聚焦错误摘要（`role="alert"`、`tabindex="-1"`，列出错误字段并获焦；摘要内链接点击后聚焦对应字段），同时在字段下方显示内联错误；不仅靠 toast，也不弹 modal。
 - 异步按钮（重新质检）：点击立即禁用 + 文案改为「进行中…」，完成后定稿为成功态并提示；期间不可重复触发。
-- 加载：本地即时操作不加 loading；确实等待时用按钮 loading 或 `layer.load`；不闪屏。
+- 加载：本地即时操作不加 loading；确实等待时用按钮 loading 或 `layer.load`；不闪屏。`layer.load(0/1/2)` 保持 Layui 官方透明无底色/无阴影外壳，不新增底板；仅通过 token 调色，指示色 `--ad-loading-indicator`（主色）、轨道 `--ad-loading-track`（浅蓝），在浅底/白底与深底上均保持清晰；`layer.msg` 的加载图标（icon 16）用同一主色；深色 `.layui-layer-hui` 统一为 `--ad-chart-tip` 底 + `--ad-chart-tip-text` 文字，加载图标切到 `--ad-loading-indicator-on-dark`；弹层异步按钮与 `.ad-spin` 按钮加载保留主/次/危险按钮原色并显示旋转指示，不再整体半透明。
+- 壳层换页反馈：已访问页面隐藏缓存并复用，加载完成 180ms 淡入；未命中且等待超过 120ms 才显示顶部 3px 主色进度条 + 浅灰骨架屏，快速切换不闪现加载层；`config.preload` 默认只预热 `layout`，其余页面由悬停/聚焦链接按需预加载；移动端与 `saveData` 不自动预加载。壳层进度条/骨架屏不使用 `layer.load` 弹层，避免遮挡壳层顶栏与侧栏。
 
 ### 6.8 空态
 
 `.ad-empty` 用于筛选无结果、列表为空、禁用数据缺失；文案说明发生了什么 + 下一步操作（如「重置筛选」），不使用 Emoji 或插画文件。
+
+### 6.9 收起态快捷入口
+
+- 侧栏收起为 68px 图标栏后，悬停或键盘聚焦带子项的一级菜单，在侧栏右侧 8px 处展开 248px 快捷面板。
+- 面板：白底、1px `--ad-border`、8px 圆角、`--ad-shadow-lg`；左侧 8px 箭头指向触发菜单；顶部为父项图标 + 标题 + 「N 个入口」，下方列出全部可点击子项。
+- 子项 36px 高、13px 字号、16px 图标；当前页使用 `--ad-sidebar-active-bg` 底、`--ad-sidebar-active-text` 字重 600、左侧 3px 主色条；hover 使用 `--ad-sidebar-hover`。
+- 面板高度受视口限制，列表内部滚动；不改变侧栏宽度，不遮挡触发菜单。
+- 键盘：`ArrowRight` / `ArrowDown` / 空格打开并聚焦首项；`ArrowDown` / `ArrowUp` / `Home` / `End` 移动；`Escape` / `ArrowLeft` 关闭并回到触发项。
+- 移动端不使用快捷入口；展开侧栏时面板立即关闭。
 
 ---
 
@@ -286,7 +299,7 @@ Layui 负责 DOM 结构与行为，`admin.css` 负责以下皮肤与状态；**�
 | 表单校验 | `lay-verify` + `form.on('submit')` | 错误摘要 + 内联错误 + 聚焦首错 |
 | 状态页签/信息 Tabs/日志筛选/报表周期/章节切换 | `tabs` 模块（`layui.tabs.render` / `tabs.on`） | 下划线式与分段式两套皮肤 |
 | 数据表格 + 分页 + 复选 | `table` 模块（`data` 本地数据、`page`、`cols`、`templet`、`type:'checkbox'`） | 见 §6.4；空态 `text.none` |
-| 静态表格 | `layui-table` | 首页最近完成、报表明细（含 `tfoot` 合计） |
+| 静态表格 | `layui-table` | 概览摘要、报表明细（含 `tfoot` 合计） |
 | 超轻提示/确认/弹层 | `layer.msg` / `layer.confirm` / `layer.open` | 见 §6.7 |
 | 进度条 | `layui-progress` + `element.render('progress')` | 页级/卡片级；表格行内细条用 `.ad-meter` |
 | 时间线 | `layui-timeline` | 节点颜色模板类 |
@@ -294,8 +307,8 @@ Layui 负责 DOM 结构与行为，`admin.css` 负责以下皮肤与状态；**�
 | 头像/字母块 | `.ad-avatar` / `.ad-mark` | 圆形首字；圆角字母块 44/56px |
 | 卡片 | `layui-card` 结构 + `.ad-card` 视觉类 | 白底 + 1px 边框，无默认投影 |
 | 栅格 | `layui-row` / `layui-col-*` | 非对称分栏少量自定义 Grid |
-| 迷你柱条（工作台今日产出） | 纯 CSS 柱条（`aria-hidden`） | 柱色 `#bfdbfe`，末 3 根 `#2563eb` |
-| 报表图表 | 推荐：本地 ECharts（仅 `reports.html`，见 07-1）；备选：Layui 进度条 + 明细表 + 数字摘要 | 色板见 §2.4 |
+| 迷你柱条（概览产出） | 纯 CSS 柱条（`aria-hidden`） | 柱色 `#bfdbfe`，末 3 根 `#2563eb` |
+| 报表图表 | 本地 ECharts（仅 `datacenter.html` / `data-report.html` 引用，缺失时降级为进度条 + 明细表 + 数字摘要） | 色板见 §2.4 |
 
 ---
 
@@ -306,10 +319,10 @@ Layui 负责 DOM 结构与行为，`admin.css` 负责以下皮肤与状态；**�
 | 语义 | 图标类 | 位置 |
 |---|---|---|
 | 品牌标识 | `layui-icon-app` | 侧栏品牌方块（唯一品牌图形） |
-| 运营工作台 | `layui-icon-console` | 页头/卡片（可选） |
+| 仪表盘 | `layui-icon-console` | 页头/卡片（可选） |
 | 创建 | `layui-icon-add-circle`、`layui-icon-addition` | 主按钮、添加人物 |
 | 列表/任务 | `layui-icon-list`、`layui-icon-layouts` | 页头/卡片 |
-| 大纲 | `layui-icon-tabs`、`layui-icon-tree` | 页头 |
+| 树/层级 | `layui-icon-tabs`、`layui-icon-tree` | 页头 |
 | 报表 | `layui-icon-chart`、`layui-icon-chart-screen` | 页头/图表 |
 | 通知 | `layui-icon-notice` | 顶栏 |
 | 用户/设置/退出 | `layui-icon-user`、`layui-icon-set`、`layui-icon-logout` | 顶栏/侧栏 |
@@ -323,7 +336,7 @@ Layui 负责 DOM 结构与行为，`admin.css` 负责以下皮肤与状态；**�
 | 时间/耗时 | `layui-icon-time` | meta、耗时 |
 | 专注/全屏 | `layui-icon-screen-full`、`layui-icon-screen-restore` | 正文专注 |
 
-规则：侧栏菜单默认不显示图标；不再使用原型中的 lucide 图标语义强行一一对应，找不到合适图标时省略而非凑数。
+规则：侧栏一级菜单使用 `config.js` 中配置的 Layui 图标；找不到合适图标时省略而非凑数，不引入第二套图标库。
 
 ---
 
@@ -333,13 +346,13 @@ Layui 负责 DOM 结构与行为，`admin.css` 负责以下皮肤与状态；**�
 |---|---|
 | 普通成功操作 | `layer.msg`，约 2 秒 |
 | 表单校验失败 | 顶部错误摘要获焦（`role="alert"`、`tabindex="-1"`）+ 字段内联错误；摘要链接可定位字段；不弹 modal |
-| 重要/不可逆操作 | `layer.confirm` 或 `layer.open` 确认弹层（退回大纲、通过整本大纲） |
+| 重要/不可逆操作 | `layer.confirm` 或 `layer.open` 确认弹层（删除、批量停用、未保存离开） |
 | 成功弹层 | `layer.open`（创建任务）：白底 + 主色软图标 + 信息列表 + 留在本页/进入详情 |
 | 异步模拟 | 按钮禁用 + 文案切换，结束后定稿成功态 + `layer.msg` |
 | 空态 | `.ad-empty` 说明 + 可执行动作 |
 | 加载 | 本地即时操作无 loading；必要异步用按钮 loading / `layer.load` |
 
-所有交互文案以 [05-page-spec.md](05-page-spec.md) 与 [08-modules.md](08-modules.md) 为准。
+所有交互文案与代码结构以 [08-modules.md](08-modules.md) 为准。
 
 ---
 

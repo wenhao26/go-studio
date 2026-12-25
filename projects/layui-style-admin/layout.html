@@ -41,7 +41,6 @@
                       <div class="ad-blueprint-item">布局与壳层</div>
                       <div class="ad-blueprint-group">数据与展示</div>
                       <div class="ad-blueprint-item">数据查询与表格</div>
-                      <div class="ad-blueprint-foot">额度 / 用户</div>
                     </div>
                     <div class="ad-blueprint-right">
                       <div class="ad-blueprint-header"><span>⌂ / 开始 / 当前页</span><i>Layui 2.13.9</i></div>
@@ -80,7 +79,7 @@
                   <div class="ad-demo-stage">
                     <div class="ad-callout">
                       <i class="layui-icon layui-icon-tips" aria-hidden="true"></i>
-                      <div>壳层脚本加载顺序：<code>layui.js → config.js → data.js → app.js → 页面脚本.js</code>；全局对象仅 <code>AdminConfig</code>、<code>AdminData</code>、<code>AdminApp</code> 与文档工具 <code>DocsKit</code>。</div>
+                      <div>壳层脚本加载顺序：<code>layui.js → config.js → app.js → 页面脚本.js</code>；需要 <code>AdminData</code> 时再加 <code>data.js</code>，含示例时再加 <code>docs-kit.js</code>。全局对象仅 <code>AdminConfig</code>、<code>AdminData</code>、<code>AdminApp</code> 与文档工具 <code>DocsKit</code>。</div>
                     </div>
                   </div>
                 </div>
@@ -148,7 +147,6 @@
   </div>
   <script src="assets/vendor/layui/layui.js"></script>
   <script src="assets/js/config.js"></script>
-  <script src="assets/js/data.js"></script>
   <script src="assets/js/app.js"></script>
   <script src="assets/js/docs-kit.js"></script>
   <script src="assets/js/pages/layout.js"></script>
